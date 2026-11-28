@@ -1,0 +1,51 @@
+---
+import Link from "./Link.astro";
+import { projects } from "../lib/content";
+
+function host(url: string) {
+  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+}
+---
+
+<section class="sec" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <span class="k">{projects.kicker}</span>
+        <h2 id="projects-title">
+          {projects.title[0]}<br />{projects.title[1]}
+        </h2>
+      </div>
+      <Link class="more" href={projects.more.href}>{projects.more.label}</Link>
+    </div>
+    <div class="proj">
+      {
+        projects.items.map((item) => {
+          const primary = item.site ?? item.repo;
+          const meta = item.stars > 0 ? `★ ${item.stars}` : host(primary);
+          return (
+            <article class="pr">
+              <div class="pt">
+                <h3>
+                  <Link href={primary}>{item.name}</Link>
+                </h3>
+                <span class="tag">{item.tag}</span>
+              </div>
+              <p>{item.summary}</p>
+              {item.site ? (
+                <Link class="d latin" href={item.repo}>
+                  {meta}
+                </Link>
+              ) : (
+                <span class="d latin">{meta}</span>
+              )}
+              <Link class="a" href={primary} ariaLabel={`打开 ${item.name}`}>
+                ↗
+              </Link>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

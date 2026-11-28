@@ -1,0 +1,146 @@
+{
+  "kicker": "Archive · 2019",
+  "title": ["过去做过的项目，", "还按原来的四类放着。"],
+  "aside": "2019 年的记录",
+  "note": "这些来自本仓库 2019 年的 README，分类沿用原文。有介绍的可以打开 docs，原文没有外链的，这里也不加。",
+  "source": {
+    "label": "看当时的 README",
+    "href": "https://github.com/anthonyli/me/blob/master/history/2019-readme.md"
+  },
+  "groups": [
+    {
+      "id": "systems",
+      "name": "管理系统",
+      "items": [
+        {
+          "name": "禾优曼官网",
+          "summary": "用 Vue CLI 脚手架构建的静态页面。",
+          "href": "https://github.com/anthonyli/me/blob/master/docs/hum/README.md"
+        },
+        {
+          "name": "禾优曼管理系统",
+          "summary": "业余时间做给猎头用的系统：简历、项目和公司管理，加上邮箱提醒，以及表格、Word 和 PDF 的解析。用 Node、Koa 和 React。",
+          "href": "https://github.com/anthonyli/me/blob/master/docs/hum/README.md"
+        },
+        {
+          "name": "mock系统",
+          "summary": "业余时间做的前后端接口对接工具。用 Node、Koa 和 React，按空间、项目和人员权限划分。",
+          "href": "https://github.com/anthonyli/me/blob/master/docs/mock/README.md"
+        },
+        {
+          "name": "DSP/SSP广告系统",
+          "summary": "给广告主和媒体用的系统，用 Node、Koa 和 React。",
+          "href": null
+        },
+        {
+          "name": "协议管理系统",
+          "summary": "给公司法务用。管理用户协议、注册协议等，可以选择模板并编辑生成。用 Node、Koa 和 React。",
+          "href": null
+        },
+        {
+          "name": "wone系统",
+          "summary": "公司质量部门用的项目管理系统，有需求和 bug。用 Node、Koa 和 React。",
+          "href": null
+        },
+        {
+          "name": "流量管理系统",
+          "summary": "配合后端配置和算法团队，控制广告投放的流量。用 Vue 1.x 和团队的 UI 组件库。",
+          "href": null
+        },
+        {
+          "name": "奇货系统",
+          "summary": "电商管理系统，用 Vue 1.x 和团队的 UI 组件库。",
+          "href": null
+        },
+        {
+          "name": "火眼系统",
+          "summary": "查看公司各业务的数据指标。用 Vue 1.x、ECharts 和团队的 UI 组件库。",
+          "href": null
+        },
+        {
+          "name": "兑吧开发者管理平台",
+          "summary": "兑吧官网和开发者平台：用 H5 配置商品，创建活动工具，上架优惠券。用 Vue 1.x、ECharts 和团队的 UI 组件库。",
+          "href": null
+        },
+        {
+          "name": "lexis-asone",
+          "summary": "法律搜索库，查询日本的各类法律。用 Backbone、jQuery、SeaJS 和 Handlebars。",
+          "href": "https://github.com/anthonyli/me/blob/master/docs/lexis/README.md"
+        },
+        {
+          "name": "供应商管理系统 SRM",
+          "summary": "给供应商用的传统行业系统，用 Java SSH2 和 jQuery。",
+          "href": null
+        }
+      ]
+    },
+    {
+      "id": "h5",
+      "name": "活动 H5页面",
+      "items": [
+        {
+          "name": "推广落地页面",
+          "summary": "填写手机号完成注册。React 组件和 Zepto 都做过。",
+          "href": null
+        },
+        {
+          "name": "大富翁",
+          "summary": "摇骰子走步数，用 Zepto。",
+          "href": null
+        },
+        {
+          "name": "签到",
+          "summary": "每周签到，领取积分或元宝。",
+          "href": null
+        },
+        {
+          "name": "各类抽奖活动工具",
+          "summary": "大转盘、竞猜、刮刮卡等。用 Zepto 和前端模块引擎。",
+          "href": null
+        }
+      ]
+    },
+    {
+      "id": "apps",
+      "name": "应用 app",
+      "items": [
+        {
+          "name": "小喜猪 app",
+          "summary": "贷款超市。按用户信息推荐贷款产品。用 Node、Koa 和 React。",
+          "href": null
+        },
+        {
+          "name": "丰马",
+          "summary": "物流贷款应用，用 Node、Koa 和 React。",
+          "href": null
+        },
+        {
+          "name": "信贷超人",
+          "summary": "信贷经理应用。Node 同构，界面大多用内部 UI，加上 Flow 和 React。",
+          "href": null
+        },
+        {
+          "name": "互银家",
+          "summary": "微信公众号应用。Node 同构，用 React。",
+          "href": null
+        },
+        {
+          "name": "电视猫",
+          "summary": "电视 App，hybrid。界面用 jQuery 和 CSS3。",
+          "href": null
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "name": "服务 Service",
+      "items": [
+        {
+          "name": "node-api",
+          "summary": "包装第三方接口：省市区、天气、新浪微博、阿里云 OSS 上传、百度短网址等。",
+          "href": null
+        }
+      ]
+    }
+  ]
+}
