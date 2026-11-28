@@ -1,0 +1,67 @@
+{
+  "kicker": "Projects · 7 public",
+  "title": ["这些是公开的，", "点进去就能看。"],
+  "more": {
+    "label": "GitHub",
+    "href": "https://github.com/anthonyli"
+  },
+  "starsAsOf": "2026-11-28",
+  "items": [
+    {
+      "name": "Laya Pilot",
+      "tag": "测试",
+      "summary": "从真实页面生成可回放的 Excel 测试用例，或用 Playwright 与本地 Laya、兼容决策 API 运行已有 Excel 用例。",
+      "site": null,
+      "repo": "https://github.com/anthonyli/laya-pilot",
+      "stars": 65
+    },
+    {
+      "name": "Vi-Say",
+      "tag": "视频",
+      "summary": "把 GitHub 项目、官网、文章、已有视频或主题做成讲解视频、动态演示和海报。",
+      "site": null,
+      "repo": "https://github.com/anthonyli/vi-say",
+      "stars": 9
+    },
+    {
+      "name": "PageOn",
+      "tag": "页面编辑",
+      "summary": "让任意 HTML 可可视化编辑。适合 AI 生成的页面和已有页面，可以离线编辑、保存和分享。",
+      "site": "https://pageon.cc",
+      "repo": "https://github.com/anthonyli/pageon",
+      "stars": 5
+    },
+    {
+      "name": "Pet Bloom",
+      "tag": "学校",
+      "summary": "面向学校和班级的游戏化宠物养成与学生成长激励平台。",
+      "site": "https://pet.pageon.cc/zh",
+      "repo": "https://github.com/anthonyli/pet-bloom",
+      "stars": 3
+    },
+    {
+      "name": "Compare",
+      "tag": "软件对比",
+      "summary": "对比桌面软件的价格、免费额度和功能。",
+      "site": "https://compare.sangmu.me",
+      "repo": "https://github.com/anthonyli/software-compare",
+      "stars": 2
+    },
+    {
+      "name": "DeckSay",
+      "tag": "演示",
+      "summary": "面向分享者的开源 Agent skill。按主题、文档或大纲，做成可继续维护的 HTML 演示稿。",
+      "site": null,
+      "repo": "https://github.com/anthonyli/decksay",
+      "stars": 2
+    },
+    {
+      "name": "AI Relay",
+      "tag": "会话",
+      "summary": "Session 在设备间接力：备份、恢复和迁移本地 AI 编程会话。",
+      "site": null,
+      "repo": "https://github.com/anthonyli/ai-relay",
+      "stars": 1
+    }
+  ]
+}

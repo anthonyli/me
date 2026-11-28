@@ -1,60 +1,77 @@
-Anthony Li
-======================================
+# Anthony Li
 
-> 欢迎来有到我的repo，本仓库主要记录过去做过的一些项目，以及对某些系统架构的介绍
+Anthony Li 的个人主页。杂志式单页，文案在 `src/data/`。
 
+现在的公开项目和 2019 年留在本仓库的项目记录放在同一页，彼此分开：项目一节是近作，履历一节是当时 README 里的条目。
 
+## 本地运行
 
-### Overview
+需要 Node.js 22+。
 
-| Property name | value |
-|---------------|-------|
-| Email         | [anthonyli1021@gmail.com](mailto://anthonyli1021@gmail.com) |
-| Languages     | Javascript,Node,Java,HTML,CSS |
-| Github        | [@anthonyli](https://github.com/anthonyli) |
+```bash
+npm install
+npm run dev
+```
 
+开发服务器监听 <http://127.0.0.1:4477>。
 
-### Projects
+```bash
+npm run build
+npm run preview
+```
 
-#### 管理系统
+`dist/` 可以放到任意静态托管。Cloudflare Pages、Netlify、Vercel 都把构建命令设为 `npm run build`，发布目录设为 `dist/`。
 
-| Project | description |
-|---------|-------------|
-| [禾优曼官网](./docs/hum/README.md)  | vue-cli的脚手架 构建生成静态化页面|
-| [禾优曼管理系统](./docs/hum/README.md)   | 个人业余时间做的项目，主要是给猎头用的系统，主要功能 简历管理、项目管理、公司管理等<br> 使用node koajs单页，react全家桶 还有邮箱提醒、文档（xlxs、word、pdf）的解析 |
-| [mock系统](./docs/mock/README.md) | 个人业余时间做的项目，主要是前后端接口对接用的<br> 使用node koajs单页，react全家桶 分空间 项目 人员权限等 |
-| [DSP/SSP广告系统]()     | 给广告主和媒体使用的系统<br> 使用node koajs单页，react全家桶  |
-| [协议管理系统]()         | 给公司法务用的系统<br> 管理各类用户协议、注册协议等，有多种模板选择，编辑生成模板 <br> 使用node koajs单页，react全家桶 |
-| [wone系统]()         | 公司质量部门使用的项目管理系统<br> 有需求，bug等功能 使用node koajs单页，react全家桶 |
-| [流量管理系统]()     | 结合后端配置加算法团队来对广告投放的流量做控制<br>  使用 vue1.x + 团队开发的 UI组件库|
-| [奇货系统]()        | 一个电商管理系统，使用 vue1.x + 团队开发的 UI组件库  |
-| [火眼系统]()        | 查看公司各个业务数据指标<br> 使用 vue1.x + echart + 团队开发的 UI组件库  |
-| [兑吧开发者管理平台]()    | 兑吧官网和开发者使用的平台<br> 功能有H5页面配置商品，创建各类活动工具，上架优惠券商品等<br> 使用技术 vue1.x + echart + 团队开发的 UI组件库 |
-| [lexis-asone](./docs/lexis/README.md)        | 法律搜索库，查询日本各类法律 <br> 使用技术 bankbone + jQuery + seajs + handlebar |
-| [供应商管理系统SRM]()    | 传统行业给供应商使用的系统，使用 Java SSH2 + jQuery |
+本仓库没有开启 GitHub Pages。预览用本地命令即可，不要为了这个主页去改 Pages 设置。`anthonyli.github.io` 是另一个旧的 Jekyll 站，和这个仓库无关。
 
-#### 活动 H5页面
+## 改内容
 
-| Project | description |
-|---------|-------------|
-| [推广落地页面]()  | 主要功能输入手机填写注册  react组件 和 zepto都有  |
-| [大富翁]()         | 摇骰子走步数 zepto |
-| [签到]()         | 每周签到领积分或者元宝类 |
-| [各类抽奖活动工具]()   | 大转盘、竞猜、刮刮卡等 zepto + 前端模块引擎 |
+| 文件 | 内容 |
+| --- | --- |
+| `src/data/site.json` | 姓名、标题、导航、统计、邮箱、GitHub / X |
+| `src/data/updates.json` | 本期目录。占位条目标 `placeholder: true`，文案里写「待补充」或「占位」 |
+| `src/data/channels.json` | 自媒体。没有主页链接就不要填 `href`，状态里写「待补充」 |
+| `src/data/projects.json` | 本页展示的公开项目：名称、介绍、官网、仓库、Star |
+| `src/data/archive.json` | 2019 年履历。没有文档的项目把 `href` 留空，不要补外链 |
+| `src/data/friends.json` | 朋友推荐。`items` 为空时显示占位 |
+| `src/data/about.json` | 关于正文和右侧事实 |
 
-#### 应用 app
+改完可以跑：
 
-| Project | description |
-|---------|-------------|
-| [小喜猪app]()         | 贷款超市应用，通过用户信息分析精准推荐合适的贷款产品，使用node koajs单页，react全家桶 |
-| [丰马]()         | 物流贷款应用，使用node koajs单页，react全家桶  |
-| [信贷超人]()         | 信贷经理应用，使用node同构方式，大部分UI组件使用内部维护的UI，flow + react全家桶 |
-| [互银家]()         | 微信公众号应用，使用node同构方式，react全家桶 |
-| [电视猫]()         | 电视APP应用，使用hybrid的方式，UI方面使用jQuery + CSS3布局  |
+```bash
+npm run check
+```
 
-#### 服务 Service
+首页上的 16 / 7 / 90 和各项目 Star，记的是 2026-11-28 的公开数字。有新的公开记录之后再改对应条目。粉丝数和还没写的文章不要填。
 
-| Project | description |
-|---------|-------------|
-| [node-api]()  |  提供第三方平台接口包装（省市区，天气，新浪微博，阿里云OSS上传，百度短网址等） |
+## 2019 年的记录
 
+当时的 README 原样放在 [`history/2019-README.md`](history/2019-README.md)。禾优曼、mock、lexis-asone 的介绍和截图仍在原来的位置：
+
+- [`docs/hum/`](docs/hum/README.md)
+- [`docs/mock/`](docs/mock/README.md)
+- [`docs/lexis/`](docs/lexis/README.md)
+
+主页「履历」会链到站内整理页。这些文件没有删。
+
+## 字体
+
+标题用自托管的 Noto Serif SC 子集，数字用 Newsreader。改了大量文案后如果出现缺字，再跑 `npm run fonts` 重新取子集。许可证见 `public/fonts/OFL.txt`。
+
+## 版式
+
+结构参考杂志式个人站的节奏：刊头、大标题、目录、栏目、项目、履历、推荐、关于。文案、项目和数字都是自己的。
+
+## 预览
+
+桌面：
+
+![桌面首页](docs/preview/desktop.png)
+
+履历：
+
+![2019 年项目履历](docs/preview/archive.png)
+
+手机：
+
+![手机首页](docs/preview/mobile.png)

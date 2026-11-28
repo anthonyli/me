@@ -1,0 +1,19 @@
+{
+  "kicker": "About",
+  "title": ["编程大约十六年。", "现在还是自己把东西做出来。"],
+  "paragraphs": [
+    "编程大约十六年。中间做过管理，代码没有停。产品和自媒体并着做，是想看同一件事还能怎样被用起来。这是在试，不是在宣布一个新身份。",
+    "学术背景不算强，路径主要是自己把问题拆开再做完。深圳、上海、杭州都工作过。",
+    "页面上的项目说明，按仓库和站点里已有的介绍收过一遍。笔记、播客期数和粉丝数，都还没有能引用的记录。链接缺的，就标成待补充。",
+    "2019 年这个仓库里记过一批项目，按管理系统、活动 H5、应用和服务分着，放在履历。当时没写链接的，现在也不补。"
+  ],
+  "facts": [
+    { "label": "现在", "value": "写代码，做产品，做自媒体", "href": null },
+    { "label": "经验", "value": "编程大约十六年，做过管理", "href": null },
+    { "label": "城市", "value": "工作过深圳、上海、杭州", "href": null },
+    { "label": "语言", "value": "JavaScript、Node、Java、HTML、CSS", "href": null },
+    { "label": "邮箱", "value": "anthonyli1021@gmail.com", "href": "mailto:anthonyli1021@gmail.com" },
+    { "label": "代码", "value": "github.com/anthonyli", "href": "https://github.com/anthonyli" },
+    { "label": "X", "value": "@lianthony292788", "href": "https://x.com/lianthony292788" }
+  ]
+}

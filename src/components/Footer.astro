@@ -1,0 +1,48 @@
+---
+import Link from "./Link.astro";
+import { homeHref, issueDate, site } from "../lib/content";
+
+const year = issueDate().year;
+const hrefFor = (href: string) => homeHref(href, Astro.url.pathname);
+---
+
+<footer class="foot">
+  <div class="wrap foot-top">
+    <div>
+      <p class="foot-name">{site.name}</p>
+      <p class="foot-lead">{site.footer.lead}</p>
+    </div>
+    <div>
+      <h2>站内</h2>
+      <ul>
+        {
+          site.nav.slice(1).map((item) => (
+            <li>
+              <a href={hrefFor(item.href)}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h2>在别处</h2>
+      <ul>
+        <li><Link href={site.social.github}>GitHub {site.social.githubHandle}</Link></li>
+        <li><Link href={site.social.x}>X {site.social.xHandle}</Link></li>
+        <li><a href={`mailto:${site.social.email}`}>{site.social.email}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>链接待补充</h2>
+      <ul>
+        {site.footer.missing.map((name) => <li>{name}</li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="foot-b">
+    <div class="wrap">
+      <span>© {year} {site.name}</span>
+      <span>公开仓库 Star 与目录里的提交，记录于 {site.figuresAsOf}。</span>
+    </div>
+  </div>
+</footer>

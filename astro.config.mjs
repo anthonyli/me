@@ -1,0 +1,9 @@
+import { defineConfig } from "astro/config";
+
+export default defineConfig({
+  output: "static",
+  server: {
+    port: 4477,
+    host: true,
+  },
+});

@@ -1,0 +1,17 @@
+---
+import DocPage from "../../components/DocPage.astro";
+import shot1 from "../../../docs/lexis/1.jpg?url";
+import shot2 from "../../../docs/lexis/2.jpg?url";
+import shot3 from "../../../docs/lexis/3.jpg?url";
+import shot4 from "../../../docs/lexis/4.jpg?url";
+import shot5 from "../../../docs/lexis/5.jpg?url";
+import shot6 from "../../../docs/lexis/6.jpg?url";
+
+const shots = [shot1, shot2, shot3, shot4, shot5, shot6];
+---
+
+<DocPage title="lexis-asone · Anthony Li" description="2019 年 README 里 lexis-asone 的介绍截图。">
+  <h1>lexis-asone</h1>
+  <p class="lead">仓库里的介绍是六张图，原文标注都是首页。</p>
+  {shots.map((shot) => <img src={shot} alt="首页" />)}
+</DocPage>

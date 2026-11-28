@@ -1,0 +1,12 @@
+---
+import DocPage from "../../components/DocPage.astro";
+import shot1 from "../../../docs/mock/1.jpg?url";
+import shot2 from "../../../docs/mock/2.jpg?url";
+---
+
+<DocPage title="mock系统 · Anthony Li" description="2019 年 README 里 mock 系统的介绍截图。">
+  <h1>mock系统</h1>
+  <p class="lead">仓库里的介绍是两张图，原文标注都是首页。</p>
+  <img src={shot1} alt="首页" />
+  <img src={shot2} alt="首页" />
+</DocPage>

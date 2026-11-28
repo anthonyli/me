@@ -1,0 +1,43 @@
+---
+import Link from "./Link.astro";
+import { archive } from "../lib/content";
+---
+
+<section class="sec" id="archive" aria-labelledby="archive-title">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <span class="k">{archive.kicker}</span>
+        <h2 id="archive-title">
+          {archive.title[0]}<br />{archive.title[1]}
+        </h2>
+      </div>
+      <Link class="more" href={archive.source.href}>{archive.source.label}</Link>
+    </div>
+    <p class="arc-note">{archive.note}</p>
+    {
+      archive.groups.map((group) => (
+        <div class="arc-group">
+          <h3>
+            {group.name}
+            <span class="latin">{String(group.items.length).padStart(2, "0")}</span>
+          </h3>
+          {group.items.map((item) => (
+            <article class="arc">
+              <h4>{item.name}</h4>
+              <p class="summary">{item.summary}</p>
+              {item.stack && <p class="stack">{item.stack}</p>}
+              {item.href ? (
+                <Link class="arc-doc" href={item.href}>
+                  {item.docLabel ?? "介绍"}
+                </Link>
+              ) : (
+                <span class="arc-none">无外链</span>
+              )}
+            </article>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</section>
