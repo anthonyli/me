@@ -1,0 +1,61 @@
+---
+import Link from "./Link.astro";
+import { channels } from "../lib/content";
+---
+
+<section class="sec" id="channels" aria-labelledby="channels-title">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <span class="k">{channels.kicker}</span>
+        <h2 id="channels-title">
+          {channels.title[0]}<br />{channels.title[1]}
+        </h2>
+      </div>
+    </div>
+    <div class="pod">
+      <article class="pod-main">
+        <div class="show">
+          <b class="latin">{channels.featured.kicker}</b>
+          <span>{channels.featured.name}</span>
+          <span class="latin">{channels.featured.handle}</span>
+        </div>
+        <h3>{channels.featured.title}</h3>
+        <p>{channels.featured.summary}</p>
+        <div class="listen">
+          <Link class="btn" href={channels.featured.href}>{channels.featured.cta}</Link>
+          {
+            channels.also.map((item) => (
+              <Link class="more" href={item.href}>
+                {item.label}
+              </Link>
+            ))
+          }
+        </div>
+      </article>
+      <div class="eps">
+        {
+          channels.items.map((item) =>
+            item.href ? (
+              <Link class="ep" href={item.href}>
+                <span class="n latin">{item.index}</span>
+                <div>
+                  <h4>{item.name}</h4>
+                  <small>{item.status}</small>
+                </div>
+              </Link>
+            ) : (
+              <article class="ep is-placeholder">
+                <span class="n latin">{item.index}</span>
+                <div>
+                  <h4>{item.name}</h4>
+                  <small>{item.status}</small>
+                </div>
+              </article>
+            ),
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

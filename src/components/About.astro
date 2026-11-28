@@ -1,0 +1,38 @@
+---
+import Link from "./Link.astro";
+import { about } from "../lib/content";
+---
+
+<section class="sec" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <span class="k">{about.kicker}</span>
+        <h2 id="about-title">
+          {about.title[0]}<br />{about.title[1]}
+        </h2>
+      </div>
+    </div>
+    <div class="about">
+      <div class="prose">
+        {
+          about.paragraphs.map((paragraph, index) => (
+            <p class={index === 0 ? "first" : undefined}>{paragraph}</p>
+          ))
+        }
+      </div>
+      <dl class="facts">
+        {
+          about.facts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>
+                {fact.href ? <Link href={fact.href}>{fact.value}</Link> : fact.value}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>

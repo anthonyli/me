@@ -1,0 +1,155 @@
+---
+import Link from "./Link.astro";
+import { friendItems, friends } from "../lib/content";
+
+const items = friendItems();
+const filled = items.length > 0;
+---
+
+<section class="sec" id="friends" aria-labelledby="friends-title">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <span class="k">{friends.kicker}</span>
+        <h2 id="friends-title">
+          {friends.title[0]}<br />{friends.title[1]}
+        </h2>
+      </div>
+      <p class="quiet">{friends.aside}</p>
+    </div>
+    <div class="fr" data-friends>
+      {
+        filled ? (
+          <div class="fr-stage">
+            <div class="fr-slides">
+              {items.map((item, index) => (
+                <article class="fr-slide" data-slide hidden={index !== 0}>
+                  <div class="fr-head">
+                    <span class="fr-logo" aria-hidden="true">
+                      {item.mark || item.name.slice(0, 1)}
+                    </span>
+                    <div>
+                      <div class="fr-cat">{item.category}</div>
+                      <h3>{item.name}</h3>
+                    </div>
+                  </div>
+                  <p class="fr-tag">{item.tagline}</p>
+                  <p class="fr-sum">{item.summary}</p>
+                  <p class="fr-for">
+                    <span>适合</span>
+                    {item.fit}
+                  </p>
+                  <div class="fr-chips">
+                    {item.chips.map((chip) => (
+                      <span>{chip}</span>
+                    ))}
+                  </div>
+                  {item.href ? (
+                    <Link class="btn" href={item.href}>
+                      {item.cta || "去看看"}
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6"></path>
+                      </svg>
+                    </Link>
+                  ) : (
+                    <p class="btn placeholder-cta">{item.cta || "待补充"}</p>
+                  )}
+                </article>
+              ))}
+            </div>
+            {items.length > 1 && (
+              <div class="fr-ctrl">
+                <button class="fr-btn" type="button" data-prev aria-label="上一个">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 6l-6 6 6 6"></path>
+                  </svg>
+                </button>
+                <button class="fr-btn" type="button" data-next aria-label="下一个">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 6l6 6-6 6"></path>
+                  </svg>
+                </button>
+                <span class="fr-count latin">
+                  <b data-current>01</b> / {String(items.length).padStart(2, "0")}
+                </span>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div class="fr-stage">
+            <article class="fr-slide">
+              <div class="fr-head">
+                <span class="fr-logo" aria-hidden="true">{friends.empty.mark}</span>
+                <div>
+                  <div class="fr-cat">{friends.empty.category}</div>
+                  <h3>{friends.empty.name}</h3>
+                </div>
+              </div>
+              <p class="fr-tag">{friends.empty.tagline}</p>
+              <p class="fr-sum">{friends.empty.summary}</p>
+              <p class="fr-for">
+                <span>适合</span>
+                {friends.empty.fit}
+              </p>
+              <div class="fr-chips">
+                {friends.empty.chips.map((chip) => (
+                  <span>{chip}</span>
+                ))}
+              </div>
+              <p class="btn placeholder-cta">{friends.empty.cta}</p>
+            </article>
+          </div>
+        )
+      }
+      <ul class="fr-wall" aria-label={filled ? "选择要看的项目" : "空着的推荐位"}>
+        {
+          filled
+            ? items.map((item, index) => (
+                <li>
+                  <button type="button" class="fr-tile" data-go={index} aria-current={index === 0 ? "true" : undefined} aria-label={item.name}>
+                    <b>{item.mark || item.name.slice(0, 1)}</b>
+                    <span>{item.name}</span>
+                  </button>
+                </li>
+              ))
+            : Array.from({ length: friends.emptySlots }, () => (
+                <li class="fr-tile is-empty">
+                  <b aria-hidden="true">{friends.empty.mark}</b>
+                  <span>待补充</span>
+                </li>
+              ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-friends]");
+  const slides = [...(root?.querySelectorAll<HTMLElement>("[data-slide]") ?? [])];
+  if (!root || slides.length < 2) {
+    /* one slide, or the empty placeholder, needs no carousel */
+  } else {
+    const tiles = [...root.querySelectorAll<HTMLButtonElement>("[data-go]")];
+    const current = root.querySelector<HTMLElement>("[data-current]");
+    let index = 0;
+
+    const show = (next: number) => {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        slide.toggleAttribute("hidden", slideIndex !== index);
+      });
+      tiles.forEach((tile, tileIndex) => {
+        if (tileIndex === index) tile.setAttribute("aria-current", "true");
+        else tile.removeAttribute("aria-current");
+      });
+      if (current) current.textContent = String(index + 1).padStart(2, "0");
+    };
+
+    root.querySelector("[data-prev]")?.addEventListener("click", () => show(index - 1));
+    root.querySelector("[data-next]")?.addEventListener("click", () => show(index + 1));
+    tiles.forEach((tile) => {
+      tile.addEventListener("click", () => show(Number(tile.dataset.go)));
+    });
+  }
+</script>
