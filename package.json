@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev --host 0.0.0.0 --port 4477",
-    "build": "astro build",
+    "build": "astro build && node scripts/check-pages.mjs",
     "preview": "astro preview --host 0.0.0.0 --port 4477",
     "check": "astro check && node scripts/check-content.mjs",
     "fonts": "node scripts/fetch-fonts.mjs"
