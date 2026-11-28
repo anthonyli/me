@@ -1,0 +1,98 @@
+{
+  "heading": "本期目录",
+  "columns": [
+    {
+      "id": "notes-col",
+      "title": "笔记",
+      "pending": "待写",
+      "more": null,
+      "items": [
+        {
+          "date": "—",
+          "category": "待补充",
+          "title": "笔记标题还没定，这条是占位",
+          "href": null,
+          "placeholder": true
+        },
+        {
+          "date": "—",
+          "category": "待补充",
+          "title": "这里可以换成一篇真正写完的笔记",
+          "href": null,
+          "placeholder": true
+        },
+        {
+          "date": "—",
+          "category": "待补充",
+          "title": "再留一个位置，正文以后再补",
+          "href": null,
+          "placeholder": true
+        }
+      ]
+    },
+    {
+      "id": "repos",
+      "title": "仓库",
+      "pending": null,
+      "more": {
+        "label": "全部",
+        "href": "https://github.com/anthonyli"
+      },
+      "items": [
+        {
+          "date": "11.28",
+          "category": "软件对比",
+          "title": "补充 11 款已核实的软件 Logo",
+          "href": "https://github.com/anthonyli/software-compare/commit/9ad9a42ffc108ccef6712b6f647e5879ba4ce07e",
+          "placeholder": false
+        },
+        {
+          "date": "11.27",
+          "category": "Laya Pilot",
+          "title": "发布 fa CLI v0.2.6",
+          "href": "https://github.com/anthonyli/laya-pilot/commit/097b04ea6debea3ac80c4d975bcf74ae5d8277b0",
+          "placeholder": false
+        },
+        {
+          "date": "11.27",
+          "category": "Pet Bloom",
+          "title": "准备桌面版 0.0.3",
+          "href": "https://github.com/anthonyli/pet-bloom/commit/f7756bddc10b144b87c1c140ccc1a2283e880aed",
+          "placeholder": false
+        }
+      ]
+    },
+    {
+      "id": "elsewhere",
+      "title": "站外",
+      "pending": null,
+      "more": {
+        "label": "内容",
+        "href": "#channels"
+      },
+      "items": [
+        {
+          "date": "—",
+          "category": "X",
+          "title": "Anthony Li（@lianthony292788）",
+          "href": "https://x.com/lianthony292788",
+          "placeholder": false
+        },
+        {
+          "date": "—",
+          "category": "GitHub",
+          "title": "公开代码在 github.com/anthonyli",
+          "href": "https://github.com/anthonyli",
+          "placeholder": false
+        },
+        {
+          "date": "—",
+          "category": "待补充",
+          "title": "抖音、小红书、B站、视频号的主页还没放",
+          "href": "#channels",
+          "placeholder": true
+        }
+      ]
+    }
+  ]
+}

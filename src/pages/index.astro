@@ -1,0 +1,29 @@
+---
+import About from "../components/About.astro";
+import Archive from "../components/Archive.astro";
+import Channels from "../components/Channels.astro";
+import Contents from "../components/Contents.astro";
+import Footer from "../components/Footer.astro";
+import Friends from "../components/Friends.astro";
+import Hero from "../components/Hero.astro";
+import Mast from "../components/Mast.astro";
+import Projects from "../components/Projects.astro";
+import Base from "../layouts/Base.astro";
+import { validateContent } from "../lib/content";
+
+validateContent();
+---
+
+<Base>
+  <Mast />
+  <main id="main">
+    <Hero />
+    <Contents />
+    <Channels />
+    <Projects />
+    <Archive />
+    <Friends />
+    <About />
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,58 @@
+---
+import Link from "./Link.astro";
+import { issueDate, site } from "../lib/content";
+
+const issue = issueDate();
+---
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-date">
+      <span>{issue.label}</span>
+      <span class="latin">Week {issue.week}</span>
+      <Link class="ext" href={site.dateline.href}>{site.dateline.label}</Link>
+    </div>
+    <a class="brand" href="#top" aria-label={`${site.name} 首页`}>
+      <span class="mark" aria-hidden="true">{site.mark}</span>
+      <span class="wm">{site.name}</span>
+    </a>
+    <div class="tools">
+      <Link class="icon-btn" href={site.social.github} ariaLabel="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5a3.2 3.2 0 0 0-.9-2.4c3-.3 6.1-1.5 6.1-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5s-1.1-.3-3.7 1.4a12.6 12.6 0 0 0-6.6 0C6.8 1.1 5.7 1.4 5.7 1.4a4.8 4.8 0 0 0-.1 3.5A5.2 5.2 0 0 0 4.2 8.5c0 5.1 3.1 6.3 6.1 6.6a3.2 3.2 0 0 0-.9 2.4V21"></path>
+        </svg>
+      </Link>
+      <Link class="icon-btn" href={site.social.x} ariaLabel={`X ${site.social.xHandle}`}>
+        <svg class="icon-fill" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14.1 3h3.4l-7.4 8.5L19 21h-3.2l-5.3-6.9L5.8 21H2.4l7.9-9L2.8 3h3.3l4.8 6.3L14.1 3Zm1.2 16.2h1.9L8.8 4.7H6.8l8.5 14.5Z"></path>
+        </svg>
+      </Link>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深色模式">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path>
+        </svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="navbar">
+  <div class="wrap">
+    <a class="mini" href="#top">
+      <span class="mark" aria-hidden="true">{site.mark}</span>
+      {site.name}
+    </a>
+    <nav class="nav" aria-label="页内">
+      {
+        site.nav.map((item, index) => (
+          <a href={item.href} aria-current={index === 0 ? "location" : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</div>
