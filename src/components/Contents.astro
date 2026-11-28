@@ -1,0 +1,52 @@
+---
+import Link from "./Link.astro";
+import { issueDate, updates } from "../lib/content";
+
+const issue = issueDate();
+---
+
+<section class="contents" id="notes" aria-labelledby="notes-title">
+  <div class="wrap">
+    <div class="contents-h">
+      <b id="notes-title">{updates.heading}</b>
+      <span class="latin">{issue.label.replace(/星期.+$/, "")}</span>
+    </div>
+    <div class="cols">
+      {
+        updates.columns.map((column) => (
+          <div class="col">
+            <div class="col-h">
+              <b>{column.title}</b>
+              {column.more ? (
+                <Link class="more" href={column.more.href}>
+                  {column.more.label}
+                </Link>
+              ) : (
+                <span class="pending">{column.pending}</span>
+              )}
+            </div>
+            {column.items.map((item) =>
+              item.href ? (
+                <Link class:list={["entry", { "is-placeholder": item.placeholder }]} href={item.href}>
+                  <div class="m">
+                    <span class="latin">{item.date}</span>
+                    {item.category}
+                  </div>
+                  <h3>{item.title}</h3>
+                </Link>
+              ) : (
+                <article class:list={["entry", { "is-placeholder": item.placeholder }]}>
+                  <div class="m">
+                    <span class="latin">{item.date}</span>
+                    {item.category}
+                  </div>
+                  <h3>{item.title}</h3>
+                </article>
+              ),
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

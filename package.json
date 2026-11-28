@@ -1,0 +1,19 @@
+{
+  "name": "anthony-li",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0 --port 4477",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0 --port 4477",
+    "check": "astro check && node scripts/check-content.mjs",
+    "fonts": "node scripts/fetch-fonts.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  }
+}

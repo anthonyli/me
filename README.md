@@ -1,60 +1,99 @@
-Anthony Li
-======================================
+# Anthony Li
 
-> 欢迎来有到我的repo，本仓库主要记录过去做过的一些项目，以及对某些系统架构的介绍
+Anthony Li 的个人主页。一页杂志式长页，中文为主。近作和 2019 年留下的项目履历放在同一页里，文案在 `src/data`，改内容不用改版式。
 
+本地预览：<http://127.0.0.1:4477>
 
+## 运行
 
-### Overview
+需要 Node.js 22+。
 
-| Property name | value |
-|---------------|-------|
-| Email         | [anthonyli1021@gmail.com](mailto://anthonyli1021@gmail.com) |
-| Languages     | Javascript,Node,Java,HTML,CSS |
-| Github        | [@anthonyli](https://github.com/anthonyli) |
+```bash
+npm install
+npm run dev
+```
 
+开发服务器监听 `4477`。生产构建是纯静态文件：
 
-### Projects
+```bash
+npm run build
+npm run preview
+```
 
-#### 管理系统
+`dist/` 可以放到任意静态托管。Cloudflare Pages、Netlify、Vercel 都把构建命令设为 `npm run build`，输出目录设为 `dist`。没有环境变量，也没有后端。
 
-| Project | description |
-|---------|-------------|
-| [禾优曼官网](./docs/hum/README.md)  | vue-cli的脚手架 构建生成静态化页面|
-| [禾优曼管理系统](./docs/hum/README.md)   | 个人业余时间做的项目，主要是给猎头用的系统，主要功能 简历管理、项目管理、公司管理等<br> 使用node koajs单页，react全家桶 还有邮箱提醒、文档（xlxs、word、pdf）的解析 |
-| [mock系统](./docs/mock/README.md) | 个人业余时间做的项目，主要是前后端接口对接用的<br> 使用node koajs单页，react全家桶 分空间 项目 人员权限等 |
-| [DSP/SSP广告系统]()     | 给广告主和媒体使用的系统<br> 使用node koajs单页，react全家桶  |
-| [协议管理系统]()         | 给公司法务用的系统<br> 管理各类用户协议、注册协议等，有多种模板选择，编辑生成模板 <br> 使用node koajs单页，react全家桶 |
-| [wone系统]()         | 公司质量部门使用的项目管理系统<br> 有需求，bug等功能 使用node koajs单页，react全家桶 |
-| [流量管理系统]()     | 结合后端配置加算法团队来对广告投放的流量做控制<br>  使用 vue1.x + 团队开发的 UI组件库|
-| [奇货系统]()        | 一个电商管理系统，使用 vue1.x + 团队开发的 UI组件库  |
-| [火眼系统]()        | 查看公司各个业务数据指标<br> 使用 vue1.x + echart + 团队开发的 UI组件库  |
-| [兑吧开发者管理平台]()    | 兑吧官网和开发者使用的平台<br> 功能有H5页面配置商品，创建各类活动工具，上架优惠券商品等<br> 使用技术 vue1.x + echart + 团队开发的 UI组件库 |
-| [lexis-asone](./docs/lexis/README.md)        | 法律搜索库，查询日本各类法律 <br> 使用技术 bankbone + jQuery + seajs + handlebar |
-| [供应商管理系统SRM]()    | 传统行业给供应商使用的系统，使用 Java SSH2 + jQuery |
+这个 PR 不改 GitHub Pages 设置，也不会自动发布。`anthonyli.github.io` 是另一个旧 Jekyll 仓库，和这里无关。如果以后要用 GitHub Pages，建议用 Actions 发布 `dist/`，不要把 Pages 指到仓库根目录，否则源码、`docs/` 和 `history/` 会直接暴露成网站。
 
-#### 活动 H5页面
+检查文案字段和类型：
 
-| Project | description |
-|---------|-------------|
-| [推广落地页面]()  | 主要功能输入手机填写注册  react组件 和 zepto都有  |
-| [大富翁]()         | 摇骰子走步数 zepto |
-| [签到]()         | 每周签到领积分或者元宝类 |
-| [各类抽奖活动工具]()   | 大转盘、竞猜、刮刮卡等 zepto + 前端模块引擎 |
+```bash
+npm run check
+```
 
-#### 应用 app
+## 预览
 
-| Project | description |
-|---------|-------------|
-| [小喜猪app]()         | 贷款超市应用，通过用户信息分析精准推荐合适的贷款产品，使用node koajs单页，react全家桶 |
-| [丰马]()         | 物流贷款应用，使用node koajs单页，react全家桶  |
-| [信贷超人]()         | 信贷经理应用，使用node同构方式，大部分UI组件使用内部维护的UI，flow + react全家桶 |
-| [互银家]()         | 微信公众号应用，使用node同构方式，react全家桶 |
-| [电视猫]()         | 电视APP应用，使用hybrid的方式，UI方面使用jQuery + CSS3布局  |
+桌面宽度 1440：
 
-#### 服务 Service
+![桌面预览](docs/preview/desktop.png)
 
-| Project | description |
-|---------|-------------|
-| [node-api]()  |  提供第三方平台接口包装（省市区，天气，新浪微博，阿里云OSS上传，百度短网址等） |
+窄屏宽度 390：
 
+![窄屏预览](docs/preview/mobile.png)
+
+深色模式跟随系统，页头也可以手动切换。
+
+## 怎么改内容
+
+| 文件 | 改什么 |
+| --- | --- |
+| `src/data/site.json` | 标题、简介、三个数字、导航、页脚、X / GitHub / 邮箱 |
+| `src/data/updates.json` | 本期目录。占位条目把 `placeholder` 设为 `true`，标题里写明「待补充」 |
+| `src/data/channels.json` | 自媒体。有主页就填 `href`，并改掉「待补充」 |
+| `src/data/projects.json` | 近作：名称、介绍、官网、仓库、Star。保持这 7 个公开项目 |
+| `src/data/archive.json` | 2019 年履历。四类名称不要改。没有外链的项目继续让 `href` 为 `null` |
+| `src/data/friends.json` | 朋友的产品。`items` 目前是空数组 |
+| `src/data/about.json` | 关于我正文和右侧事实 |
+
+仓库目录里那三条，是 2026-11-28 从 GitHub 公开提交标题收的，不是文章。有笔记之后，直接换掉对应条目。
+
+朋友区有名单之后，往 `friends.json` 的 `items` 里加对象，空状态会换成轮播：
+
+```json
+{
+  "category": "分类",
+  "name": "产品名",
+  "tagline": "一句话",
+  "summary": "它做什么",
+  "fit": "适合谁",
+  "chips": ["一个特点"],
+  "href": "https://example.com",
+  "cta": "去看看",
+  "mark": "名"
+}
+```
+
+标题用了自托管的 Noto Serif SC 子集，数字用 Newsreader。如果新标题里出现缺字，运行 `npm run fonts` 重新截取子集。
+
+## 2019 年的记录
+
+改版前的 README 原样放在 [`history/2019-readme.md`](history/2019-readme.md)。禾优曼、mock、lexis 的介绍和图片仍在 `docs/hum`、`docs/mock`、`docs/lexis`。页面上的履历只保留原文写过的功能和技术；原文空链接的项目没有补外链。
+
+## 还缺的链接
+
+这些平台只留了入口，没有可核对的主页，所以没有外链：
+
+- 抖音
+- 小红书
+- 哔哩哔哩
+- 微信视频号
+
+也还没有：头像、笔记正文、播客、粉丝数、朋友产品名单。缺的都标了「待补充」，没有用搜索页或编造的数字填上。邮箱用的是原来 README 里的公开地址。
+
+## 页面上的数字
+
+- **16**：编程大约十六年，本人所说的约数。
+- **7**：本页「项目」一节列出的公开近作，不含 2019 年履历。
+- **90**：2026-11-28 统计的公开、非 fork 仓库 Star 合计。
+- 各项目旁的 Star 也是这一天的公开数字：Laya Pilot 65、Vi-Say 9、PageOn 5、Pet Bloom 3、Compare 2、DeckSay 2、AI Relay 1。
+
+之后变了，改 `src/data/site.json` 和 `src/data/projects.json` 里的数字，以及 `figuresAsOf`。
