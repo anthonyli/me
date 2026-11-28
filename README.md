@@ -20,9 +20,13 @@ npm run build
 npm run preview
 ```
 
-`dist/` 可以放到任意静态托管。Cloudflare Pages、Netlify、Vercel 都把构建命令设为 `npm run build`，输出目录设为 `dist`。没有环境变量，也没有后端。
+`npm run build` 会检查正式域名配置：`site` 是 `https://sangmu.me`，`base` 是 `/`，`dist/CNAME` 只有一行 `sangmu.me`。没有环境变量，也没有后端。
 
-这个 PR 不改 GitHub Pages 设置，也不会自动发布。`anthonyli.github.io` 是另一个旧 Jekyll 仓库，和这里无关。如果以后要用 GitHub Pages，建议用 Actions 发布 `dist/`，不要把 Pages 指到仓库根目录，否则源码、`docs/` 和 `history/` 会直接暴露成网站。
+## 发布
+
+正式地址是 <https://sangmu.me>。合并到 `master` 后，`.github/workflows/pages.yml` 用 GitHub Actions 构建 `dist/`，再用 `actions/upload-pages-artifact` 和 `actions/deploy-pages` 发布。Pull Request 只构建、不发布。
+
+仓库的 Pages 现在还没打开。这次用的凭据改不了这个设置（API 403）。请到 `anthonyli/me` 的 Settings → Pages，把 Source 选成 GitHub Actions。不要选 Deploy from a branch，否则仓库根目录会直接被当成网站。
 
 检查文案字段和类型：
 
