@@ -38,7 +38,7 @@
       <span id="hint">拖动旋转 · 点按震荡 · 长按超载 · 抓住星光球</span>
       <span id="badges" aria-label="徽章"></span>
       <span class="foot-actions">
-        <a class="tool" href="#site">站点正文</a>
+        <a class="tool" href="/">返回首页</a>
         <button class="tool" id="replayEntry" type="button">重看开场</button>
       </span>
     </footer>
@@ -51,7 +51,7 @@
     <div id="sub">A CHRISTMAS ANNUAL · 2026</div>
     <div class="entry-controls">
       <button class="tool" id="skipEntry" type="button">跳过开场</button>
-      <a class="tool" href="#site">站点正文</a>
+      <a class="tool" href="/">返回首页</a>
       <button class="tool" id="entrySound" type="button">开启音乐</button>
     </div>
     <div id="flash"></div>
@@ -67,14 +67,6 @@
 </div>
 <noscript>
   <style>
-    #book { display: none !important; }
-    html[data-view="book"] #site { display: block !important; }
-    html[data-view="book"],
-    html[data-view="book"] body {
-      height: auto !important;
-      overflow: auto !important;
-      background: var(--paper) !important;
-      color: var(--ink) !important;
-    }
+    #book.pending-intro #ui { opacity: 1 !important; visibility: visible !important; }
   </style>
 </noscript>

@@ -1,7 +1,6 @@
 ---
 import About from "../components/About.astro";
 import Archive from "../components/Archive.astro";
-import Book from "../components/Book.astro";
 import Channels from "../components/Channels.astro";
 import Contents from "../components/Contents.astro";
 import Footer from "../components/Footer.astro";
@@ -15,20 +14,17 @@ import { validateContent } from "../lib/content";
 validateContent();
 ---
 
-<Base title="我的 AI 圣诞书 · Anthony Li · 2026">
-  <Book />
-  <div id="site">
-    <Mast />
-    <main id="main" tabindex="-1">
-      <Hero />
-      <Contents />
-      <Channels />
-      <Projects />
-      <Archive />
-      <Friends />
-      <About />
-    </main>
-    <Footer />
-  </div>
-  <script is:inline defer src="/xmas/book.js"></script>
+<Base>
+  <Mast />
+  <main id="main">
+    <Hero />
+    <Contents />
+    <Channels />
+    <Projects />
+    <Archive />
+    <Friends />
+    <About />
+  </main>
+  <Footer />
+  <script is:inline defer src="/xmas/accent.js"></script>
 </Base>
