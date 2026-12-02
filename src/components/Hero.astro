@@ -4,33 +4,30 @@ import { site } from "../lib/content";
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="wrap">
-    <h1 id="hero-title">
-      {site.slogan.map((line) => (
-        <span class="ln">{line}</span>
-      ))}
-    </h1>
-    <div class="hero-foot">
-      <div>
-        <p class="lede">我是 <b>{site.name}</b>。{site.intro}</p>
-        <div class="acts">
-          {
-            site.ctas.map((cta) =>
-              cta.style === "button" ? (
-                <Link class="btn" href={cta.href}>
-                  {cta.label}
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6"></path>
-                  </svg>
-                </Link>
-              ) : (
-                <Link class="more" href={cta.href}>
-                  {cta.label}
-                </Link>
-              ),
-            )
-          }
-        </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">2026 · {site.name}</p>
+      <h1 id="hero-title">
+        {site.slogan.map((line) => (
+          <span class="ln">{line}</span>
+        ))}
+      </h1>
+      <p class="lede">我是 <b>{site.name}</b>。{site.intro}</p>
+      <div class="acts">
+        {
+          site.ctas.map((cta) =>
+            cta.style === "button" ? (
+              <Link class="btn" href={cta.href}>
+                {cta.label}
+              </Link>
+            ) : (
+              <Link class="more" href={cta.href}>
+                {cta.label}
+              </Link>
+            ),
+          )
+        }
+        <a class="tool" href="/book">打开圣诞书</a>
       </div>
       <ul class="proof" aria-label="可以核对的数字">
         {
@@ -44,6 +41,10 @@ import { site } from "../lib/content";
           ))
         }
       </ul>
+    </div>
+    <div class="stage">
+      <canvas id="accent" role="img" aria-label="可拖动的粒子装饰"></canvas>
+      <p class="stage-hint">拖动旋转 · 点按震荡</p>
     </div>
   </div>
 </section>
