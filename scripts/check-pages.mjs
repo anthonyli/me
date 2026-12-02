@@ -54,11 +54,17 @@ if (html.includes("笔记、播客期数和粉丝数")) fail("关于我里的待
 for (const url of ["https://pageon.cc", "https://pet.pageon.cc/zh", "https://compare.sangmu.me"]) {
   if (!html.includes(`href="${url}"`)) fail(`首页缺少公开站点：${url}`);
 }
-if (!html.includes("待补充")) fail("未核实的平台不应被写成已有链接");
+for (const phrase of ["待补充", "主页链接还没齐", "下面四个平台的主页链接还没有", "目前写明地址的，只有这里"]) {
+  if (html.includes(phrase)) fail(`首页不应再写：${phrase}`);
+}
+for (const name of ["抖音", "小红书", "哔哩哔哩", "微信视频号"]) {
+  if (html.includes(name)) fail(`首页不应再列没有主页的平台：${name}`);
+}
 if (!html.includes("ABCD伐木雷")) fail("自媒体账号名没有写上");
 const nameCount = html.match(/ABCD伐木雷/g)?.length ?? 0;
 if (nameCount !== 1) fail(`账号名应只在自媒体区写一次，现在是 ${nameCount} 次`);
-if (html.includes(">链接待补充<")) fail("页脚不应再列待补充平台");
+if (!html.includes('href="https://x.com/lianthony292788"')) fail("首页缺少 X");
+if (!html.includes('href="https://github.com/anthonyli"')) fail("首页缺少 GitHub");
 if (html.includes("查看作品实图")) fail("首页不应再放作品实图");
 if (/href="https?:\/\/[^"]*(douyin|xiaohongshu|bilibili|weixin)/i.test(html)) {
   fail("没有核实过的平台主页不应写成链接");

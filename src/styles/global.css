@@ -818,7 +818,7 @@ html.playing-intro body {
 
 .pod {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -856,62 +856,6 @@ html.playing-intro body {
   align-items: center;
   gap: 14px;
   margin-top: 18px;
-}
-
-.eps {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 28px;
-  align-items: center;
-  align-content: center;
-  padding: 22px 22px 22px 8px;
-}
-
-.ep-list { min-width: 0; }
-
-.account-once {
-  text-align: right;
-}
-
-.account-once .kicker { justify-content: flex-end; }
-
-.account-once .account {
-  margin-top: 8px;
-  font-family: var(--serif);
-  font-size: clamp(22px, 2vw, 28px);
-  font-weight: 700;
-  line-height: 1.25;
-  white-space: nowrap;
-  text-shadow: 2px 0 var(--c1), -2px 0 var(--c0);
-}
-
-.account-once small {
-  display: block;
-  margin-top: 8px;
-  color: var(--ink-4);
-}
-
-.ep {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
-  padding: 14px 0;
-  border-top: 1px solid var(--rule);
-}
-
-.ep:first-child { border-top: 0; }
-
-.ep .n { color: var(--a); font-size: 18px; }
-
-.ep h4 { font-size: 16px; font-weight: 650; }
-
-.ep small { color: var(--ink-4); }
-
-.account {
-  margin: 2px 0 0;
-  color: var(--c2);
-  font: 600 14px/1.4 var(--sans);
 }
 
 .quiet,
@@ -1172,11 +1116,6 @@ html.playing-intro body {
   .home-intro-sub { letter-spacing: 0.22em; }
 
   .works { grid-template-columns: 1fr; }
-
-  .eps { grid-template-columns: 1fr; }
-
-  .account-once,
-  .account-once .kicker { text-align: left; justify-content: flex-start; }
 
   .annuals a { grid-template-columns: auto minmax(0, 1fr); }
 
