@@ -42,7 +42,7 @@
     "email": "anthonyli1021@gmail.com"
   },
   "nav": [
-    { "label": "首页", "href": "#top" },
+    { "label": "圣诞书", "href": "#book" },
     { "label": "动态", "href": "#notes" },
     { "label": "内容", "href": "#channels" },
     { "label": "项目", "href": "#projects" },
