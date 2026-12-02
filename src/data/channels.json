@@ -1,12 +1,12 @@
 {
   "kicker": "Channels · 自媒体",
-  "title": ["人在这些平台上，", "主页链接还没齐。"],
+  "title": ["自媒体也在做。", "名字是 ABCD伐木雷。"],
   "featured": {
     "kicker": "X",
     "name": "Anthony Li",
     "handle": "@lianthony292788",
-    "title": "目前写明地址的，只有这里。",
-    "summary": "X 上是 Anthony Li（@lianthony292788）。抖音、小红书、B站和微信视频号也在做，主页链接还没有。这里不拿搜索页或别人的账号充数。",
+    "title": "X 上是 Anthony Li。",
+    "summary": "X 上是 Anthony Li（@lianthony292788）。代码在 GitHub。",
     "href": "https://x.com/lianthony292788",
     "cta": "打开 X"
   },
@@ -16,30 +16,5 @@
       "href": "https://github.com/anthonyli"
     }
   ],
-  "items": [
-    {
-      "index": "01",
-      "name": "抖音",
-      "status": "主页链接待补充",
-      "href": null
-    },
-    {
-      "index": "02",
-      "name": "小红书",
-      "status": "主页链接待补充",
-      "href": null
-    },
-    {
-      "index": "03",
-      "name": "哔哩哔哩",
-      "status": "主页链接待补充",
-      "href": null
-    },
-    {
-      "index": "04",
-      "name": "微信视频号",
-      "status": "主页链接待补充",
-      "href": null
-    }
-  ]
+  "items": []
 }

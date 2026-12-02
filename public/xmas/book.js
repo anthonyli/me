@@ -413,24 +413,13 @@ function showBook(){
  if(wantsMusic)playScore();
  wake();
 }
-function showSite(id,moveFocus){
- document.documentElement.dataset.view='site';
- if($('lightbox').open)$('lightbox').close();
- if(intro)endIntro();
- syncChrome();
- if(music.getAttribute('src'))music.pause();
- clearCountdown();
- const target=document.getElementById(id)||document.getElementById('site');
- const go=function(){
-  if(target)target.scrollIntoView();
-  if(moveFocus){const main=document.getElementById('main');if(main)main.focus({preventScroll:true})}
- };
- requestAnimationFrame(function(){requestAnimationFrame(go)});
+function showSite(id){
+ if(music&&music.getAttribute('src'))music.pause();
+ location.assign(!id||id==='site'||id==='top'?'/':'/#'+id);
 }
 function applyLocation(){
  const id=(location.hash||'').replace(/^#/,'');
- if(SITE.has(id))showSite(id,true);
- else showBook();
+ if(SITE.has(id))showSite(id);
 }
 addEventListener('hashchange',applyLocation);
 
@@ -439,11 +428,9 @@ renderBadges();hud();go(0);size();
 started=true;
 musicLabel();
 syncChrome();
-if(document.documentElement.dataset.view==='site'){
- const id=(location.hash||'#site').replace(/^#/,'');
- const el=document.getElementById(id)||document.getElementById('site');
- if(el)el.scrollIntoView();
- updateTour();
+const bootId=(location.hash||'').replace(/^#/,'');
+if(SITE.has(bootId)){
+ showSite(bootId);
 }else{
  introSeen=true;
  startIntro();
@@ -452,9 +439,6 @@ if(!intro){remaining=dwellTime();updateTour()}
 wake();
 }catch(err){
  console.warn('圣诞书未能启动',err);
- document.documentElement.dataset.view='site';
  const book=document.getElementById('book');
- if(book){book.inert=true;book.setAttribute('aria-hidden','true')}
- const site=document.getElementById('site');
- if(site)site.removeAttribute('aria-hidden');
+ if(book){book.classList.remove('pending-intro');book.classList.remove('intro')}
 }

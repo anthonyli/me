@@ -31,17 +31,11 @@ const year = issueDate().year;
         <li><Link href={`mailto:${site.social.email}`}>{site.social.email}</Link></li>
       </ul>
     </div>
-    <div>
-      <h2>链接待补充</h2>
-      <ul>
-        {site.footer.missing.map((name) => <li>{name}</li>)}
-      </ul>
-    </div>
   </div>
   <div class="foot-b">
     <div class="wrap">
       <span>© {year} {site.name}</span>
-      <span>公开仓库 Star 与目录里的提交，记录于 {site.figuresAsOf}。</span>
+      <span>公开仓库 Star，记录于 {site.figuresAsOf}。</span>
     </div>
   </div>
 </footer>

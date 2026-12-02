@@ -1,0 +1,13 @@
+{
+  "kicker": "Annual",
+  "title": ["圣诞书按年出。", "现在这一本是 2026。"],
+  "items": [
+    {
+      "year": "2026",
+      "name": "我的 AI 圣诞书",
+      "href": "/book",
+      "cta": "打开 2026",
+      "current": true
+    }
+  ]
+}

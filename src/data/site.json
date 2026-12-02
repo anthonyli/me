@@ -6,8 +6,7 @@
   "slogan": ["继续写代码，", "也把事情做出来。"],
   "intro": "大约十六年编程，做过管理，现在仍写代码，同时做产品和自媒体。学术背景不算强，事情主要靠自己推进。",
   "ctas": [
-    { "label": "看看公开项目", "href": "#projects", "style": "button" },
-    { "label": "看最新动态", "href": "#notes", "style": "text" }
+    { "label": "看看公开项目", "href": "#projects", "style": "button" }
   ],
   "stats": [
     {
@@ -42,16 +41,13 @@
     "email": "anthonyli1021@gmail.com"
   },
   "nav": [
-    { "label": "圣诞书", "href": "#book" },
-    { "label": "动态", "href": "#notes" },
+    { "label": "首页", "href": "#top" },
     { "label": "内容", "href": "#channels" },
     { "label": "项目", "href": "#projects" },
-    { "label": "履历", "href": "#archive" },
-    { "label": "推荐", "href": "#friends" },
-    { "label": "关于", "href": "#about" }
+    { "label": "关于", "href": "#about" },
+    { "label": "圣诞书", "href": "#annual" }
   ],
   "footer": {
-    "lead": "代码还在写。产品和自媒体一起做。",
-    "missing": ["抖音", "小红书", "B站", "视频号"]
+    "lead": "代码还在写。产品和自媒体一起做。"
   }
 }
