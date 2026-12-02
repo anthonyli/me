@@ -3,10 +3,6 @@ import Link from "./Link.astro";
 import { projects } from "../lib/content";
 
 const names = ["PageOn", "Pet Bloom", "Compare"] as const;
-const samples: Record<string, string> = {
-  PageOn: "/xmas/samples/pageon.jpg",
-  "Pet Bloom": "/xmas/samples/pet-bloom.jpg",
-};
 const featured = names.flatMap((name) => {
   const item = projects.items.find((project) => project.name === name);
   return item?.site ? [item] : [];
@@ -39,30 +35,12 @@ function host(url: string) {
             <p class="work-meta latin">★ {item.stars}</p>
             <div class="work-acts">
               <Link class="btn" href={item.site!}>打开 {host(item.site!)}</Link>
-              {samples[item.name] ? (
-                <button
-                  class="shot"
-                  type="button"
-                  data-sample={samples[item.name]}
-                  data-name={item.name}
-                  data-label={`${item.name} 公开演示界面`}
-                >
-                  查看作品实图
-                </button>
-              ) : null}
             </div>
           </article>
         ))
       }
     </div>
   </div>
-  <dialog id="feature-box" aria-labelledby="feature-title">
-    <header>
-      <span id="feature-title"></span>
-      <button class="tool" id="feature-close" type="button">关闭</button>
-    </header>
-    <img id="feature-img" alt="" />
-  </dialog>
   <script>
     const cards = [...document.querySelectorAll<HTMLElement>("[data-work]")];
     const picks = [...document.querySelectorAll<HTMLButtonElement>("[data-pick]")];
@@ -74,19 +52,5 @@ function host(url: string) {
         document.dispatchEvent(new CustomEvent("sangmu-feature", { detail: { name } }));
       });
     });
-    const box = document.getElementById("feature-box") as HTMLDialogElement | null;
-    const img = document.getElementById("feature-img") as HTMLImageElement | null;
-    const title = document.getElementById("feature-title");
-    document.querySelectorAll<HTMLButtonElement>("#playworks [data-sample]").forEach((button) => {
-      button.addEventListener("click", () => {
-        if (!box || !img) return;
-        img.src = button.dataset.sample || "";
-        img.alt = button.dataset.label || "";
-        if (title) title.textContent = `${button.dataset.name || ""} · 作品实图`;
-        document.dispatchEvent(new CustomEvent("sangmu-feature", { detail: { name: button.dataset.name || "" } }));
-        box.showModal();
-      });
-    });
-    document.getElementById("feature-close")?.addEventListener("click", () => box?.close());
   </script>
 </section>

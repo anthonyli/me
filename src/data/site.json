@@ -48,12 +48,6 @@
     { "label": "圣诞书", "href": "#annual" }
   ],
   "footer": {
-    "lead": "代码还在写。产品和自媒体一起做。",
-    "missing": [
-      { "name": "抖音", "account": "ABCD伐木雷" },
-      { "name": "小红书", "account": "ABCD伐木雷" },
-      { "name": "B站", "account": "ABCD伐木雷" },
-      { "name": "视频号", "account": "ABCD伐木雷" }
-    ]
+    "lead": "代码还在写。产品和自媒体一起做。"
   }
 }

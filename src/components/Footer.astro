@@ -31,17 +31,6 @@ const year = issueDate().year;
         <li><Link href={`mailto:${site.social.email}`}>{site.social.email}</Link></li>
       </ul>
     </div>
-    <div>
-      <h2>链接待补充</h2>
-      <ul>
-        {site.footer.missing.map((item) => (
-          <li>
-            {item.name}
-            {item.account ? <span class="account"> {item.account}</span> : null}
-          </li>
-        ))}
-      </ul>
-    </div>
   </div>
   <div class="foot-b">
     <div class="wrap">

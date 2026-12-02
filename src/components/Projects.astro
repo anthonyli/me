@@ -5,12 +5,6 @@ import { projects } from "../lib/content";
 function host(url: string) {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
-
-const samples: Record<string, string> = {
-  "Laya Pilot": "/xmas/samples/falcon.jpg",
-  PageOn: "/xmas/samples/pageon.jpg",
-  "Pet Bloom": "/xmas/samples/pet-bloom.jpg",
-};
 ---
 
 <section class="sec" id="projects" aria-labelledby="projects-title">
@@ -38,17 +32,6 @@ const samples: Record<string, string> = {
                 <span class="tag">{item.tag}</span>
               </div>
               <p>{item.summary}</p>
-              {samples[item.name] ? (
-                <button
-                  class="shot"
-                  type="button"
-                  data-sample={samples[item.name]}
-                  data-name={item.name}
-                  data-label={`${item.name} 公开演示界面`}
-                >
-                  查看作品实图
-                </button>
-              ) : null}
               {item.site ? (
                 <Link class="d latin" href={item.repo}>
                   {meta}
@@ -65,26 +48,4 @@ const samples: Record<string, string> = {
       }
     </div>
   </div>
-  <dialog id="workbox" aria-labelledby="workbox-title">
-    <header>
-      <span id="workbox-title"></span>
-      <button class="tool" id="workbox-close" type="button">关闭</button>
-    </header>
-    <img id="workbox-img" alt="" />
-  </dialog>
-  <script>
-    const box = document.getElementById("workbox") as HTMLDialogElement | null;
-    const img = document.getElementById("workbox-img") as HTMLImageElement | null;
-    const title = document.getElementById("workbox-title");
-    document.querySelectorAll<HTMLButtonElement>("#projects [data-sample]").forEach((button) => {
-      button.addEventListener("click", () => {
-        if (!box || !img) return;
-        img.src = button.dataset.sample || "";
-        img.alt = button.dataset.label || "";
-        if (title) title.textContent = `${button.dataset.name || ""} · 作品实图`;
-        box.showModal();
-      });
-    });
-    document.getElementById("workbox-close")?.addEventListener("click", () => box?.close());
-  </script>
 </section>
