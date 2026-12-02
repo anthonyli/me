@@ -1,4 +1,5 @@
 import about from "../data/about.json";
+import annuals from "../data/annuals.json";
 import archive from "../data/archive.json";
 import channels from "../data/channels.json";
 import friends from "../data/friends.json";
@@ -6,7 +7,7 @@ import projects from "../data/projects.json";
 import site from "../data/site.json";
 import updates from "../data/updates.json";
 
-export { about, archive, channels, friends, projects, site, updates };
+export { about, annuals, archive, channels, friends, projects, site, updates };
 
 const publicProjects = ["Laya Pilot", "Vi-Say", "PageOn", "Pet Bloom", "Compare", "DeckSay", "AI Relay"];
 
@@ -111,12 +112,29 @@ export function validateContent() {
   for (const item of channels.items) {
     const href = item.href as string | null;
     if (!href && !item.status.includes("待")) fail(`平台缺链接时要标明待补充：${item.name}`);
+    if (["抖音", "小红书", "哔哩哔哩", "微信视频号"].includes(item.name)) {
+      if (item.account !== "ABCD伐木雷") fail(`平台账号名未写上：${item.name}`);
+      if (href) fail(`平台主页链接还没有核实，不要写成外链：${item.name}`);
+    }
     if (href && !href.startsWith("https://")) fail(`平台链接不是 https：${item.name}`);
   }
 
   for (const item of friendItems()) {
     if (!item.name || !item.summary) fail("朋友项目缺名称或介绍");
     if (item.href && !item.href.startsWith("https://")) fail(`朋友项目链接不是 https：${item.name}`);
+  }
+
+  if (!Array.isArray(annuals.items) || annuals.items.length < 1) fail("圣诞书至少要有一本已经做出来的年份");
+  const years = new Set<string>();
+  for (const item of annuals.items) {
+    if (!/^\d{4}$/.test(item.year)) fail(`圣诞书年份不对：${item.year}`);
+    if (years.has(item.year)) fail(`圣诞书年份重复：${item.year}`);
+    years.add(item.year);
+    if (!item.name || !item.href?.startsWith("/")) fail(`圣诞书缺名称或站内链接：${item.year}`);
+    if (!item.cta) fail(`圣诞书缺入口文字：${item.year}`);
+  }
+  if (!annuals.items.some((item) => item.year === "2026" && item.href === "/book")) {
+    fail("2026 圣诞书应留在 /book");
   }
 
   if (about.paragraphs.length < 2) fail("关于我至少两段");

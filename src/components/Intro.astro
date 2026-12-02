@@ -1,0 +1,122 @@
+---
+import { site } from "../lib/content";
+
+const lines = [
+  [0.2, "> BOOT SANGMU.ME"],
+  [0.95, `> ${site.name.toUpperCase()}`],
+  [1.7, `> ${site.slogan[0].replace(/，$/, "")}`],
+  [2.45, `> ${site.slogan[1].replace(/。$/, "")}`],
+  [3.2, "> HELLO, ANTHONY."],
+];
+---
+
+<script is:inline>
+  try {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hash = (location.hash || "").replace(/^#/, "");
+    const section = ["notes", "channels", "projects", "archive", "friends", "about"].indexOf(hash) >= 0;
+    if (!reduce && !section) document.documentElement.classList.add("playing-intro");
+  } catch (err) {}
+</script>
+<section id="home-intro" aria-label="开场">
+  <div id="home-speed"></div>
+  <pre id="home-boot"></pre>
+  <p class="home-intro-title" id="home-intro-title">
+    {site.slogan[0]}<br /><em>{site.slogan[1]}</em>
+  </p>
+  <p class="home-intro-sub" id="home-intro-sub">{site.name} · 2026</p>
+  <div class="home-intro-controls">
+    <button class="tool" id="skipHome" type="button">跳过开场</button>
+  </div>
+  <div id="home-flash"></div>
+</section>
+<script is:inline type="application/json" id="home-intro-lines" set:html={JSON.stringify(lines)}></script>
+<script is:inline>
+  (function () {
+    const root = document.documentElement;
+    const intro = document.getElementById("home-intro");
+    if (!intro || !root.classList.contains("playing-intro")) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      root.classList.remove("playing-intro");
+      return;
+    }
+    const bootEl = document.getElementById("home-boot");
+    const title = document.getElementById("home-intro-title");
+    const sub = document.getElementById("home-intro-sub");
+    const speed = document.getElementById("home-speed");
+    const flash = document.getElementById("home-flash");
+    const skip = document.getElementById("skipHome");
+    let lines = [];
+    try {
+      lines = JSON.parse(document.getElementById("home-intro-lines").textContent || "[]");
+    } catch (err) {
+      lines = [];
+    }
+    let ended = false;
+    let bootN = -1;
+    let t0 = 0;
+    const DUR = 5.4;
+    function clamp(x, a, b) {
+      return Math.max(a, Math.min(b, x));
+    }
+    function smooth(a, b, t) {
+      const x = clamp((t - a) / (b - a), 0, 1);
+      return x * x * (3 - 2 * x);
+    }
+    function endIntro() {
+      if (ended) return;
+      ended = true;
+      root.classList.remove("playing-intro");
+      const main = document.getElementById("main");
+      if (main) main.setAttribute("tabindex", "-1");
+      if (main) main.focus({ preventScroll: true });
+    }
+    if (skip) {
+      skip.addEventListener("click", endIntro);
+      skip.focus({ preventScroll: true });
+    }
+    addEventListener(
+      "keydown",
+      function (e) {
+        if (!root.classList.contains("playing-intro")) return;
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          endIntro();
+        }
+      },
+      true,
+    );
+    function frame(now) {
+      if (ended) return;
+      if (!t0) t0 = now;
+      const T = (now - t0) / 1000;
+      if (speed) {
+        speed.style.opacity = String(smooth(0.15, 0.8, T) * (1 - smooth(3.6, 4.3, T)) * 0.55);
+        speed.style.transform = "rotate(" + T * 28 + "deg) scale(" + (1 + T * 0.04) + ")";
+      }
+      if (flash) flash.style.opacity = T > 2.35 ? String(Math.exp(-(T - 2.35) * 7) * 0.72) : "0";
+      let n = -1;
+      for (let i = 0; i < lines.length; i++) if (T >= lines[i][0]) n = i;
+      if (bootEl && n !== bootN) {
+        bootN = n;
+        bootEl.textContent = lines.slice(0, n + 1).map(function (row) { return row[1]; }).join("\n");
+      }
+      const titleIn = smooth(2.45, 3.15, T);
+      const titleOut = 1 - smooth(4.35, 5.15, T);
+      if (title) {
+        title.style.opacity = String(titleIn * titleOut);
+        title.style.transform = "translate(-50%, calc(-50% + " + (1 - titleIn) * 18 + "px))";
+      }
+      if (sub) sub.style.opacity = String(smooth(3.15, 3.7, T) * titleOut);
+      if (bootEl) bootEl.style.opacity = String(1 - smooth(4.2, 5.0, T));
+      if (T >= DUR) {
+        endIntro();
+        return;
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+</script>

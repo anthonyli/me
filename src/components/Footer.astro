@@ -34,14 +34,19 @@ const year = issueDate().year;
     <div>
       <h2>链接待补充</h2>
       <ul>
-        {site.footer.missing.map((name) => <li>{name}</li>)}
+        {site.footer.missing.map((item) => (
+          <li>
+            {item.name}
+            {item.account ? <span class="account"> {item.account}</span> : null}
+          </li>
+        ))}
       </ul>
     </div>
   </div>
   <div class="foot-b">
     <div class="wrap">
       <span>© {year} {site.name}</span>
-      <span>公开仓库 Star 与目录里的提交，记录于 {site.figuresAsOf}。</span>
+      <span>公开仓库 Star，记录于 {site.figuresAsOf}。</span>
     </div>
   </div>
 </footer>

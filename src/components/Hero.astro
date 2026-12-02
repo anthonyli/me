@@ -1,10 +1,13 @@
 ---
 import Link from "./Link.astro";
+import annuals from "../data/annuals.json";
 import { site } from "../lib/content";
+
+const edition = annuals.items.find((item) => item.current) ?? annuals.items[annuals.items.length - 1];
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
+  <div class="wrap">
     <div class="hero-copy">
       <p class="kicker">2026 · {site.name}</p>
       <h1 id="hero-title">
@@ -27,7 +30,7 @@ import { site } from "../lib/content";
             ),
           )
         }
-        <a class="tool" href="/book">打开圣诞书</a>
+        <a class="tool" href={edition.href}>{edition.cta}</a>
       </div>
       <ul class="proof" aria-label="可以核对的数字">
         {
@@ -41,10 +44,6 @@ import { site } from "../lib/content";
           ))
         }
       </ul>
-    </div>
-    <div class="stage">
-      <canvas id="accent" role="img" aria-label="可拖动的粒子装饰"></canvas>
-      <p class="stage-hint">拖动旋转 · 点按震荡</p>
     </div>
   </div>
 </section>

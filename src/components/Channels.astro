@@ -41,6 +41,7 @@ import { channels } from "../lib/content";
                 <span class="n latin">{item.index}</span>
                 <div>
                   <h4>{item.name}</h4>
+                  {item.account ? <p class="account">{item.account}</p> : null}
                   <small>{item.status}</small>
                 </div>
               </Link>
@@ -49,6 +50,7 @@ import { channels } from "../lib/content";
                 <span class="n latin">{item.index}</span>
                 <div>
                   <h4>{item.name}</h4>
+                  {item.account ? <p class="account">{item.account}</p> : null}
                   <small>{item.status}</small>
                 </div>
               </article>
