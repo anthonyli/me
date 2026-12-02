@@ -45,6 +45,8 @@ const person = {
     <meta name="twitter:description" content={description} />
     <script is:inline>
       try {
+        const siteHashes = ["#site", "#top", "#notes", "#channels", "#projects", "#archive", "#friends", "#about"];
+        document.documentElement.dataset.view = siteHashes.indexOf(location.hash) >= 0 ? "site" : "book";
         const saved = localStorage.getItem("theme");
         if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
       } catch {}
@@ -52,7 +54,7 @@ const person = {
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
-    <a class="skip" href="#main">跳到主要内容</a>
+    <a class="skip" id="skip-link" href="#panel">跳到书页</a>
     <slot />
     <script>
       const root = document.documentElement;
@@ -89,11 +91,12 @@ const person = {
       window.addEventListener("scroll", onScroll, { passive: true });
 
       const links = [...document.querySelectorAll<HTMLAnchorElement>(".nav a[href^='#']")];
-      const sections = links.flatMap((link) => {
-        const id = link.getAttribute("href");
-        const el = id ? document.querySelector(id) : null;
-        return el ? [{ link, el }] : [];
-      });
+        const siteRoot = document.getElementById("site");
+        const sections = links.flatMap((link) => {
+          const id = link.getAttribute("href");
+          const el = id ? document.querySelector(id) : null;
+          return el && siteRoot?.contains(el) ? [{ link, el }] : [];
+        });
 
       if (sections.length > 0) {
         const visible = new Map<Element, number>();
@@ -116,6 +119,9 @@ const person = {
               if (section.link === best.link) section.link.setAttribute("aria-current", "location");
               else section.link.removeAttribute("aria-current");
             }
+            document.querySelectorAll(".nav a[href='#book']").forEach((link) => {
+              link.removeAttribute("aria-current");
+            });
           },
           { rootMargin: "-30% 0px -55% 0px", threshold: [0, 0.25, 0.6] },
         );

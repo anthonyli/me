@@ -1,0 +1,80 @@
+<div id="book" class="pending-intro">
+  <canvas id="gl" role="img" aria-label="赛博粒子圣诞树。拖动旋转，点按震荡，长按超载"></canvas>
+  <div class="fx" id="scan"></div>
+  <div id="ui">
+    <header class="bar" id="bar">
+      <span class="brand"><b aria-hidden="true">✴</b>XMAS//2026</span>
+      <div class="hud" aria-label="游戏进度">
+        <span id="lv">LV 1</span>
+        <span class="xpbar"><i id="xpfill"></i></span>
+        <span id="combo"></span>
+      </div>
+      <div class="tools">
+        <button class="tool" id="tour" type="button">自动播放</button>
+        <button class="tool" id="sound" type="button" aria-pressed="false">开启音乐</button>
+        <button class="tool" id="theme" type="button">霓虹</button>
+      </div>
+    </header>
+    <section class="panel" id="panel" tabindex="-1" aria-live="polite">
+      <div class="kicker" id="kicker">2026 · The Christmas Annual</div>
+      <h1 id="title">我的 AI<br /><em>圣诞书</em></h1>
+      <p class="body" id="desc">
+        写代码，做工具，给一座城市配上旁白。我把今年和 AI 一起做出来的东西，装订成这本可以点亮的书。
+      </p>
+      <div class="chart" id="chart" hidden></div>
+      <div class="readout" id="readout"></div>
+      <p class="note" id="note"></p>
+      <button class="sample" id="sample" type="button" hidden>
+        <img id="thumb" alt="" width="80" height="46" />查看作品实图
+      </button>
+      <div class="act">
+        <button class="primary" id="forward" type="button">打开这本书</button>
+        <button class="back" id="back" type="button" hidden>上一页</button>
+      </div>
+      <div class="en" id="caption">Clothbound Christmas Edition</div>
+    </section>
+    <nav class="ribbon" id="nav" aria-label="书页目录"></nav>
+    <footer>
+      <span id="hint">拖动旋转 · 点按震荡 · 长按超载 · 抓住星光球</span>
+      <span id="badges" aria-label="徽章"></span>
+      <span class="foot-actions">
+        <a class="tool" href="#site">站点正文</a>
+        <button class="tool" id="replayEntry" type="button">重看开场</button>
+      </span>
+    </footer>
+  </div>
+  <div id="orbs"></div>
+  <div id="toast" role="status"></div>
+  <section id="entry" hidden aria-label="赛博三维开场">
+    <div id="speed"></div>
+    <pre id="boot"></pre>
+    <div id="sub">A CHRISTMAS ANNUAL · 2026</div>
+    <div class="entry-controls">
+      <button class="tool" id="skipEntry" type="button">跳过开场</button>
+      <a class="tool" href="#site">站点正文</a>
+      <button class="tool" id="entrySound" type="button">开启音乐</button>
+    </div>
+    <div id="flash"></div>
+  </section>
+  <audio id="score" preload="none" loop></audio>
+  <dialog id="lightbox" aria-labelledby="imageTitle">
+    <header>
+      <span id="imageTitle"></span>
+      <button class="tool" id="closeBox" type="button">关闭</button>
+    </header>
+    <img id="large" alt="" />
+  </dialog>
+</div>
+<noscript>
+  <style>
+    #book { display: none !important; }
+    html[data-view="book"] #site { display: block !important; }
+    html[data-view="book"],
+    html[data-view="book"] body {
+      height: auto !important;
+      overflow: auto !important;
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+    }
+  </style>
+</noscript>
