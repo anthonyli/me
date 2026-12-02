@@ -1,4 +1,5 @@
 @import "./fonts.css";
+@import "./book.css";
 
 :root {
   --paper: #fff;

@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -33,6 +34,26 @@ for (const href of cssFiles) {
   const css = await readFile(path.join(root, "dist", file), "utf8");
   if (rooted(css)) fail(`样式里出现了 /me/：${file}`);
   if (!/url\(\s*["']?\/fonts\//.test(css)) fail(`字体没有从站点根目录加载：${file}`);
+}
+
+if (!html.includes('id="book"')) fail("首页缺少圣诞书");
+if (!html.includes("站点正文")) fail("首页缺少进入站点正文的入口");
+if (!html.includes("跳过开场")) fail("开场不能跳过");
+if (!html.includes('preload="none"')) fail("音乐不应在首屏预加载");
+if (html.includes("score.m4a") || html.includes("data:audio")) fail("首页 HTML 不应内嵌或预取背景音乐");
+if (!html.includes("Laya Pilot") || !html.includes("调酒师")) fail("正式站点正文不在首页里");
+if (!html.includes("待补充")) fail("未核实的平台不应被写成已有链接");
+const bookPath = path.join(root, "dist/xmas/book.js");
+if (!existsSync(bookPath)) fail("缺少 dist/xmas/book.js");
+else {
+  const bookJs = await readFile(bookPath, "utf8");
+  if (!bookJs.includes("const N=small?7500:15000")) fail("小屏粒子数量没有降下来");
+  if (!bookJs.includes("wantsMusic=false")) fail("音乐默认应是关闭");
+  if (!bookJs.includes("/xmas/score.m4a")) fail("开启音乐后应加载独立音频文件");
+  if (!bookJs.includes("合计 590 条")) fail("圣诞书里的 2026 会话统计丢了");
+}
+for (const asset of ["dist/xmas/score.m4a", "dist/xmas/samples/pageon.jpg", "dist/xmas/samples/pet-bloom.jpg", "dist/xmas/samples/falcon.jpg"]) {
+  if (!existsSync(path.join(root, asset))) fail(`缺少按需资源：${asset}`);
 }
 
 if (!process.exitCode) console.log("pages ok");

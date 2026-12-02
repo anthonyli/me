@@ -15,7 +15,7 @@ const year = issueDate().year;
       <h2>站内</h2>
       <ul>
         {
-          site.nav.slice(1).map((item) => (
+          site.nav.map((item) => (
             <li>
               <a href={item.href}>{item.label}</a>
             </li>
