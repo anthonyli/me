@@ -1,0 +1,11 @@
+---
+import Book from "../components/Book.astro";
+import Base from "../layouts/Base.astro";
+
+const description = "写代码，做工具，给一座城市配上旁白。我把今年和 AI 一起做出来的东西，装订成这本可以点亮的书。";
+---
+
+<Base book title="我的 AI 圣诞书 · Anthony Li · 2026" description={description}>
+  <Book />
+  <script is:inline defer src="/xmas/book.js"></script>
+</Base>

@@ -36,13 +36,48 @@ for (const href of cssFiles) {
   if (!/url\(\s*["']?\/fonts\//.test(css)) fail(`字体没有从站点根目录加载：${file}`);
 }
 
-if (!html.includes('id="book"')) fail("首页缺少圣诞书");
-if (!html.includes("站点正文")) fail("首页缺少进入站点正文的入口");
-if (!html.includes("跳过开场")) fail("开场不能跳过");
-if (!html.includes('preload="none"')) fail("音乐不应在首屏预加载");
+if (html.includes('id="book"') || html.includes('id="accent"') || html.includes('id="gl"')) {
+  fail("首页不应再放圣诞书或圣诞树");
+}
+if (html.includes("/xmas/accent.js")) fail("首页不应再加载粒子树");
+if (!html.includes('id="play-lv"') || !html.includes("/xmas/play.js")) fail("首页缺少可玩层");
+if (!html.includes("跳过开场")) fail("首页开场不能跳过");
+if (!html.includes("prefers-reduced-motion")) fail("首页开场应在减少动态时跳过");
+if (!html.includes('href="/book"') || !html.includes("打开 2026")) fail("首页缺少标明 2026 的圣诞书入口");
+if (html.includes('href="#notes"') || html.includes('href="#friends"') || html.includes('href="#archive"') || html.includes('id="archive"')) {
+  fail("动态、推荐和履历不应再留在首页");
+}
+if (!html.includes("继续写代码")) fail("首页缺少正式标题");
 if (html.includes("score.m4a") || html.includes("data:audio")) fail("首页 HTML 不应内嵌或预取背景音乐");
 if (!html.includes("Laya Pilot") || !html.includes("调酒师")) fail("正式站点正文不在首页里");
-if (!html.includes("待补充")) fail("未核实的平台不应被写成已有链接");
+if (html.includes("笔记、播客期数和粉丝数")) fail("关于我里的待补充说明不应再出现");
+for (const url of ["https://pageon.cc", "https://pet.pageon.cc/zh", "https://compare.sangmu.me"]) {
+  if (!html.includes(`href="${url}"`)) fail(`首页缺少公开站点：${url}`);
+}
+for (const phrase of ["待补充", "主页链接还没齐", "下面四个平台的主页链接还没有", "目前写明地址的，只有这里"]) {
+  if (html.includes(phrase)) fail(`首页不应再写：${phrase}`);
+}
+for (const name of ["抖音", "小红书", "哔哩哔哩", "微信视频号"]) {
+  if (html.includes(name)) fail(`首页不应再列没有主页的平台：${name}`);
+}
+if (!html.includes("ABCD伐木雷")) fail("自媒体账号名没有写上");
+const nameCount = html.match(/ABCD伐木雷/g)?.length ?? 0;
+if (nameCount !== 1) fail(`账号名应只在自媒体区写一次，现在是 ${nameCount} 次`);
+if (!html.includes('href="https://x.com/lianthony292788"')) fail("首页缺少 X");
+if (!html.includes('href="https://github.com/anthonyli"')) fail("首页缺少 GitHub");
+if (html.includes("查看作品实图")) fail("首页不应再放作品实图");
+if (/href="https?:\/\/[^"]*(douyin|xiaohongshu|bilibili|weixin)/i.test(html)) {
+  fail("没有核实过的平台主页不应写成链接");
+}
+const bookHtmlPath = path.join(root, "dist/book/index.html");
+if (!existsSync(bookHtmlPath)) fail("缺少 /book 页面");
+else {
+  const bookHtml = await readFile(bookHtmlPath, "utf8");
+  if (!bookHtml.includes("跳过开场")) fail("圣诞书开场不能跳过");
+  if (!bookHtml.includes('preload="none"')) fail("圣诞书音乐不应预加载");
+  if (bookHtml.includes("score.m4a") || bookHtml.includes("data:audio")) fail("圣诞书 HTML 不应内嵌或预取背景音乐");
+  if (!bookHtml.includes('href="/"')) fail("圣诞书应能返回首页");
+}
 const bookPath = path.join(root, "dist/xmas/book.js");
 if (!existsSync(bookPath)) fail("缺少 dist/xmas/book.js");
 else {

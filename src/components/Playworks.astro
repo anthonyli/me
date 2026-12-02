@@ -1,0 +1,56 @@
+---
+import Link from "./Link.astro";
+import { projects } from "../lib/content";
+
+const names = ["PageOn", "Pet Bloom", "Compare"] as const;
+const featured = names.flatMap((name) => {
+  const item = projects.items.find((project) => project.name === name);
+  return item?.site ? [item] : [];
+});
+
+function host(url: string) {
+  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+}
+---
+
+<section class="sec" id="playworks" aria-labelledby="playworks-title">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <span class="k">Sites · {projects.starsAsOf}</span>
+        <h2 id="playworks-title">
+          PageOn、Pet Bloom、Compare。
+        </h2>
+      </div>
+    </div>
+    <div class="works">
+      {
+        featured.map((item, index) => (
+          <article class:list={["work", { on: index === 0 }]} data-work={item.name}>
+            <button class="work-pick" type="button" data-pick={item.name} aria-pressed={index === 0 ? "true" : "false"}>
+              <span class="tag">{item.tag}</span>
+              <span class="work-name">{item.name}</span>
+            </button>
+            <p>{item.summary}</p>
+            <p class="work-meta latin">★ {item.stars}</p>
+            <div class="work-acts">
+              <Link class="btn" href={item.site!}>打开 {host(item.site!)}</Link>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+  <script>
+    const cards = [...document.querySelectorAll<HTMLElement>("[data-work]")];
+    const picks = [...document.querySelectorAll<HTMLButtonElement>("[data-pick]")];
+    picks.forEach((button) => {
+      button.addEventListener("click", () => {
+        const name = button.dataset.pick || "";
+        for (const card of cards) card.classList.toggle("on", card.dataset.work === name);
+        for (const pick of picks) pick.setAttribute("aria-pressed", String(pick === button));
+        document.dispatchEvent(new CustomEvent("sangmu-feature", { detail: { name } }));
+      });
+    });
+  </script>
+</section>

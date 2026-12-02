@@ -21,6 +21,7 @@ const projects = await readJson("projects.json");
 const archive = await readJson("archive.json");
 const friends = await readJson("friends.json");
 const about = await readJson("about.json");
+const annuals = await readJson("annuals.json");
 
 if (!site.name || !Array.isArray(site.slogan) || site.slogan.length < 2) {
   fail("site.json 需要姓名和至少两行标题");
@@ -74,16 +75,35 @@ if (archiveCount !== 22) fail(`履历应保留 22 个历史项目，现在是 ${
 if (!existsSync(path.join(root, "history/2019-readme.md"))) fail("缺少归档 README：history/2019-readme.md");
 if (!String(archive.source?.href ?? "").startsWith(docPrefix)) fail("履历原文链接应指向本仓库");
 
-for (const item of channels.items ?? []) {
-  if (!item.href && !String(item.status ?? "").includes("待")) {
-    fail(`平台缺链接时要标明待补充：${item.name}`);
-  }
+if (!Array.isArray(channels.items) || channels.items.length !== 0) {
+  fail("首页不再列没有主页的平台");
 }
+const channelCopy = [
+  ...(channels.title ?? []),
+  channels.featured?.title,
+  channels.featured?.summary,
+].join("");
+if ((channelCopy.match(/ABCD伐木雷/g) ?? []).length !== 1) fail("自媒体文案里账号名应只出现一次");
+for (const phrase of ["待补充", "主页链接还没齐", "下面四个平台的主页链接还没有", "抖音", "小红书", "哔哩哔哩", "微信视频号"]) {
+  if (channelCopy.includes(phrase)) fail(`自媒体文案不应再写：${phrase}`);
+}
+if (channels.featured?.href !== "https://x.com/lianthony292788") fail("X 地址被改掉了");
+if (!channels.also?.some((item) => item.href === "https://github.com/anthonyli")) fail("GitHub 地址被改掉了");
 
 if (!Array.isArray(friends.items)) fail("friends.json 的 items 必须是数组");
 for (const item of friends.items) {
   if (!item.name || !item.summary) fail("朋友项目缺名称或介绍");
 }
+
+if (!Array.isArray(annuals.items) || annuals.items.length < 1) fail("圣诞书至少要有一本已经做出来的年份");
+const years = new Set();
+for (const item of annuals.items) {
+  if (!/^\d{4}$/.test(item.year ?? "")) fail(`圣诞书年份不对：${item.year}`);
+  if (years.has(item.year)) fail(`圣诞书年份重复：${item.year}`);
+  years.add(item.year);
+  if (!item.name || !String(item.href ?? "").startsWith("/")) fail(`圣诞书缺名称或站内链接：${item.year}`);
+}
+if (!annuals.items.some((item) => item.year === "2026" && item.href === "/book")) fail("2026 圣诞书应留在 /book");
 
 if ((about.paragraphs ?? []).length < 2) fail("关于我至少两段");
 const aboutText = `${(about.paragraphs ?? []).join("")}${(about.facts ?? []).map((fact) => fact.value).join("")}`;
