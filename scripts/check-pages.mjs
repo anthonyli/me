@@ -36,12 +36,28 @@ for (const href of cssFiles) {
   if (!/url\(\s*["']?\/fonts\//.test(css)) fail(`字体没有从站点根目录加载：${file}`);
 }
 
-if (html.includes('id="book"') || html.includes("跳过开场")) fail("首页不应再是整页圣诞书");
-if (!html.includes('href="/book"')) fail("首页缺少打开圣诞书的入口");
+if (html.includes('id="book"') || html.includes('id="accent"') || html.includes('id="gl"')) {
+  fail("首页不应再放圣诞书或圣诞树");
+}
+if (html.includes("/xmas/accent.js")) fail("首页不应再加载粒子树");
+if (!html.includes('id="play-lv"') || !html.includes("/xmas/play.js")) fail("首页缺少可玩层");
+if (!html.includes("跳过开场")) fail("首页开场不能跳过");
+if (!html.includes("prefers-reduced-motion")) fail("首页开场应在减少动态时跳过");
+if (!html.includes('href="/book"') || !html.includes("打开 2026")) fail("首页缺少标明 2026 的圣诞书入口");
+if (html.includes('href="#notes"') || html.includes('href="#friends"') || html.includes('href="#archive"') || html.includes('id="archive"')) {
+  fail("动态、推荐和履历不应再留在首页");
+}
 if (!html.includes("继续写代码")) fail("首页缺少正式标题");
 if (html.includes("score.m4a") || html.includes("data:audio")) fail("首页 HTML 不应内嵌或预取背景音乐");
 if (!html.includes("Laya Pilot") || !html.includes("调酒师")) fail("正式站点正文不在首页里");
+for (const url of ["https://pageon.cc", "https://pet.pageon.cc/zh", "https://compare.sangmu.me"]) {
+  if (!html.includes(`href="${url}"`)) fail(`首页缺少公开站点：${url}`);
+}
 if (!html.includes("待补充")) fail("未核实的平台不应被写成已有链接");
+if (!html.includes("ABCD伐木雷")) fail("自媒体账号名没有写上");
+if (/href="https?:\/\/[^"]*(douyin|xiaohongshu|bilibili|weixin)/i.test(html)) {
+  fail("没有核实过的平台主页不应写成链接");
+}
 const bookHtmlPath = path.join(root, "dist/book/index.html");
 if (!existsSync(bookHtmlPath)) fail("缺少 /book 页面");
 else {
@@ -50,13 +66,6 @@ else {
   if (!bookHtml.includes('preload="none"')) fail("圣诞书音乐不应预加载");
   if (bookHtml.includes("score.m4a") || bookHtml.includes("data:audio")) fail("圣诞书 HTML 不应内嵌或预取背景音乐");
   if (!bookHtml.includes('href="/"')) fail("圣诞书应能返回首页");
-}
-const accentPath = path.join(root, "dist/xmas/accent.js");
-if (!existsSync(accentPath)) fail("缺少首页粒子装饰");
-else {
-  const accent = await readFile(accentPath, "utf8");
-  if (!accent.includes("const N = small ? 650 : 2200")) fail("首页窄屏粒子数量没有降下来");
-  if (!accent.includes("prefers-reduced-motion")) fail("首页粒子应尊重减少动态");
 }
 const bookPath = path.join(root, "dist/xmas/book.js");
 if (!existsSync(bookPath)) fail("缺少 dist/xmas/book.js");

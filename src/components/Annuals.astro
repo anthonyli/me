@@ -1,0 +1,29 @@
+---
+import annuals from "../data/annuals.json";
+---
+
+<section class="sec" id="annual" aria-labelledby="annual-title">
+  <div class="wrap">
+    <div class="sh">
+      <div>
+        <span class="k">{annuals.kicker}</span>
+        <h2 id="annual-title">
+          {annuals.title[0]}<br />{annuals.title[1]}
+        </h2>
+      </div>
+    </div>
+    <ul class="annuals">
+      {
+        annuals.items.map((item) => (
+          <li>
+            <a href={item.href}>
+              <b class="latin">{item.year}</b>
+              <span>{item.name}</span>
+              <span class="cta">{item.cta}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

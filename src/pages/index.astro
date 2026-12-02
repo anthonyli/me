@@ -1,12 +1,12 @@
 ---
 import About from "../components/About.astro";
-import Archive from "../components/Archive.astro";
+import Annuals from "../components/Annuals.astro";
 import Channels from "../components/Channels.astro";
-import Contents from "../components/Contents.astro";
 import Footer from "../components/Footer.astro";
-import Friends from "../components/Friends.astro";
 import Hero from "../components/Hero.astro";
+import Intro from "../components/Intro.astro";
 import Mast from "../components/Mast.astro";
+import Playworks from "../components/Playworks.astro";
 import Projects from "../components/Projects.astro";
 import Base from "../layouts/Base.astro";
 import { validateContent } from "../lib/content";
@@ -15,16 +15,19 @@ validateContent();
 ---
 
 <Base>
+  <Intro />
   <Mast />
   <main id="main">
     <Hero />
-    <Contents />
+    <Playworks />
+    <Annuals />
     <Channels />
     <Projects />
-    <Archive />
-    <Friends />
     <About />
   </main>
   <Footer />
-  <script is:inline defer src="/xmas/accent.js"></script>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div id="orbs"></div>
+  <div id="play-toast" role="status"></div>
+  <script is:inline defer src="/xmas/play.js"></script>
 </Base>

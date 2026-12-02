@@ -76,7 +76,7 @@ const samples: Record<string, string> = {
     const box = document.getElementById("workbox") as HTMLDialogElement | null;
     const img = document.getElementById("workbox-img") as HTMLImageElement | null;
     const title = document.getElementById("workbox-title");
-    document.querySelectorAll<HTMLButtonElement>("[data-sample]").forEach((button) => {
+    document.querySelectorAll<HTMLButtonElement>("#projects [data-sample]").forEach((button) => {
       button.addEventListener("click", () => {
         if (!box || !img) return;
         img.src = button.dataset.sample || "";
