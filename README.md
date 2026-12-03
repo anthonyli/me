@@ -42,30 +42,6 @@ npm run preview
 
 仓库的 Pages 现在还没打开。这次用的凭据改不了这个设置（API 403）。请到 `anthonyli/me` 的 Settings → Pages，把 Source 选成 GitHub Actions。不要选 Deploy from a branch，否则仓库根目录会直接被当成网站。
 
-`anthonyli.github.io` 是另一个旧 Jekyll 仓库，不要改它，也不要在那个仓库里绑定 `sangmu.me`。
-
-### 阿里云解析
-
-`sangmu.me` 的 NS 是 `dns3.hichina.com`、`dns4.hichina.com`。不要改 NS。到阿里云云解析 DNS 里给这个域名加记录，主机记录 `@` 就是顶级域。
-
-| 主机记录 | 类型 | 记录值 |
-| --- | --- | --- |
-| `@` | A | `185.199.108.153` |
-| `@` | A | `185.199.109.153` |
-| `@` | A | `185.199.110.153` |
-| `@` | A | `185.199.111.153` |
-| `@` | AAAA | `2606:50c0:8000::153` |
-| `@` | AAAA | `2606:50c0:8001::153` |
-| `@` | AAAA | `2606:50c0:8002::153` |
-| `@` | AAAA | `2606:50c0:8003::153` |
-| `www` | CNAME | `anthonyli.github.io` |
-
-`www` 的 CNAME 只是让 `www.sangmu.me` 走到 GitHub Pages，再跳到 `https://sangmu.me`。这不是去修改 `anthonyli.github.io` 仓库。
-
-不要改 `compare.sangmu.me`。它已经 CNAME 到 `software-compare.pages.dev`，和这个主页无关。
-
-解析生效后，GitHub 会给 `sangmu.me` 申请 HTTPS，有时要几分钟到一天。如果 Pages 设置页另外给出一条域名验证 TXT，按它显示的内容原样添加，不要自己编一条。
-
 检查文案字段和类型：
 
 ```bash
