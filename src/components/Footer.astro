@@ -3,13 +3,15 @@ import Link from "./Link.astro";
 import { issueDate, site } from "../lib/content";
 
 const year = issueDate().year;
+const supportImage = "/support/sangmu.png";
 ---
 
-<footer class="foot">
+<footer class="foot" id="footer">
   <div class="wrap foot-top">
     <div>
       <p class="foot-name">{site.name}</p>
       <p class="foot-lead">{site.footer.lead}</p>
+      <a class="support-link" href={supportImage} aria-haspopup="dialog" aria-controls="support-dialog">支持桑木</a>
     </div>
     <div>
       <h2>站内</h2>
@@ -39,3 +41,47 @@ const year = issueDate().year;
     </div>
   </div>
 </footer>
+
+<dialog id="support-dialog" aria-labelledby="support-title">
+  <header>
+    <h2 id="support-title">支持桑木</h2>
+    <form method="dialog"><button>关闭</button></form>
+  </header>
+  <img src={supportImage} width="1152" height="1152" loading="lazy" alt="桑木的微信赞赏码" />
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#support-dialog");
+  document.querySelector<HTMLAnchorElement>(".support-link")?.addEventListener("click", (event) => {
+    if (!dialog?.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    dialog.showModal();
+  });
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>
+
+<style>
+  .support-link {
+    display: inline-block;
+    margin-top: .75rem;
+    padding: .2rem .8rem;
+    border: 1px solid var(--edge);
+    color: var(--a);
+  }
+  #support-dialog {
+    margin: auto;
+    padding: 0;
+    width: min(30rem, 92vw, max(15rem, calc(100dvh - 5rem)));
+    max-height: 94dvh;
+    border: 1px solid var(--edge);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  #support-dialog::backdrop { background: #02040cdb; }
+  #support-dialog header { display: flex; justify-content: space-between; align-items: center; padding: .5rem 1rem; }
+  #support-dialog h2 { margin: 0; font-size: 1rem; }
+  #support-dialog button { cursor: pointer; padding: .25rem .5rem; background: none; border: 0; color: var(--a); }
+  #support-dialog img { width: 100%; height: auto; }
+</style>
