@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+
+const intro = "我想陪孩子们从做小游戏开始，慢慢认识 AI，看看它能帮上什么忙。他们可以把脑子里的玩法讲给 AI 听，也可以问它：“我想让小人跳得更高，该怎么改？”等游戏跑起来，亲手玩一遍，看看和自己想的是不是一样，再说说想改哪里。这里收着他们做出来的小游戏，点开就能玩。";
+const games = [
+  { title: "余晖突击", genre: "横版跑射", href: "/kids/ember-run.html", cover: "/kids/ember-run.png" },
+];
+---
+
+<Base title="孩子们的作品 · Anthony Li" description={intro}>
+  <main id="main" class="wrap shelf">
+    <a class="home" href="/">← 返回首页</a>
+    <header>
+      <h1>孩子们的作品</h1>
+      <p>{intro}</p>
+    </header>
+    <ul aria-label="小游戏">
+      {games.map((game) => (
+        <li>
+          <a class="game" href={game.href}>
+            <img src={game.cover} alt="" width="640" height="320" />
+            <div class="caption">
+              <div><h2>{game.title}</h2><span>{game.genre}</span></div>
+              <strong>开始玩 <span aria-hidden="true">→</span></strong>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>
+
+<style>
+  .shelf { padding-block: 2rem 5rem; }
+  .home { color: var(--a); }
+  header { margin-block: clamp(2.5rem, 7vw, 5rem) 2rem; }
+  h1, h2 { font-family: var(--serif); }
+  h1 { font-size: clamp(2.25rem, 6vw, 4rem); line-height: 1.2; }
+  p { max-width: 39em; margin-top: 1rem; color: var(--ink-2); line-height: 1.9; }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1.5rem; }
+  .game { display: block; border: 1px solid var(--edge); background: var(--panel); }
+  .game:hover, .game:focus-visible { border-color: var(--a); }
+  img { width: 100%; height: auto; image-rendering: pixelated; }
+  .caption { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; }
+  h2 { font-size: 1.5rem; }
+  .caption div span { color: var(--ink-3); font-size: .875rem; }
+  strong { color: var(--a); }
+</style>
