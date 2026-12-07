@@ -550,18 +550,62 @@ Potato, help me figure out what I haven't told you about this process yet. Ask m
 
 <p>他建议描述流程时用语音听写，把步骤、你关注什么、用哪些工具、怎么检查对错、信息来自哪里、反馈来自哪里一股脑说出来。</p>
 
-<p>2026-10-31 的短指南（<a href="https://x.com/poteto/status/2116576229319233596">https://x.com/poteto/status/2116576229319233596</a> 与 <a href="https://x.com/poteto/status/2116580481236115933">https://x.com/poteto/status/2116580481236115933</a>），摘要如下，非原文：</p>
+<p>2026-10-31 的短指南是两则原帖。下面是英文原文，不是摘要。第一则来源：<a href="https://x.com/poteto/status/2116576229319233596">https://x.com/poteto/status/2116576229319233596</a></p>
 
-<ul>
-<li>把自己想成给实习生做入职培训：先介绍你自己和你的工作，再问它能怎么自动化。</li>
-<li>最喜欢的技巧：用语音或转写，把信息全倒出来，最后让它 restate this in your own words 来确认它理解对了。</li>
-<li>边给指示边让它为自己写 skills，这样长对话里也能一致；还可以让它建一个私有 GitHub 仓库存放。</li>
-<li>少而精的 bot 比一大堆更好管理。</li>
-<li>让 bot 写脚本来自动化，因为代码比让 bot 亲自做更省 token；让它指出哪些步骤可以变成脚本和 skills。</li>
-<li>定时 routine 他建议最频繁每小时一次；事件触发的要先过滤事件，否则会很贵。</li>
-</ul>
+```
+here’s a short grok bot guide on how i create high quality bots and manage my team. ask @bot to read this post and help you improve your team!
 
-<p>2026-11-17 的另一条（<a href="https://x.com/poteto/status/2122774297840398639">https://x.com/poteto/status/2122774297840398639</a>）也提到：花 10 分钟用语音把你的流程讲完，发送前让 bot 用自己的话复述一遍。</p>
+• add dr eggbot to your team! he’s my bot designer that i use to create bots
+• you don’t need a lot of bots. a few good bots can be more useful and easier to manage than a large team
+• tell your bots to create skills for itself as you give it instructions on how to do tasks. this lets them do them more consistently even over long conversations. you can even ask it to create a private github repo for you to store all your skills if you want them preserved independently
+• add connectors, use the vault, and give access to all the tools you use to do your work. you can also ask your bot to setup its own email and it can sign up for its own accounts for better separation 
+• thinking about all the work you do by hand, or steps in your workflows where you have to copy and paste information back to your bot. ask your bot how it can do that for you instead!
+• imagine you hired an intern, how would you onboard them and help them do the work correctly and efficiently? introduce yourself to your bot and describe the work you do, then ask it how it can help you automate it
+
+and my favorite tip: use voice mode or the transcription option! it’s a good way to just brain dump a lot of information. then, at the end, tell your bot to “restate this in your own words” so you can confirm it understood you
+```
+
+<p>原帖里点名的那句提示词：</p>
+
+```
+restate this in your own words
+```
+
+<p>第二则来源：<a href="https://x.com/poteto/status/2116580481236115933">https://x.com/poteto/status/2116580481236115933</a></p>
+
+```
+more tips:
+
+• routines help your bot be more proactive. you can setup a scheduled one, like “check our issue tracker every morning for new bugs”, or a subscription routine that responds to something happening, like “whenever i get an email from client X, automatically summarize and add their feedback and suggestions to my notion doc”
+• routines can be expensive if they fire too often. hourly is the most frequent interval i would recommend for scheduled ones, and for a subscription you should filter the events first
+• ask your bot to write code for you to automate tasks! code is much more efficient as it doesn’t require as many tokens as the bot doing the task itself. just ask your bot which parts of your workflows could be turned into scripts and skills instead. and tell it to store the scripts in a private github repo
+• if you work on a team plan, share your bot in slack! it’s a great way to share workflows with your colleagues, and to reuse high quality bots your team already maintains
+• think like a manager: how do you get bots to do your tasks with the same or even better quality than you can? if you can setup your bots this way, this frees you up to do much more ambitious things
+```
+
+<p>第二则里的两个 routine 例子，原文如下：</p>
+
+```
+check our issue tracker every morning for new bugs
+```
+
+```
+whenever i get an email from client X, automatically summarize and add their feedback and suggestions to my notion doc
+```
+
+<p>2026-11-17 的另一条也是原帖，不是转述。来源：<a href="https://x.com/poteto/status/2122774297840398639">https://x.com/poteto/status/2122774297840398639</a></p>
+
+```
+grok @bot is both a great teammate and also a personal assistant! the more context you give it through connectors, the more powerful and capable it becomes
+
+try giving bot your most ambitious tasks. ask it to help you save money, help you find new customers/clients, and handle your workflows from end to end. you will find that bot will pay for itself many times over
+
+the best way to do this is to use voice dictation and just talk for 10 minutes telling it everything it needs to know about your workflows. walk bot through it like you would if you hired someone, and you’re onboarding them
+
+just before you send the message, ask it to restate it back to you in its own words to confirm it got what you said right. 
+
+if there are specific tools/apps you use, mention that in your monologue, and bot will ask to connect to them. you can also ask bot to save its own skills so it can repeat your workflows exactly how you like it!
+```
 
 <h2 id="config">七、配置、规则与工具</h2>
 
