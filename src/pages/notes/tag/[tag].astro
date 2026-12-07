@@ -1,0 +1,23 @@
+---
+import NoteList from "../../../components/NoteList.astro";
+import NotesLayout from "../../../layouts/Notes.astro";
+import { allNotes, notesWithTag, tags } from "../../../lib/notes";
+
+export async function getStaticPaths() {
+  const notes = await allNotes();
+  return tags(notes).map((tag) => ({ params: { tag } }));
+}
+
+const tag = Astro.params.tag;
+if (!tag) throw new Error("缺少标签");
+const notes = notesWithTag(await allNotes(), tag);
+---
+
+<NotesLayout title={`${tag} · 笔记 · Anthony Li`} description={`标签「${tag}」下的笔记。`}>
+  <header class="note-head">
+    <p class="kicker">标签</p>
+    <h1>{tag}</h1>
+    <p><a class="more" href="/notes">全部笔记</a></p>
+  </header>
+  <NoteList notes={notes} current={{ kind: "tag", value: tag }} empty="这个标签下还没有笔记。" />
+</NotesLayout>
