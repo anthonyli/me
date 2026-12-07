@@ -195,6 +195,36 @@
   line-height: 1.55;
 }
 
+.note-body .prompt-copy {
+  position: relative;
+  margin: 1rem 0;
+}
+
+.note-body .prompt-copy pre {
+  margin: 0;
+  padding-top: 46px;
+}
+
+.prompt-copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  min-height: 32px;
+  padding: 7px 10px;
+  border: 1px solid var(--edge);
+  background: #0a1024;
+  color: var(--c2);
+  font: 600 12px/1 var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.prompt-copy-btn:hover,
+.prompt-copy-btn.is-copied {
+  border-color: var(--c2);
+  background: #17234a;
+}
+
 .note-body :not(pre) > code {
   color: var(--c2);
   font-family: var(--mono);
@@ -205,4 +235,6 @@
 
 @media (max-width: 640px) {
   .note-bar .wm { font-size: 18px; }
+  .note-body .prompt-copy pre { padding-top: 56px; }
+  .prompt-copy-btn { min-height: 44px; padding-inline: 14px; }
 }
