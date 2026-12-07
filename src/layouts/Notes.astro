@@ -35,5 +35,63 @@ const { title, description } = Astro.props;
       anchor.target = "_blank";
       anchor.rel = "noopener noreferrer";
     });
+
+    function blockText(pre: HTMLPreElement) {
+      const lines = pre.querySelectorAll<HTMLElement>(".line");
+      if (lines.length > 0) return [...lines].map((line) => line.textContent ?? "").join("\n");
+      return pre.querySelector("code")?.textContent ?? pre.textContent ?? "";
+    }
+
+    async function writeClipboard(text: string) {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.top = "0";
+      area.style.left = "-9999px";
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      area.remove();
+      if (!ok) throw new Error("copy failed");
+    }
+
+    document.querySelectorAll<HTMLPreElement>(".note-body pre").forEach((pre) => {
+      const wrap = document.createElement("div");
+      wrap.className = "prompt-copy";
+      pre.before(wrap);
+      wrap.append(pre);
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "prompt-copy-btn";
+      button.textContent = "复制";
+      button.setAttribute("aria-label", "复制这段提示词");
+      wrap.prepend(button);
+
+      let reset = 0;
+      const show = (label: string, copied: boolean) => {
+        button.textContent = label;
+        button.classList.toggle("is-copied", copied);
+        button.setAttribute("aria-label", label === "复制" ? "复制这段提示词" : label);
+        window.clearTimeout(reset);
+        if (label !== "复制") {
+          reset = window.setTimeout(() => show("复制", false), 1600);
+        }
+      };
+
+      button.addEventListener("click", async () => {
+        try {
+          await writeClipboard(blockText(pre));
+          show("已复制", true);
+        } catch {
+          show("未复制", false);
+        }
+      });
+    });
   </script>
 </Base>
