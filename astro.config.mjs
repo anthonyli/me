@@ -5,6 +5,11 @@ export default defineConfig({
   site: "https://sangmu.me",
   base: "/",
   output: "static",
+  markdown: {
+    shikiConfig: {
+      theme: "github-dark",
+    },
+  },
   server: {
     port: 4477,
     host: true,

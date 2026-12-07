@@ -80,8 +80,9 @@ npm run check
 | `src/data/archive.json` | 2019 年履历。四类名称不要改。没有外链的项目继续让 `href` 为 `null` |
 | `src/data/friends.json` | 朋友的产品。`items` 目前是空数组 |
 | `src/data/about.json` | 关于我正文和右侧事实 |
+| `src/content/notes/` | 笔记。一篇一个 Markdown，front matter 写 `title`、`description`、`date`、`category`（一个）和 `tags`（多个）。列表在 `/notes`，分类在 `/notes/category/…`，标签在 `/notes/tag/…` |
 
-仓库目录里那三条，是 2026-11-28 从 GitHub 公开提交标题收的，不是文章。有笔记之后，直接换掉对应条目。
+仓库目录里那三条，是 2026-11-28 从 GitHub 公开提交标题收的，不是文章。写完的笔记放在 `src/content/notes`，从导航进 `/notes`。首页这份目录仍然不放正文。
 
 朋友区有名单之后，往 `friends.json` 的 `items` 里加对象，空状态会换成轮播：
 
@@ -107,7 +108,7 @@ npm run check
 
 ## 还没有放上首页的
 
-头像、笔记正文、播客、粉丝数、朋友产品名单都还没有。没有核实过的地址不要写进首页，也不要编网址。邮箱用的是原来 README 里的公开地址。
+头像、播客、粉丝数、朋友产品名单都还没有。笔记在 `/notes`，首页正文里不放目录。没有核实过的地址不要写进首页，也不要编网址。邮箱用的是原来 README 里的公开地址。
 
 ## 页面上的数字
 

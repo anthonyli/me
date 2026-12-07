@@ -1,0 +1,39 @@
+---
+import "../styles/notes.css";
+import Footer from "../components/Footer.astro";
+import { site } from "../lib/content";
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <header class="note-bar">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label={`${site.name} 首页`}>
+        <span class="mark" aria-hidden="true">{site.mark}</span>
+        <span class="wm">{site.name}</span>
+      </a>
+      <nav class="note-nav" aria-label="站内">
+        <a href="/notes" aria-current="page">笔记</a>
+        <a href="/">首页</a>
+      </nav>
+      <button class="tool" type="button" data-palette-toggle>霓虹</button>
+    </div>
+  </header>
+  <main id="main" class="wrap note-main">
+    <slot />
+  </main>
+  <Footer />
+  <script>
+    document.querySelectorAll<HTMLAnchorElement>(".note-body a[href^='http']").forEach((anchor) => {
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+    });
+  </script>
+</Base>

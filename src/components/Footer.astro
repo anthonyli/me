@@ -4,6 +4,10 @@ import { issueDate, site } from "../lib/content";
 
 const year = issueDate().year;
 const supportImage = "/support/sangmu.png";
+
+function navHref(href: string) {
+  return href.startsWith("#") ? `/${href}` : href;
+}
 ---
 
 <footer class="foot" id="footer">
@@ -19,7 +23,7 @@ const supportImage = "/support/sangmu.png";
         {
           site.nav.map((item) => (
             <li>
-              <a href={item.href}>{item.label}</a>
+              <a href={navHref(item.href)}>{item.label}</a>
             </li>
           ))
         }

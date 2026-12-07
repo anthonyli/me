@@ -45,6 +45,7 @@
     { "label": "内容", "href": "#channels" },
     { "label": "项目", "href": "#projects" },
     { "label": "关于", "href": "#about" },
+    { "label": "笔记", "href": "/notes" },
     { "label": "孩子们的作品", "href": "/kids/" },
     { "label": "圣诞书", "href": "#annual" }
   ],
