@@ -23,9 +23,12 @@ function currentFor(kind: "category" | "tag", value: string) {
         notes.map((note) => (
           <article class="entry">
             <div class="m">
-              <time class="latin" datetime={note.data.date}>
-                {note.data.date}
-              </time>
+              <span class="when">
+                创建于
+                <time class="latin" datetime={note.data.date}>
+                  {note.data.date}
+                </time>
+              </span>
               <a href={categoryPath(note.data.category)} aria-current={currentFor("category", note.data.category)}>
                 {note.data.category}
               </a>

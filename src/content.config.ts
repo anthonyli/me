@@ -16,6 +16,7 @@ const notes = defineCollection({
   schema: z.object({
     title: z.string().min(1),
     description: z.string().min(1),
+    // 创建日期。正文和列表都显示，不随后来的修改自动更新。
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     category: term,
     tags: z.array(term).min(1),
