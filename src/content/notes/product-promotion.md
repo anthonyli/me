@@ -11,7 +11,7 @@ tags:
 <aside class="source-note">
 <p>写给：做了一个产品（网站、工具、App），但不懂 SEO，想让更多人找到它的人。</p>
 <p>整理日期：2026-12-10（北京时间）。内容来自：哥飞公众号，Google 官方（含 Danny Sullivan、John Mueller），Ahrefs（Tim Soulo 等），Backlinko（Brian Dean 等），Moz，Semrush，GEO 学术论文，保哥（张文保），Paul Graham，Hacker News 和 Product Hunt 官方规则。每条关键结论后都附出处链接。标「<strong>补充</strong>」的是我加的常规做法，没有出处。</p>
-<p>各位作者的逐个分析按人分篇，见下方链接。哥飞文章简称 G1–G29 的原文见 <a href="/notes/gefei#sources">哥飞笔记的出处表</a>。</p>
+<p>各位作者的原文提炼在按人分篇的笔记里，链接见下方。哥飞有正文的文章按主题写在 <a href="/notes/gefei">哥飞这篇</a>，读不到的篇目标在文末。</p>
 <p>按人分类：<a href="/notes/gefei">哥飞</a> · <a href="/notes/google-search">Google</a> · <a href="/notes/ahrefs">Ahrefs</a> · <a href="/notes/backlinko">Backlinko</a> · <a href="/notes/moz">Moz</a> · <a href="/notes/semrush">Semrush</a> · <a href="/notes/geo-paper">GEO 论文</a> · <a href="/notes/baoge">保哥</a> · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/product-hunt">Product Hunt</a> · <a href="/notes/seo-geo-consensus">汇总</a></p>
 </aside>
 
@@ -268,7 +268,7 @@ tags:
 | 看什么 | 在哪看 | 发现问题怎么改 | 出处 |
 |---|---|---|---|
 | 哪些页面没被收录 | GSC「网页」报告 | 先给它们加内链，不要急着加新页面 | [哥飞 新站不批量](https://mp.weixin.qq.com/s/X4lIBRE_tjjLNMhU1jfQdA)、[哥飞 内链](https://mp.weixin.qq.com/s/s3wjxhNTrfqj5go6hFqXJg) |
-| 曝光高、点击率低的词 | GSC「效果」报告 | 改 Title 和 Description | [哥飞 1000UV 案例](https://mp.weixin.qq.com/s/zQBG7BeCWYv9NkpLcyAAvQ) |
+| 曝光高、点击率低的词 | GSC「效果」报告 | 先改已经有排名的页，不要急着为同一个词再做一页。公开案例里，一个词 7 天曝光 43125、平均排名 6.4、点击率 2.1%、点击 886；改完现有页之后排名到第 2，当天点击过了 900。那 20 分钟具体改了哪一行，原文没写 | [哥飞 1000UV 案例](https://mp.weixin.qq.com/s/zQBG7BeCWYv9NkpLcyAAvQ) |
 | AI 概览带来的曝光 | GSC 生成式 AI 报告 | 补内容、更新事实 | [Google AI 指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) |
 | 停留时间、跳出率 | 统计后台 | 放宽免费试用，补小工具和内页 | [哥飞 排名回升](https://mp.weixin.qq.com/s/FFHZTTnfOxERt-kQ7If3cw) |
 | 排名下降 | GSC | 先看竞争是否变强，再改内容和体验、加外链 | [哥飞 真相](https://mp.weixin.qq.com/s/_OtniXBdKlKUuz_5zr9UKw) |

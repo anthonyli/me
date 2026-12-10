@@ -1,27 +1,34 @@
 ---
 title: "Moz：Rand Fishkin 与 Beginner's Guide to SEO"
-description: "Moz《Beginner's Guide to SEO》里的 SEO 需求层次。Rand Fishkin 是 Moz 创始人。"
+description: "Moz 入门指南把 SEO 写成七层：先能被抓取，再写能回答问题的内容，然后才是关键词、体验、链接和摘要。"
 date: "2026-12-10"
 category: "Moz"
 tags:
   - "SEO"
 ---
 <aside class="source-note">
-<p>整理日期：2026-12-10（北京时间）。每条观点都来自我本次实际打开读过的原文，链接附在旁边。「依据」只写能从原文页面核实的事实（作者简介、发表处等），不写传闻。标「二手」的内容，是我从第三方文章里看到的引述，原始页面没有打开。</p>
-<p>哥飞文章的简称（G1、G2……）链到公众号原文。出处表在 <a href="/notes/gefei#sources">哥飞这篇笔记</a>。</p>
-<p>按人分类：<a href="/notes/gefei">哥飞</a> · <a href="/notes/google-search">Google</a> · <a href="/notes/ahrefs">Ahrefs</a> · <a href="/notes/backlinko">Backlinko</a> · <a href="/notes/semrush">Semrush</a> · <a href="/notes/geo-paper">GEO 论文</a> · <a href="/notes/baoge">保哥</a> · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/product-hunt">Product Hunt</a> · <a href="/notes/seo-geo-consensus">汇总</a> · <a href="/notes/product-promotion">推广</a></p>
+<p>提炼自 Moz 的 <a href="https://moz.com/beginners-guide-to-seo">Beginner's Guide to SEO</a>。指南很长，抓取到的是总览和各章要解决的问题，不是每一章的全部正文。下面只写这一份材料里说清楚的部分。</p>
+<p>按人分类：<a href="/notes/gefei">哥飞</a> · <a href="/notes/google-search">Google</a> · <a href="/notes/product-promotion">推广</a></p>
 </aside>
 
-- **是谁**：Moz 是老牌 SEO 工具公司，它的入门指南是经典教材。Rand Fishkin 是 Moz 创始人（Moz 页面原话「Our founder, Rand Fishkin」）。
-- **读过的文章**：Beginner's Guide to SEO [https://moz.com/beginners-guide-to-seo](https://moz.com/beginners-guide-to-seo)
-- **核心观点**：「Mozlow 的 SEO 需求层次」，原文列出的 7 步依次是：
-  1. 能被抓取（Crawl accessibility）；
-  2. 有回答搜索者问题的内容；
-  3. 关键词优化；
-  4. 良好的体验（含加载速度）；
-  5. 值得分享、能带来链接和引用的内容；
-  6. 能提升点击率的标题、URL 和描述；
-  7. 摘要和结构化数据（snippet/schema）。
-  指南另有一条：搜索引擎奖励「用户优先」。
-- **对推广产品可直接用的做法**：按这个金字塔从底往上排查，底层没做好不要先做上层。
-- **与哥飞的一致和分歧**：一致。哥飞「先保证后端渲染再谈其他」（[G2](https://mp.weixin.qq.com/s/ibWT766ftLAq2LrH4wMUWw)）和 Moz 把可抓取放在最底层，是同一个顺序。没发现明显分歧。
+Moz 把这份指南写成给愿意动手试的人。它覆盖的范围是：找出能带来合格访问的词，让网站对搜索引擎友好，争取链接，并把网站独有的价值讲出去。搜索在变，但基础仍然能拉开差距。
+
+## 先满足底层，再谈上层
+
+创始人 Rand Fishkin 照着马斯洛的需求层次，做了一座他们称为 Mozlow 的 SEO 金字塔。人在没有食物时谈不上爱；网站在爬虫读不到时，后面的优化也没用。指南用这座金字塔排出七步：
+
+1. 能被抓取，引擎读得到网站。
+2. 有能回答搜索者问题的内容。
+3. 做了关键词优化，让人和引擎都看得出主题。
+4. 体验好，包括加载快、用着顺。
+5. 内容值得被分享，从而带来链接、引用和转发。
+6. 标题、URL 和描述写得让人愿意点。
+7. 摘要和结构化数据，让你在结果页里显出来。
+
+顺序就是整本指南的目录，不是七件可以同时开工的事。
+
+## 每一章在解决什么
+
+快速入门是一份清单，用来把站点的基本项先对齐。SEO 101 给完全的新手：SEO 是什么、为什么重要、该怎么想这件事。搜索引擎如何工作这一章只讲一件事：如果机器人找不到你，后面全白做。它说明机器人怎么在网上爬、怎么把网站放进索引。关键词研究从用户出发，因为引擎奖励的是用户想找的东西，章节里是找词和判断受众在找什么的方法。站内优化把研究落到页面上：设计、体验、信息架构，以及发布方式怎么改，页面才更显眼、更对得上读者。技术一章认为要懂一点技术，才能和开发对齐，也才能把响应式、robots 指令、结构化数据和 meta 用上，告诉谷歌这个站是干什么的、该为哪些查询出现。链接和权威是在前面都齐了之后，去争取别的站和有影响力的人的注意。衡量这一章说 SEO 的一部分就是知道什么有效、什么无效，然后改做法。术语表用来对付行话。
+
+指南建议认真做搜索流量的人从头读到尾，按自己的速度，并顺着文中的资源继续看。Moz 另外有一门付费的 SEO Essentials 认证，用视频、练习和测验把同一套基础收成可以展示的证书。那是课程产品，不是指南正文里的方法。
