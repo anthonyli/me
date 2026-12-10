@@ -8,7 +8,7 @@ tags:
 ---
 <aside class="source-note">
 <p>提炼自 Moz 的 <a href="https://moz.com/beginners-guide-to-seo">Beginner's Guide to SEO</a>。指南很长，抓取到的是总览和各章要解决的问题，不是每一章的全部正文。下面只写这一份材料里说清楚的部分。</p>
-<p>按人分类：<a href="/notes/gefei">哥飞</a> · <a href="/notes/google-search">Google</a> · <a href="/notes/product-promotion">Anthony Li</a></p>
+<p>按人分类：<a href="/notes/gefei">哥飞</a> · <a href="/notes/google-search">Google</a> · <a href="/notes/product-promotion">推广指南</a></p>
 </aside>
 
 Moz 把这份指南写成给愿意动手试的人。它覆盖的范围是：找出能带来合格访问的词，让网站对搜索引擎友好，争取链接，并把网站独有的价值讲出去。搜索在变，但基础仍然能拉开差距。

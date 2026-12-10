@@ -12,7 +12,7 @@ tags:
 <p>写给：做了一个产品（网站、工具、App），但不懂 SEO，想让更多人找到它的人。</p>
 <p>整理日期：2026-12-10（北京时间）。内容来自：哥飞公众号，Google 官方（含 Danny Sullivan、John Mueller），Ahrefs（Tim Soulo 等），Backlinko（Brian Dean 等），Moz，Semrush，GEO 学术论文，保哥（张文保），Paul Graham，Hacker News 和 Product Hunt 官方规则。每条关键结论后都附出处链接。标「<strong>补充</strong>」的是我加的常规做法，没有出处。</p>
 <p>各位作者的原文提炼在按人分篇的笔记里，链接见下方。哥飞有正文的文章按主题写在 <a href="/notes/gefei">哥飞这篇</a>，读不到的篇目标在文末。</p>
-<p>按人分类：<a href="/notes/gefei">哥飞</a> · <a href="/notes/google-search">Google</a> · <a href="/notes/ahrefs">Ahrefs</a> · <a href="/notes/backlinko">Backlinko</a> · <a href="/notes/moz">Moz</a> · <a href="/notes/semrush">Semrush</a> · <a href="/notes/geo-paper">GEO 论文</a> · <a href="/notes/baoge">保哥</a> · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/product-hunt">Product Hunt</a> · <a href="/notes/seo-geo-consensus">Anthony Li</a></p>
+<p>按人分类：<a href="/notes/gefei">哥飞</a> · <a href="/notes/google-search">Google</a> · <a href="/notes/ahrefs">Ahrefs</a> · <a href="/notes/backlinko">Backlinko</a> · <a href="/notes/moz">Moz</a> · <a href="/notes/semrush">Semrush</a> · <a href="/notes/geo-paper">GEO 论文</a> · <a href="/notes/baoge">保哥</a> · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/product-hunt">Product Hunt</a> · <a href="/notes/seo-geo-consensus">汇总</a></p>
 </aside>
 
 ## 第一部分：先搞懂 8 个词（只要 5 分钟）

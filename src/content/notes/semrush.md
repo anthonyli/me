@@ -9,7 +9,7 @@ tags:
 ---
 <aside class="source-note">
 <p>提炼自 Alex Lindley 2026-05-19 的 <a href="https://www.semrush.com/blog/google-publishes-generative-ai-search-guide/">Google publishes guide to optimizing for generative AI search</a>。这是对谷歌文档的读后说明。谷歌那份指南原文的抓取不在这批材料里，指南页本身标为原文未能读取；下面只写 Semrush 文章里转述和引用的部分。作者简介写他是 managing editor，管过 10 年以上的内容和 SEO 团队。</p>
-<p>按人分类：<a href="/notes/google-search">Google</a> · <a href="/notes/ahrefs">Ahrefs</a> · <a href="/notes/product-promotion">Anthony Li</a></p>
+<p>按人分类：<a href="/notes/google-search">Google</a> · <a href="/notes/ahrefs">Ahrefs</a> · <a href="/notes/product-promotion">推广指南</a></p>
 </aside>
 
 Lindley 写，谷歌在 2026-05-15 发布了《Optimizing your website for generative AI features on Google Search》，由 John Mueller 在 Search Central 博客宣布，并放进文档里新的 Generative AI fundamentals。文章约 3 分钟读完。内容多半是把过去一年在会上、博客和采访里说过的话收成文档，分成五块：生成式 AI 搜索里 SEO 还有没有用；把基础 SEO 用到生成式 AI 上；哪些事不用做；代理式体验；接下来盯什么。

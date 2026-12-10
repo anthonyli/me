@@ -8,7 +8,7 @@ tags:
 ---
 <aside class="source-note">
 <p>提炼自 Jake Crump 2026-03-10 写的 <a href="https://help.producthunt.com/en/articles/9883485-product-hunt-featuring-guidelines">Product Hunt Featuring Guidelines</a>。2026 年 11 月那则「新版发布指南已上线」的论坛公告，抓取文件几乎是空的，原文未能读取，下面不写它。</p>
-<p>按人分类：<a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/product-promotion">Anthony Li</a></p>
+<p>按人分类：<a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/product-promotion">推广指南</a></p>
 </aside>
 
 Product Hunt 想在首页放最新、也最有影响的科技产品。不是每件提交都能上首页。主要看数字产品和服务，而且必须是现在就能用的。
