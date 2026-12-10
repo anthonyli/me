@@ -21,7 +21,10 @@ const { Content } = await render(note);
       <p class="kicker">笔记</p>
       <h1>{note.data.title}</h1>
       <p class="byline">
-        <time class="latin" datetime={note.data.date}>{note.data.date}</time>
+        <span class="when">
+          创建于
+          <time class="latin" datetime={note.data.date}>{note.data.date}</time>
+        </span>
         <span>分类</span>
         <a href={categoryPath(note.data.category)}>{note.data.category}</a>
       </p>
