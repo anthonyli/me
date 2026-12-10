@@ -10,7 +10,7 @@ tags:
 ---
 <aside class="source-note">
 <p>下面是对公众号「哥飞」已保存正文的提炼，用自己的话概括论点、做法、例子和数字。链接只作出处。付费社群的招募段落没有收进来。65 篇清单里没有保存到正文、这次也打不开原文的，标在文末「原文未能读取」，没有补写内容。</p>
-<p>按人分类：<a href="/notes/google-search">Google</a> · <a href="/notes/ahrefs">Ahrefs</a> · <a href="/notes/backlinko">Backlinko</a> · <a href="/notes/moz">Moz</a> · <a href="/notes/semrush">Semrush</a> · <a href="/notes/geo-paper">GEO 论文</a> · <a href="/notes/baoge">保哥</a> · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/product-hunt">Product Hunt</a> · <a href="/notes/seo-geo-consensus">汇总</a> · <a href="/notes/product-promotion">推广</a></p>
+<p>按人分类：<a href="/notes/google-search">Google</a> · <a href="/notes/ahrefs">Ahrefs</a> · <a href="/notes/backlinko">Backlinko</a> · <a href="/notes/moz">Moz</a> · <a href="/notes/semrush">Semrush</a> · <a href="/notes/geo-paper">GEO 论文</a> · <a href="/notes/baoge">保哥</a> · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/product-hunt">Product Hunt</a> · <a href="/notes/seo-geo-consensus">Anthony Li</a> · <a href="/notes/product-promotion">Anthony Li</a></p>
 </aside>
 
 哥飞写的是出海网站怎么从谷歌拿免费流量。他反复把排名拆成三步：标题和 H1 让页面进入候选，外链把页面推进前十，用户是否留下来决定最终名次。新站不要一上来生成海量页面；先做有人搜、竞争少的词，一页一页做出能被收录、有点击的精品页。正文必须在服务器返回的 HTML 里，工具站也要写文字说明。

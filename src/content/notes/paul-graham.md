@@ -8,7 +8,7 @@ tags:
 ---
 <aside class="source-note">
 <p>提炼自 Paul Graham 2013 年 7 月的 <a href="https://paulgraham.com/ds.html">Do Things that Don't Scale</a>。Y Combinator 是他参与创办的创业营。</p>
-<p>按人分类：<a href="/notes/gefei">哥飞</a> · <a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/product-promotion">推广</a></p>
+<p>按人分类：<a href="/notes/gefei">哥飞</a> · <a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/product-promotion">Anthony Li</a></p>
 </aside>
 
 很多人以为产品做出来、放上网，更好的捕鼠器会让人自己找上门，否则就是市场不存在。Graham 说公司起飞通常是因为创始人推了一把。像老汽车要先用手摇把发动，引擎转起来之后才会自己转。
