@@ -1,6 +1,6 @@
 ---
 title: "哥飞（对照基准）"
-description: "出海 SEO 独立开发者哥飞的核心观点，以及这些笔记里 G1–G29 的原文链接。"
+description: "把已读到的哥飞公众号文章按主题提炼成正文：排名机制、页面做法、关键词、链接和技术细节。读不到原文的篇目单独列出。"
 date: "2026-12-10"
 category: "哥飞"
 tags:
@@ -9,58 +9,285 @@ tags:
   - "AISEO"
 ---
 <aside class="source-note">
-<p>整理日期：2026-12-10（北京时间）。每条观点都来自我本次实际打开读过的原文，链接附在旁边。「依据」只写能从原文页面核实的事实（作者简介、发表处等），不写传闻。标「二手」的内容，是我从第三方文章里看到的引述，原始页面没有打开。</p>
-<p>文中的简称（G1、G2……）链到公众号原文，<a href="#sources">文末出处表</a>列出 G1–G29。</p>
+<p>下面是对公众号「哥飞」已保存正文的提炼，用自己的话概括论点、做法、例子和数字。链接只作出处。付费社群的招募段落没有收进来。65 篇清单里没有保存到正文、这次也打不开原文的，标在文末「原文未能读取」，没有补写内容。</p>
 <p>按人分类：<a href="/notes/google-search">Google</a> · <a href="/notes/ahrefs">Ahrefs</a> · <a href="/notes/backlinko">Backlinko</a> · <a href="/notes/moz">Moz</a> · <a href="/notes/semrush">Semrush</a> · <a href="/notes/geo-paper">GEO 论文</a> · <a href="/notes/baoge">保哥</a> · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/product-hunt">Product Hunt</a> · <a href="/notes/seo-geo-consensus">汇总</a> · <a href="/notes/product-promotion">推广</a></p>
 </aside>
 
-- **是谁**：出海 SEO 独立开发者，公众号「哥飞」，X 账号 @gefei55，运营付费社群「哥飞的朋友们」（new.web.cafe）。
-- **依据**：公众号长期更新 SEO 教程（我读过的文章发表于 2023-09 到 2025-12）；第三方开源项目 OpenGeFei 按主题整理了他 405 篇文章。
-- **核心观点**（简称的原文见文末出处）：
-  1. 正文必须服务端渲染。他认为谷歌不会为小网站执行 JS。〔[G2](https://mp.weixin.qq.com/s/ibWT766ftLAq2LrH4wMUWw)、[G3](https://mp.weixin.qq.com/s/Dgf_3fJmNrBWj6u76essUw)〕
-  2. 用户要什么就做什么页面，不要只写博客。〔[G23](https://mp.weixin.qq.com/s/bbqFltIfMlUkTQLfM6LAlg)〕
-  3. TDK 改成 TDH：Title、Description、H1，不再写 keywords。〔[G1](https://mp.weixin.qq.com/s/41O1gg8bfU5MdmKkann8Aw)〕
-  4. 新站先做新词、低竞争词；搜索量来自「共识」。〔[G10](https://mp.weixin.qq.com/s/_OtniXBdKlKUuz_5zr9UKw)、[G15](https://mp.weixin.qq.com/s/F4Z3HmA25GJvUPeqUW3zXw)、[G17](https://mp.weixin.qq.com/s/EvOmXsY-gX4_Ntxw_PK7aw)〕
-  5. 新站批量上页面必死，先一页一页做出能被收录的精品页。〔[G14](https://mp.weixin.qq.com/s/X4lIBRE_tjjLNMhU1jfQdA)、[G15](https://mp.weixin.qq.com/s/F4Z3HmA25GJvUPeqUW3zXw)〕
-  6. 内链、外链都传权重；nofollow 也有用；可以照着竞争对手的外链来源去做。〔[G8](https://mp.weixin.qq.com/s/-872PpGl9bX_Ya0Jo0GGwg)、[G10](https://mp.weixin.qq.com/s/_OtniXBdKlKUuz_5zr9UKw)、[G21](https://mp.weixin.qq.com/s/7fz5Ff2Gga6TkXyYSiGN9w)、[G25](https://mp.weixin.qq.com/s/s3wjxhNTrfqj5go6hFqXJg)〕
-  7. 用户行为影响排名：停留时间、跳出率、人均页数。〔[G16](https://mp.weixin.qq.com/s/eDjezFKVMypoGK_R1bAHQw)、[G26](https://mp.weixin.qq.com/s/tr2uOLXGfaj9GKKURLIWJQ)、[G27](https://mp.weixin.qq.com/s/FFHZTTnfOxERt-kQ7If3cw)〕
-  8. 域名和 URL 里带关键词能提升权重。〔[G28](https://mp.weixin.qq.com/s/m7qjSN1AoXFQdorBmhe6Nw)〕
-  9. 多语言要有独立网址，配 canonical 和 hreflang。〔[G3](https://mp.weixin.qq.com/s/Dgf_3fJmNrBWj6u76essUw)、[G4](https://mp.weixin.qq.com/s/C4Q_h6gYOp_fohELvAfQMQ)、[G18](https://mp.weixin.qq.com/s/zjPfzncjUGyhAVo6lTz8ow)〕
-  10. AISEO：把信息放在高权重平台上，写成确定的结论句。〔[G12](https://mp.weixin.qq.com/s/8GlF3K6ZddK1KQ4M_hexlw)、[G13](https://mp.weixin.qq.com/s/vVxhdgwlnwWd64Ia1mSTHQ)〕
+哥飞写的是出海网站怎么从谷歌拿免费流量。他反复把排名拆成三步：标题和 H1 让页面进入候选，外链把页面推进前十，用户是否留下来决定最终名次。新站不要一上来生成海量页面；先做有人搜、竞争少的词，一页一页做出能被收录、有点击的精品页。正文必须在服务器返回的 HTML 里，工具站也要写文字说明。
 
-<h2 id="sources">出处</h2>
+## 排名是怎么定的
 
-<p>这些笔记里的简称 G1–G29，对应公众号「哥飞」的文章。标题和日期来自 2026-12-10 整理的出处表。</p>
+### 谷歌多久给新站流量
 
-| 简称 | 文章 | 日期 |
-| --- | --- | --- |
-| G1 | [【哥飞SEO教程】从 TDK 到 TDH](https://mp.weixin.qq.com/s/41O1gg8bfU5MdmKkann8Aw) | 2024-04-06 |
-| G2 | [【哥飞SEO教程】如果不想要谷歌给的免费流量，你就用前端渲染吧](https://mp.weixin.qq.com/s/ibWT766ftLAq2LrH4wMUWw) | 2024-04-07 |
-| G3 | [【哥飞SEO教程】如何制作出SEO友好的网页？先从学习谷歌是如何理解我们网页开始](https://mp.weixin.qq.com/s/Dgf_3fJmNrBWj6u76essUw) | 2024-04-19 |
-| G4 | [【哥飞SEO教程】再聊 Canonical 标签](https://mp.weixin.qq.com/s/C4Q_h6gYOp_fohELvAfQMQ) | 2024-05-16 |
-| G5 | [【哥飞SEO教程】如何用做内容的方式做好AI工具站](https://mp.weixin.qq.com/s/VVC13q_rar8Qsbz_a7JcrA) | 2024-06-11 |
-| G6 | [【哥飞SEO教程】谷歌喜欢的页面有哪些特征？](https://mp.weixin.qq.com/s/yGFoA4ic7jBpXHfCqZWSMw) | 2024-07-05 |
-| G7 | [【哥飞SEO教程】多语言网站 robots.txt 设置指南](https://mp.weixin.qq.com/s/KtgO0FQ2nOKFNNMM6VPoiw) | 2024-08-10 |
-| G8 | [简单总结谷歌排名到底怎么回事；Nofollow 外链也别嫌弃](https://mp.weixin.qq.com/s/-872PpGl9bX_Ya0Jo0GGwg) | 2024-08-22 |
-| G9 | [从一个月访问量7.8亿的网站告诉你子域名和子目录该如何选择](https://mp.weixin.qq.com/s/yTo9URWM8ao2_Q_i3qIGYQ) | 2023-09-19 |
-| G10 | [【哥飞SEO教程】谷歌排名的真相](https://mp.weixin.qq.com/s/_OtniXBdKlKUuz_5zr9UKw) | 2024-10-18 |
-| G11 | [【哥飞SEO教程】什么是 Sitelinks 和 Mini Sitelinks？](https://mp.weixin.qq.com/s/28SdP3vI7ojOfyXbv1-G1A) | 2025-01-19 |
-| G12 | [以DeepSeek为例，哥飞跟你简单聊聊如何做AISEO](https://mp.weixin.qq.com/s/8GlF3K6ZddK1KQ4M_hexlw) | 2025-02-18 |
-| G13 | [一夜之间，哥飞上新闻了；刚好用来测试AISEO效果怎么样](https://mp.weixin.qq.com/s/vVxhdgwlnwWd64Ia1mSTHQ) | 2025-03-09 |
-| G14 | [【哥飞SEO教程】新站批量化上页面，必死](https://mp.weixin.qq.com/s/X4lIBRE_tjjLNMhU1jfQdA) | 2025-03-20 |
-| G15 | [新站不批量上页面，那要怎么做页面呢？从对SEO祛魅开始！](https://mp.weixin.qq.com/s/F4Z3HmA25GJvUPeqUW3zXw) | 2025-03-21 |
-| G16 | [【哥飞解读】2025年谷歌算法排名因素变化](https://mp.weixin.qq.com/s/eDjezFKVMypoGK_R1bAHQw) | 2025-04-02 |
-| G17 | [【哥飞SEO理论】搜索量来自于共识](https://mp.weixin.qq.com/s/EvOmXsY-gX4_Ntxw_PK7aw) | 2025-04-21 |
-| G18 | [【哥飞评站】Pixverse SEO 评测报告和改进建议](https://mp.weixin.qq.com/s/zjPfzncjUGyhAVo6lTz8ow) | 2025-04-30 |
-| G19 | [如何不让你网页里的大量重复按钮文案干扰你页面关键词密度？](https://mp.weixin.qq.com/s/pvS_jDPL77wsps4zrnYeYg) | 2025-05-14 |
-| G20 | [Google Search Console 提示站点地图 Sitemap 无法抓取怎么办？](https://mp.weixin.qq.com/s/tLICUE-1vSXN_maZXsDHgA) | 2025-07-22 |
-| G21 | [图解内链、外链、反链、正向链接](https://mp.weixin.qq.com/s/7fz5Ff2Gga6TkXyYSiGN9w) | 2025-08-15 |
-| G22 | [以 Canva.com/sizes/ 页面为例说明如何做内页拿流量](https://mp.weixin.qq.com/s/GTLFspyGynMQtCZ7ZuWIew) | 2025-09-09 |
-| G23 | [别再继续做博客页了，正确的做法是用户要什么你就做什么页面](https://mp.weixin.qq.com/s/bbqFltIfMlUkTQLfM6LAlg) | 2025-11-17 |
-| G24 | [内页要不要加外链？记住四句话，学会五步检查](https://mp.weixin.qq.com/s/xiyZw0dIJm1J4p4TovyJiQ) | 2025-12-30 |
-| G25 | [再聊内链建设：内链重要性不亚于外链](https://mp.weixin.qq.com/s/s3wjxhNTrfqj5go6hFqXJg) | 2023-11-03 |
-| G26 | [【哥飞SEO教程】一个有效提升网页排名的方法](https://mp.weixin.qq.com/s/tr2uOLXGfaj9GKKURLIWJQ) | 2024-03-31 |
-| G27 | [SEO排名掉了，流量掉了，怎么办？](https://mp.weixin.qq.com/s/FFHZTTnfOxERt-kQ7If3cw) | 2025-01-06 |
-| G28 | [新网站上线最快多久能从谷歌获取搜索流量？答案是48小时内。](https://mp.weixin.qq.com/s/m7qjSN1AoXFQdorBmhe6Nw) | 2023-09-04 |
-| G29 | [Smart SEO: Finding Low-Competition Keywords That Convert](https://mp.weixin.qq.com/s/f1osmCVVLgCXo6RNU89xpg) | 2025-03-17 |
+出处：[《谷歌排名的真相》](https://mp.weixin.qq.com/s/_OtniXBdKlKUuz_5zr9UKw)（2024-10-18）。
 
+给不给流量取决于词的难度。难词上已经有人排稳了，新站没有理由一上来就并列。你的名次上去，一定是别人的名次下去，所以内容、体验和权重都要比他们好，还要经过谷歌的观察。新词相反：竞争页面少，今天上线，明天就可能有流量。自己起的品牌名如果没人宣传，通常只有自己会搜，没有流量。要找已经有人用同一个词去搜的「共识」词。他举黏土滤镜：社交平台爆了之后，很多人会去谷歌搜这个词，谁先做出对应页面，就容易排到前面。后面高权重站跟上，先发优势会丢。稳住排名要拉长停留、提高人均页数、降低跳出，并加外链。有一定竞争的词不要幻想上线后什么都不做、几个月就有排名。谷歌会先给一点曝光做测试，接得住才给更多；接不住，或者出现更强的站，排名就掉。外链是助推器。做法是看竞争对手的外链从哪来，挑自己也能拿到的去发。
+
+### 三句话和 nofollow
+
+出处：[《简单总结谷歌排名；Nofollow 外链也别嫌弃》](https://mp.weixin.qq.com/s/-872PpGl9bX_Ya0Jo0GGwg)（2024-08-22）。
+
+他用三句话概括：title 和 H1 里的词决定页面能不能进入待排名范围；外链帮助进入前十；网站体验决定最终名次。nofollow 最初是告诉搜索引擎不要传权重。后来谷歌发现交易来的链接往往是 dofollow，用户自发传播的反而是 nofollow，于是改了算法，nofollow 对权重也有用。搞外链不要只追 dofollow。
+
+### 2025 年排名因素怎么变
+
+出处：[《2025 年谷歌算法排名因素变化》](https://mp.weixin.qq.com/s/eDjezFKVMypoGK_R1bAHQw)（2025-04-02）。原文对照的是 First Page Sage 的排名因素文章。
+
+他合并了两年的表。持续发布能吸引人的内容，占比从 21% 升到 23%。Meta 里的关键词从 15% 降到 14%，他仍认为要做 TDH、要管关键词密度。反向链接从 28% 降到 14%，再降到 13%。他强调这不是说新站不用做外链，只是谷歌会综合别的信号；他们观察到有一定难度的词上，外链更少的站有时排得更前。细分领域专长从 14% 降到 13%，用户参与度从 22% 降到 11% 后又回到 12%。站内和外链能把页面送进前 20 甚至前 10，再往前就要真的满足需求：停留长、是用户的最后一次点击、人均页数高、跳出低。新鲜度涨到 6% 后保持 6%，内容和工具都要更新，可以在站上放版本记录。可信度到了 4%：专长是你自己懂，可信是数字和说法有出处。引用权威页面并给出站链接，他看作信用背书，不是把权重送走。移动端友好保持 5%，他后来的理解是不要只把电脑页缩小，移动端要接近原生应用。链接多样性是新出现的 3%：一是反链来自更多不同类型的网站，二是不只首页有反链，内页也要有。所以工具站不要只有首页，要为长尾词做内页。
+
+### 用停留时间往上挤
+
+出处：[《一个有效提升网页排名的方法》](https://mp.weixin.qq.com/s/tr2uOLXGfaj9GKKURLIWJQ)（2024-03-31）。
+
+前提是站内和外链已经做好。做法是让人免费试用，最好不登录就能开始用，而不是一进来就要求注册付费。他解释谷歌怎么判断：用户点开一个结果，很快退回结果页再点下一个，说明上一页没满足需求。谷歌收集这些交互，把更能满足需求的页面往前放。他说这个方法在社群里多个网站上试过。
+
+### 流量掉了怎么拉回来
+
+出处：[《SEO 排名掉了，流量掉了，怎么办》](https://mp.weixin.qq.com/s/FFHZTTnfOxERt-kQ7If3cw)（2025-01-06）。
+
+案例站 12 月下半月日 UV 从最高约 1.1 万跌到最低约 2700，1 月开始回升，他写文章那天还没过完就已经有 6500。一半多流量来自美国，他先猜是圣诞和元旦假期，但 GSC 里排名也在掉，原因是竞争变强。他做了三步：关掉 Adsense，只留付费；把免费额度放宽到大部分人几乎能白用全部功能；围绕需求加小工具和内页，把场景盖住。之后跳出下降、人均页数和停留上升。多个页面抢同一个词时，这三项更好的页面更容易排到前面。
+
+### 上线第二天就有谷歌流量
+
+出处：[《新网站上线最快多久能从谷歌获取搜索流量》](https://mp.weixin.qq.com/s/m7qjSN1AoXFQdorBmhe6Nw)（2023-09-04）。
+
+社群里一个站，域名 7 月 20 日注册，GSC 显示 7 月 21 日就开始有谷歌搜索流量；写文章时上线约 45 天，核心词稳定在第 1。公开正文里的做法是四条：找新词，因为大家在同一起跑线；域名和 URL 里带关键词，他当作提权重的办法之一；先看清用户是来看说明、来下载，还是来完成一件事，让人只打开这一页就能办完；先从小词做起。那张图上 7 天点击大约 700，因为需求本身不强。看得上小流量，才堆得起大流量。
+
+## 页面该怎么做
+
+### 用 TDH，不要 keywords
+
+出处：[《从 TDK 到 TDH》](https://mp.weixin.qq.com/s/41O1gg8bfU5MdmKkann8Aw)（2024-04-06）。
+
+TDK 是 Title、Description、Keywords。他大约十年前就不写 keywords：站长用它蹭词，谷歌不再信；分词和语义分析也不再依赖这个标签。他用 Headings（H1 到 H6）补上这第三项，口头上多半指 H1，但 H2 到 H6 是页面骨架。写好标题、描述和标题层级，才谈得上拿排名。
+
+### 小站别指望谷歌跑你的 JS
+
+出处：[《如果不想要谷歌给的免费流量，你就用前端渲染吧》](https://mp.weixin.qq.com/s/ibWT766ftLAq2LrH4wMUWw)（2024-04-07）。
+
+他承认谷歌能渲染 JS，但认为谷歌不会为小站额外花算力。检查方法：右键查看源代码，搜索页面上能看见的一句话。搜不到，就是前端渲染。出现在 JSON 里也不算。只有出现在 HTML 标签里，才算后端渲染。爬虫拿 HTML，一般不执行 JS，拿不到内容就进不了排名。
+
+### 谷歌怎么理解一个网页
+
+出处：[《如何制作出 SEO 友好的网页》](https://mp.weixin.qq.com/s/Dgf_3fJmNrBWj6u76essUw)（2024-04-19）。
+
+爬虫是服务器上的程序，对网址发 GET，拿到 HTML，并不执行它。然后解析正文、页头页尾、meta，并抽出所有链接。信息入库后做分词、抽主题、建索引。每个链接再判断要不要重爬，要爬的放进待爬列表。想快被收录，除了提交 GSC，还可以到爬虫来得勤的网站发帖，让自己的网址进待爬列表。Sitemap 只是建议，谷歌可以不听；他更相信用链接引导爬虫。他当时的一个新站不到一个月收录十几万页，没有 sitemap，靠首页列最新内容，再加一个能逐页列出全站的页面。页面深度他建议三次点击内到达，不要超过五层，可以参考 Toolify 的页脚把深页面摊平。任何链接都传权重；站内一般 dofollow，出站为了少把权重送走会设 nofollow。谷歌自己算每条链接传多少。用户搜索时按倒排索引召回，所以工具站也要写内容，谷歌不会去运行你的工具。一开始谷歌把网页当好人，再靠用户行为看你是否夸大。多语言如果用 JS 切换、网址不变，爬虫只能抓到一种语言。
+
+### 谷歌喜欢的页面，其实是用户喜欢的页面
+
+出处：[《谷歌喜欢的页面有哪些特征》](https://mp.weixin.qq.com/s/yGFoA4ic7jBpXHfCqZWSMw)（2024-07-05）。
+
+他列了四组。体验：加载快（慢还会拖慢抓取）、移动端友好、导航和面包屑清楚，新内容放在首页以便收录。互动：停留长、跳出低、人均页数多。内容：不要搬运，可以用模型按你的模板重写，但整站重复率高就不会给曝光；权威不是非得名人写，而是把一件事拆开讲清楚；内容要有用，并且全站围绕核心词，不是页数越多越好；过时了要更新。站内：工具页也要有文字；每页的标题和描述不同，不要空着或全站一样；主题用 H1，二级 H2，三级 H3；图片要有 alt，才容易进图片搜索。
+
+### 用户要什么，就做什么页面
+
+出处：[《别再继续做博客页了》](https://mp.weixin.qq.com/s/bbqFltIfMlUkTQLfM6LAlg)（2025-11-17）。
+
+要信息就做图文，要功能就做工具，要视频就做播放页，要商品就做商品页（可以是独立站、亚马逊或分销链接），要文件就做预览或下载。判断意图有两个办法：去谷歌看第一页现在是什么类型的页面；再问 AI「人们搜这个词是想找什么」。他建议先自己看结果，再问 AI，用来训练判断。例子从谷歌下拉词「2026」开始，看到日历、可打印日历、节假日、世界杯、冬奥会、2026 款雪佛兰。看不懂的 `2026 nfl mock draft`，先搜 NFL 是美国橄榄球联盟，再问 GPT，确认用户要的是模拟选秀预测，这种词适合懂行的人做。另一个例子是 `bad time simulator`：排第一的是 github.io 子域名，过去 12 个月约 932 万访问；仓库显示游戏大约 8 年前就有了。谷歌趋势里这个词从 2015 年 10 月就有热度。Ads 关键词规划里，2025 年 10 月和 4 月的搜索量都是 55 万，大约日均 1.8 万。用户要的是直接玩这个 Boss 战，所以提供在线游戏就能接流量。需求的寿命可能有五到十年。
+
+### 一个词一个页面，Canva 的尺寸页
+
+出处：[《以 Canva.com/sizes/ 为例》](https://mp.weixin.qq.com/s/GTLFspyGynMQtCZ7ZuWIew)（2025-09-09）。
+
+搜 `youtube banner size` 会落到 Canva 的专门页，能切换 px、cm。表格下面还要用文字解释每种情况。同样的做法覆盖 Instagram、Twitter、LinkedIn、A4 和书籍尺寸。有人用 papersizes.io 专门做纸张尺寸，月访问约 29.3 万。Canva 当时月访问约 8.2 亿，他归因于一条生产线：找词、分类、写内容、配置页面、检查、发布，一页一页做了十几年，不是随便生成的。
+
+### 工具站也要按树状拆词做内容
+
+出处：[《如何用做内容的方式做好 AI 工具站》](https://mp.weixin.qq.com/s/VVC13q_rar8Qsbz_a7JcrA)（2024-06-11），讲的是社群成员 Henry 的做法，文中故意不写站名和关键词。
+
+Henry 2023-11-15 加入社群，先看了约 10 天资料，11 月 25 日通了 34 分钟电话。他到 Reddit 搜相关词验证需求，确认有人在问，再做产品。词比较难，早期外链效果不大，于是改做内容。结构是树：首页对主词，但新站没权重，主词不会马上有排名；二级词用子目录，三级词每个做一页扎实内容。三级词先有排名和点击，二级目录慢慢有曝光，主词最后才起来。然后再做四级词，或者向上开一个新频道。前几个月收入大约逐月翻倍。
+
+### 新站批量上页面会死
+
+出处：[《新站批量化上页面，必死》](https://mp.weixin.qq.com/s/X4lIBRE_tjjLNMhU1jfQdA)（2025-03-20）。
+
+限定词是「新站」，不是所有站都不能批量。新站看四项，符合越多越像新站：域名注册不到 6 个月甚至不到 12 个月；上线不到 6 到 12 个月；外链域名少于 100 且 DR 低于 40；被收录且排进前 20 的页面少于 100。这样的站不要用程序自动大批发布。四项都不符合，才可以试，而且先少量。仍然一个关键词一个页面。先上 10 页，首页给入口，sitemap 里也加上，到 GSC 看是否收录、出词、有曝光和点击。10 页都有点击，再上 20 页。很多页没收录或没有点击，就查是词太难、内容差，还是别的原因，改完再上 10 页。稳定之后才放量。
+
+第二天的续篇：[《那要怎么做页面》](https://mp.weixin.qq.com/s/F4Z3HmA25GJvUPeqUW3zXw)（2025-03-21）。手工做精品页，争取上一页就收录、有排名、有点击。做到一两百页、其中约 100 页进前 20，是为以后想批量的团队准备的；个人不追求这个数字。低竞争有两条路：抓刚出现的热点，他举自己当天起床前看到一个词，注册域名、几小时上线，当时已有 41 次谷歌点击，按点击率估大约 460 次曝光；或者找竞争页面很少的老词（文中提到 KGR，那篇公式正文这次没有读到）。你只跟这个词结果里的前几十个页面比，不用跟全网比。有搜索量又有竞争的词，同样是把页面做扎实，再加上持续的外链。
+
+### 首页被最新问答撑爆
+
+出处：[《一个真实的 SEO 失败案例》](https://mp.weixin.qq.com/s/lifuZMXQlSep9saf6xExpw)（2024-06-05）。
+
+GPT-4o 发布后他做了 ChatGPT4o.ai：免费提问，问题和回答自动变成公开页。起初排名和点击都不错。用 `site:` 加「过去 1 小时」可以看出爬虫来得勤，V2EX 因为不断有新帖所以被频繁抓。想让爬虫常来，就在首页放最新内页。他放了最新 6 条问答。一次发版把问题和回答全文也输出到首页，首页从大约 400 个单词变成两三千个。核心词密度掉下去，语义上也和 GPT-4o 关系变弱。曝光和排名立刻下降。模块撤掉后，写文章时还没恢复。公开正文没有写出他具体怎么算密度，只说发现问题和判断密度的方法留在社群。
+
+### 用 O3 起草落地页，再用别的模型改外观
+
+出处：[《如何用 ChatGPT O3 做出 SEO 友好的落地页》](https://mp.weixin.qq.com/s/G9F_jkl0MrKPSnhGqGqQcw)（2025-04-20）。
+
+例子是卖 V2EX 邀请码。提示词交代社区是什么、2024 年 5 月上线邀请码、老用户用金币生成邀请码、买家会搜「V2EX 邀请码」「V2EX 注册码」，要求先调研再写中文 SEO 文案。O3 想再要资料，他让模型自己联网，大约两分钟后整理出要点，并建议页面放哪、怎么加内链和 Schema。接着要求用 HTML、Tailwind 和 Shadcn 做完整静态页，包含语义化标记、meta、导航、主视觉、正文、行动号召和页脚。第一版符合 SEO 但难看，第二版改 CSS 仍然难看。他把 HTML 交给 Claude 美化，第三版更好看。结论是文案调研可以交给 O3，视觉要换模型或自己改。
+
+### 用 AI 生成内容，但页面结构要先按搜索拆开
+
+出处：[《SEO 友好的 AI 原生 CMS，第一部分》](https://mp.weixin.qq.com/s/8-l3Ds6kBL7lCNi6eXoFhA)（2024-07-12）。这是一场约 150 分钟直播的前半，站点是 woy.ai。第二部分的正文这次没有读到。
+
+他不改造 WordPress，因为旧后台是给人点的，不适合程序驱动，所以用 Next.js 从头做。产品是 AI 工具导航，也准备收人物、公司、模型、算法。内容大多由 AI 写，但必须对用户有用，否则谷歌会当搬运站降权。域名 4 月 7 日注册，大约三周开发，4 月 30 日上线。6 月 20 日才装统计：5 月底日 UV 约 200 多，6 月 14 日近 400，18 到 19 日因为收了一个搜索量大的工具升到约 800，28 日约 1100。当时收录的 AI 产品不到 200 个，还在试验。每天约一半点击来自谷歌。搜品牌词会出现 sitelink；有些产品词上，官网第一、这个导航站第二。两个月拿到 138 个网站的外链、约 9.5 万条，DR 58。外链来自一个提交页：每月 9.9 美元不限次数，也允许中间商加价；如果对方网站先链到 woy.ai，程序核实后可以免费提交，形成循环。
+
+表结构按 SEO 拆。Page 有名称、一句话介绍、标题、描述和 slug。英文记录当基准，其他语言用另一条记录指向它，产品名不翻译，功能和介绍要翻译。ID 不出现在网址里，避免被人遍历。Section 是章节：简介、功能、价格、FAQ 等，每种用户会搜的「产品名 + pricing」都单独成页。Content 多对一属于某个 Section，先由模型写成 Markdown，再转成 HTML 存起来，避免每次访问都转换。提示词按章节写，生成后看不像再改提示词，不是一次写完。标签用来把页面串起来，而且要有人搜，不能只靠模型随便打。
+
+## 关键词从哪来
+
+### 搜索量来自共识
+
+出处：[《搜索量来自于共识》](https://mp.weixin.qq.com/s/EvOmXsY-gX4_Ntxw_PK7aw)（2025-04-21）。他把英文叫做 Consensus-Driven Search Demand。
+
+只要不止一个人用同一个说法去搜，共识就形成了；人越多，搜索量越大。例子：Similarweb 里 GauthMath 过去 12 个月有一道乘法题的搜索增长了 5000%。谷歌会直接给计算器，但还有人要点进网页看过程。两个站都做了这道题的页面，因为用户上传了同一道课本练习题。另一个例子是「AI Image Editor」和「AI Photo Editor」：同一件事的两种说法，对应两拨人。2025 年 3 月下旬 GPT-4o 改图被传开，带起了前一个词。吉卜力风格更极端：推特上的玩法传开后，没有 Plus 账号的人去搜工具。getimg.ai 做了一个内页，访问量从 2 月约 160 万涨到 3 月约 1240 万。
+
+### 同一个需求有好几种说法
+
+出处：[《“茴”字的四种写法》](https://mp.weixin.qq.com/s/1_WqT6J_AxT8AT4vLkaddQ)（2025-10-27）。
+
+查陌生来电，有人搜 who called me（Truecaller 月访问约 1754 万），有人搜 phone number lookup、phone number search，还有人搜 reverse phone lookup。AI 改图可以是 Image、Photo 或 Picture，再加 Jpeg、Png、Gif、Webp，以及 Logo、Icon、Banner。字数统计有 Word Count 和 Word Counter，搜索结果不一样。竞争激烈就先做近义说法，权重起来后谷歌能把近义词连上。从图片取字，懂的人搜 OCR（onlineocr.net），标题里还要覆盖 Image to Text；Extract Text From Image 又是另一组结果。
+
+### 用已知词的热度估算未知词
+
+出处：[《如何通过谷歌趋势推断搜索量》](https://mp.weixin.qq.com/s/0CHwt_CLKMgomwx1p1nhkg)（2024-11-16）。
+
+趋势给的是相对热度。要用一个已知搜索量的词当尺子。Ads 关键词规划要花过广告费才看得到精确数，否则只有区间。他常用 GPTs 当尺子，大约每天 5000 次以上；直接查 GPTs 会被并进 GPT，月搜索量显示约 2490 万，那是 GPT 的量。ai image editor 10 月约 20 万、日均约 6600，趋势上比 GPTs 略高，反推 GPTs 确实在每天 5000 以上。AI Photo Editor 的热度大约是 GPTs 的三倍，估算日均约 1.8 万、月约 54 万。Ads 里 9 月是 55 万，对得上；10 月跳到 150 万，趋势却很平，他判断是 Ads 把别的词并进来了。
+
+### 给海外朋友的选词说明
+
+出处：[《Finding Low-Competition Keywords That Convert》](https://mp.weixin.qq.com/s/f1osmCVVLgCXo6RNU89xpg)（2025-03-17），英文。
+
+难词上很多人用首页在抢，新页面短期很难有排名，要长期更新内页并每天加外链。想快，就找竞争低的词，尤其是刚出现、还没多少页面竞争的词。AI 领域每天都有新词，DeepSeek 就是一个。趋势上以前不热、突然热起来，就可以当新词。老领域里常见词都做了很久，可以收窄地区，例如只跟「Nigeria SEO」的结果竞争。GSC 只看谷歌搜索，其他渠道要另装 Google Analytics 或微软 Clarity。
+
+### 曝光很大、点击很少时先改现有页
+
+出处：[《花了 20 分钟，每天增加 1000 UV》](https://mp.weixin.qq.com/s/zQBG7BeCWYv9NkpLcyAAvQ)（2024-03-17）。
+
+朋友的一个词暴涨一周多。过去 7 天曝光 43125，平均排名 6.4，点击率 2.1%，点击只有 886，大约每天 126。他本来想为这个词新做一页。哥飞让他改现有页，20 分钟改完，爬虫很快抓到，排名从第 6 到第 2。文章写到中午时当天已有 904 次点击，预计全天超过 1000。公开正文没有写出那 20 分钟具体改了哪一行。
+
+## 链接
+
+### 内链为什么和怎么做
+
+出处：[《再聊内链建设》](https://mp.weixin.qq.com/s/s3wjxhNTrfqj5go6hFqXJg)（2023-11-03）。
+
+同一站里 A 指向 B 就是内链：导航、文章列表、翻页、页脚都算。作用是方便人浏览、让爬虫发现页面、传递权重。首页被爬得勤，新页面挂在首页上就能更快被收录，也分到首页的权重。别人链到你的某个内页时，内页再链向重要栏目，权重可以送回去。做法：导航露出重要栏目；首页放最新和最热；页内放相关页；栏目列出内页；内页链回栏目和首页；页脚放重要页。用文字链接，不要用图片，锚文字写清目标页。新页面至少在首页留五天。做新页时链向旧页，也在旧页链向新页。他把它收成「分门别类罗列」。
+
+### 同一个链接，方向不同名字不同
+
+出处：[《图解内链、外链、反链、正向链接》](https://mp.weixin.qq.com/s/7fz5Ff2Gga6TkXyYSiGN9w)（2025-08-15）。
+
+A 指向 B：对 A 是出站的外链，也是正向链接；对 B 是反链。「去 Reddit 搞一个外链」和「让 Reddit 给我一个反链」是同一件事。权重沿着链接方向流。首页权重通常最高，因为指向它的链接最多。内链可以把内页得到的权重送回重要页面，首页再分出去。他建议对照 Toolify.ai 和 Pollo.ai 看结构。
+
+### 内页要不要外链
+
+出处：[《内页要不要加外链》](https://mp.weixin.qq.com/s/xiyZw0dIJm1J4p4TovyJiQ)（2025-12-30）。
+
+四句话：任何链接都传权重；排名的最小单位是页面，首页也只是一个页面；页面要有足够竞争力才排得上；每个词的搜索结果都是排行榜。检查五步：页面是否围绕这个词写、主题是否集中；竞争力够不够，包括链接、信息量和体验；现在上榜的页面里有没有你挤得动的；不够就先从首页和栏目页加内链，还不够再给这个内页加外链，同时保持内容新、有出处、信息够；时间够不够。多数词要持续加外链三四个月才开始见效。
+
+### 赞助开源项目时留言留网址
+
+出处：[《这个发外链的方式一般人想不到》](https://mp.weixin.qq.com/s/Ir7X5WLazEAzTt4a9Expmw)（2026-01-15）。
+
+高权重开源项目接受赞助，赞助留言可以写网址。有的最低 5 到 10 美元，有的上百或上千。文中一个例子最低每年 1000 美元，5000 美元可以上首页，那个首页 DR 85，他觉得值。另一面是 V2EX 允许发作品介绍。有人早期产品很差，发帖被骂，不争论，改好再发。他问：指出「这其实是在拿外链」之前和之后，行为的性质变了没有。文章停在这个问题上，没有给标准答案。
+
+### 工具站矩阵和 PBN
+
+出处：[《什么是 PBN》](https://mp.weixin.qq.com/s/vMJUB0VHVgY8sbNn5mNOFg)（2025-05-09）。
+
+他建议单独做有用的免费小工具，让人自然传播，再从这些工具站链向主站。有人问这是不是 PBN。PBN 是私有博客网络：一批受同一伙人控制的站，主要目的就是给别的站提供外链，而且常常一起链向同一批买家。典型做法是买过期的有权重域名，套一个 CMS，抓来垃圾内容，自己几乎没流量，靠卖链接赚钱。他用 2025 年排名因素里反链仍约占 13%、排第三来说明外链仍然有用，所以谷歌要打 PBN：花钱就能买排名，低质页会排上去，搜索体验变差，占有率会掉。避免被当成 PBN：每个工具站自己有用、有真实访问、模板不完全相同、文章不互相复制、有自己的名字和标志、自己的反链是自然来的。他提到 woy.ai 后来被罚，认为就是 PBN 式操作；那篇下滑说明的正文这次没有读到。
+
+## 技术细节
+
+### Canonical 指向这一页自己
+
+出处：[《再聊 Canonical》](https://mp.weixin.qq.com/s/C4Q_h6gYOp_fohELvAfQMQ)（2024-05-16）。
+
+要解决的是同一页有多个网址：www 和裸域、`/abc/` 和 `/abc/index.php`、后面再加 `ref` 或 `via`。站长眼里是重复网址，搜索引擎眼里是重复网页。选一个主域，另一个用 301 过去。他个人习惯裸域当主域；大站为了避免 cookie 泄漏，常把 www 当主域。每个页面的 canonical 写自己的规范网址。英文页写英文网址，不要全站都写首页，也不要所有语言都写同一个网址。设对了，不同参数的外链权重会汇到这个规范网址。
+
+### 多语言的 robots 要按语言各写一行
+
+出处：[《多语言网站 robots.txt》](https://mp.weixin.qq.com/s/KtgO0FQ2nOKFNNMM6VPoiw)（2024-08-10）。
+
+一个新站在 GSC 里未索引页很多，其中一百多页是 noindex。他曾要求暂时不抓 `/people/`，robots 和 meta 都写了，默认语言没被抓，日语 `/ja/people/`、韩语 `/ko/people/` 却被抓了。因为 `Disallow: /people/` 盖不住其他语言目录。要为每种语言各写一行。不要写成 `Disallow: /*/people/`，那会误伤 `/abc/def/people/` 这种本来想被抓的地址。不拿来获取流量的页面，一般都不该抓。Next.js 可以用 `robots.ts` 按逻辑生成。
+
+### Sitemap 提交失败时查这几项
+
+出处：[《Sitemap 无法抓取怎么办》](https://mp.weixin.qq.com/s/tLICUE-1vSXN_maZXsDHgA)（2025-07-22）。
+
+五种情况：提交了网页地址而不是 sitemap 地址；文件不在网站根上，或框架没把它暴露出来；XML 格式错；GSC 里的资源域名和 sitemap 域名不一致，用「网址前缀」时前缀也必须一致；有些后缀（文中提到 `.cc`）即使文件能打开仍提示无法抓取。最后一种，有人把文件放到 `/sitemap/sitemap.xml` 就成功了。XML sitemap 只给爬虫，没有层级。HTML sitemap 既给人又给爬虫，按栏目列出重要页，eBay 的页脚就有一个。网址太多时，XML 要拆成多份，并在 robots.txt 里列出。
+
+### 重复按钮文案不要写进 HTML
+
+出处：[《重复按钮文案和关键词密度》](https://mp.weixin.qq.com/s/pvS_jDPL77wsps4zrnYeYg)（2025-05-14）。
+
+40 个按钮都写 Play，这个词就出现 40 次，把核心词密度冲掉。用 CSS `content` 写按钮文字，正文里就没有这个词。多语言就准备多份 CSS，按当前语言加载。例子站是 emojidb.org 的一个表情页。
+
+### 子域名还是子目录
+
+出处：[《子域名和子目录该如何选择》](https://mp.weixin.qq.com/s/yTo9URWM8ao2_Q_i3qIGYQ)（2023-09-19）。
+
+www 和裸域选一个当主域，另一个 301。子域名在他看来是另一个站，业务可以无关，只共用品牌。首页优化主词，一级目录优化下一级词。千篇国学网把成语、字典、词典拆成三个子站，因为这三个词彼此不是上下级。子站下面再用目录和详情页把「成语」这件事讲满，等于举全站之力优化这个词。fandom.com 月访问约 7.8 亿，每个主题一个子站：哈利波特子站月访问约 660 万，其中约 79% 来自搜索，大约 520 万；火影子站月访问约 830 万，搜索大约 655 万。主题之间没有从属关系，所以用子域名。有从属关系的词，例如 coloring pages 下面的具体主题，用子目录。那两篇付费长文的正文这次没有读到。
+
+### Sitelinks 是谷歌替你挑的内链
+
+出处：[《什么是 Sitelinks 和 Mini Sitelinks》](https://mp.weixin.qq.com/s/28SdP3vI7ojOfyXbv1-G1A)（2025-01-19），课堂日期写的是 2024-09-24。
+
+搜品牌词时，结果下方的一串链接就是 sitelinks，可能一列或两列。它占高度，所以 2009 年又有了只占一行的 mini sitelinks。通常只有第一名会出现。一个词的结果里出现了 sitelinks，他把它看成谷歌已经把这个词当成该站的品牌词，别人很难抢走，第一屏也几乎被你占满。站长不能直接指定，但可以帮忙：全站导航里的链接更容易被选中；内链多、外链多、或者很多人直接搜「品牌 + pricing」的页面也更容易出现。
+
+### 外链在 Ahrefs 看得到、GSC 看不到
+
+出处：[《HTTP、互联网、爬虫和外链》](https://mp.weixin.qq.com/s/RqE-reykMUzX8Tn8wfB_Kg)（2025-03-04）。
+
+网站是分散的，没有一份全世界网页总表。爬虫发请求、下 HTML、抽出链接、放进待爬列表，这要花钱，所以每家都挑值得爬的。谷歌给每个站的抓取预算不同。一个站大量生成拿不到排名的低质页，预算会被调低，已爬的也可能不索引，已索引的也可能删掉，GSC 里未索引页会涨。继续生成，就可能直接不给曝光。各家爬虫独立运行，GSC 的外链还有延迟，所以 Ahrefs 里看到的反链，GSC 里可能还没有，或者只看到其中一部分。自己爬完全网太贵，所以 ChatGPT 用 Bing 的搜索接口；OpenAI 自己的爬虫是去抓高质量页面做训练，以及在你要求总结某个网页时临时抓取。
+
+## AI 会照着高权重页面说话
+
+### 把想让 AI 说的话放在它能搜到的地方
+
+出处：[《以 DeepSeek 为例聊聊 AISEO》](https://mp.weixin.qq.com/s/8GlF3K6ZddK1KQ4M_hexlw)（2025-02-18）。
+
+如果搜索结果本身是错的，深度思考也只是在判断「像不像用户要的」，判断不了真假，源头错了就一定被带着走。所以做法是把你希望被说出来的信息，放到 AI 搜索能看见的高权重站点上。他看到自己的播客、线下活动和公开文章都被搜出来。不必追求让 AI 来爬自己的服务器，那只是多一次请求。更好的是把信息和网址放在大站上，纯文字网址也行。目的是让 AI 把品牌推荐给用户。
+
+### 一句他没说过的话，也被 AI 当成事实
+
+出处：[《一夜之间，哥飞上新闻了》](https://mp.weixin.qq.com/s/vVxhdgwlnwWd64Ia1mSTHQ)（2025-03-09）。
+
+媒体写「本以为 DeepSeek 已经天下无敌，没想到有人比他还猛」，并说这是哥飞讲的。他没说过。最早是 3 月 6 日赛博禅心的文章，他转载了。有读者以为是他的原创。21 世纪经济报道 16:46 的稿子被大量转载，这句话就安在他头上，还带上「知名 AI 出海自媒体博主」。他用这句话去测：联网的 Perplexity、Gemini、DeepSeek 和元宝都认；没联网的 Claude 和当时的 ChatGPT o1 没有。结论是高权重媒体上语气确定的话，会进入联网 AI 的回答。只放真实的话。
+
+## 一次评站，一次到场
+
+### Pixverse 几乎只有品牌词
+
+出处：[《Pixverse SEO 评测》](https://mp.weixin.qq.com/s/zjPfzncjUGyhAVo6lTz8ow)（2025-04-30）。
+
+pixverse.ai 注册于 2023 年 10 月，写文章时月访问约 1117 万，过去 12 个月约 6236 万，峰值是 2025 年 1 月约 1331 万。流量里直接访问约 40.13%，自然搜索约 38.63%，付费广告约 4.81%，外链约 11.2%，社交约 5.11%。搜索流量约 2410 万，其中移动端约 85%。外链域名 2600 多个，DR 61，但他判断几乎没做 SEO：前 20 个搜索词都是品牌词，直到第 50 名才出现 Image to Video。问题有六个。主域跳到 `app.` 子域，产品已经跑起来就不要再改这个结构。页面是前端渲染，什么网址最后都被 JS 改成 `/onboard`，HTML 大约 144 行，谷歌只收录了大约 208 页。多语言靠 JS 切换，网址不变，爬虫只能抓到它 IP 所在地区的语言；他建议至少用查询参数区分语言，配上各自的 canonical 和 hreflang，更好的是 `/ja/`、`/ko/` 这种目录。标题只有 Home 和品牌名，加上 AI Video Generator、Image to Video 就可能多出非品牌流量。首页 `root` 下面加一块介绍，围绕业务词写大约 1200 个词，不同 URL 返回不同介绍。别人链来的带参数网址，canonical 都应指向 `https://app.pixverse.ai/`。页面没有 H1 到 H6。品牌强可以只靠品牌搜索活着，广告停了以后还是要做 SEO。
+
+### 谷歌香港场的会，内容不能外传
+
+出处：[《Search Central Live HK 2025》](https://mp.weixin.qq.com/s/0wL0DirwALXpAFZZsb2VcA)（2025-10-31）。
+
+会在 10 月最后一天，香港荃湾。保密规定下他不能发 PPT。他被邀请上台时对做外贸独立站的人说：不要只会写博客，去挖潜在客户会搜的词，看清需求，做对应的页面。他认为现场讲的抓取、解析、索引、查询这些入门内容不会过时，进阶技巧建立在看懂搜索原理之上。
+
+<h2 id="unread">原文未能读取</h2>
+
+下面这些在 65 篇已核实清单里，本地没有正文，这次也没有打开原文。不写它们的论点。
+
+- [独家深度分析三个月分享](https://mp.weixin.qq.com/s/-fD-TABJDu7Xh6ylIsr2aQ)（2023-07-18）
+- [ChinaTravelDepot 三个月流量增长 20 倍](https://mp.weixin.qq.com/s/uCZnRkVRZXrvxz78Ko9yOg)（2023-08-04）
+- [金山词霸半年日 IP 从 50 万到 100 万](https://mp.weixin.qq.com/s/KggePGh9QacpNhvcDtUm7Q)（2023-08-05）
+- [2023 的 HCU 是不是利基网站的杀手](https://mp.weixin.qq.com/s/Qo7TUpUn3IZkitnZDQGdfQ)（2023-09-30）
+- [两个月 1359 万访问后被谷歌处理](https://mp.weixin.qq.com/s/unxyrmuKJZgDPV-1Xpkliw)（2023-10-19）
+- [两个日 UV 过 1 万的新网站](https://mp.weixin.qq.com/s/lxJoGKRbjjd2AbOUNGgvjw)（2023-11-10）
+- [两个 SEO 友好的开源网站](https://mp.weixin.qq.com/s/JuIQrEb5DFdsudgZdmMHIA)（2023-12-27）
+- [一周快闪 SEO 比赛](https://mp.weixin.qq.com/s/sJuxetcPMkVMZmMJgtdngQ)（2024-01-21）
+- [图片消息](https://mp.weixin.qq.com/s/mW8Crudxj1Wx7KOJNwh8rA)（2024-02-25）
+- [Semrush 整理的 16 个 WordPress SEO 插件](https://mp.weixin.qq.com/s/yE8m4diqBo7t5m9yPss1ow)（2024-03-16）
+- [从法学硕士到 AI 搜索](https://mp.weixin.qq.com/s/q0DMKqQN7PmL9k-tP08y9g)（2024-04-08）
+- [硬地骇客 EP57](https://mp.weixin.qq.com/s/T_13l_G9J9Z2OsZQ6lP5Ig)（2024-04-23）
+- [三个月 20 万点击](https://mp.weixin.qq.com/s/8dFbXW-rp9c9CkWjNpC2IQ)（2024-06-22）
+- [AI 原生 CMS 第二部分](https://mp.weixin.qq.com/s/tP1cCZCzdgWA3m71eTdarg)（2024-07-12）
+- [AI SaaS 出海活动回顾](https://mp.weixin.qq.com/s/hTokwwXY_EMJp45N06e7Og)（2024-07-19）
+- [程序化 SEO 生成海量页面](https://mp.weixin.qq.com/s/uCq3Osy1Gs799zeehR2vOw)（2024-09-13）
+- [CNN 如何霸占选举相关搜索](https://mp.weixin.qq.com/s/mAsYLrCudmS5_xzW_Sh0bg)（2024-10-22）
+- [31 个经典游戏站](https://mp.weixin.qq.com/s/YJyVJlcUtlYtfRTTeBkFuw)（2024-11-09）
+- [SEO 能赚钱，但不是点金术](https://mp.weixin.qq.com/s/0JSlFJoDPU-fcHp6EB61bQ)（2024-11-21）
+- [SEO 是实践的艺术](https://mp.weixin.qq.com/s/O93IzPw-dDG-kvZBTHEZvA)（2024-11-30）
+- [SEO 扫盲直播](https://mp.weixin.qq.com/s/DBXOv49FjfHjTYtQ3ISbtw)（2025-03-22）
+- [跟着 MrBeast 的内容思路做网站](https://mp.weixin.qq.com/s/d3PPxYVTw8PzMaSTXnnBNA)（2025-05-15）
+- [商业模式公式](https://mp.weixin.qq.com/s/zvVBqUwzMAeWFoBn-HTaLQ)（2025-08-11）
+- [给新同事的 SEO 入门任务](https://mp.weixin.qq.com/s/YC1LlKdJegIX1G7CTnI-ww)（2025-09-18）
+- [用 SEO 和 AI 带 4000 多人出海](https://mp.weixin.qq.com/s/pyCdYv7ub121bOZPK9a7Qw)（2025-10-14）
+- [英文 SEO 实战派 2025 年终分享](https://mp.weixin.qq.com/s/UgHc7sFkJy8WJc9UBMXE9w)（2025-12-05）

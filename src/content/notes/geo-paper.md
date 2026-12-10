@@ -1,6 +1,6 @@
 ---
 title: "GEO 论文：Aggarwal、Murahari、Rajpurohit、Kalyan、Narasimhan、Deshpande"
-description: "KDD 2024 论文 GEO: Generative Engine Optimization 的实验结果。"
+description: "KDD 2024 的 GEO 论文：在生成式引擎里，加统计、引语和出处比堆关键词更有用，可见度最多提高约 40%。"
 date: "2026-12-10"
 category: "GEO 论文"
 tags:
@@ -8,24 +8,15 @@ tags:
   - "GEO"
 ---
 <aside class="source-note">
-<p>整理日期：2026-12-10（北京时间）。每条观点都来自我本次实际打开读过的原文，链接附在旁边。「依据」只写能从原文页面核实的事实（作者简介、发表处等），不写传闻。标「二手」的内容，是我从第三方文章里看到的引述，原始页面没有打开。</p>
-<p>哥飞文章的简称（G1、G2……）链到公众号原文。出处表在 <a href="/notes/gefei#sources">哥飞这篇笔记</a>。</p>
-<p>按人分类：<a href="/notes/gefei">哥飞</a> · <a href="/notes/google-search">Google</a> · <a href="/notes/ahrefs">Ahrefs</a> · <a href="/notes/backlinko">Backlinko</a> · <a href="/notes/moz">Moz</a> · <a href="/notes/semrush">Semrush</a> · <a href="/notes/baoge">保哥</a> · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/product-hunt">Product Hunt</a> · <a href="/notes/seo-geo-consensus">汇总</a> · <a href="/notes/product-promotion">推广</a></p>
+<p>提炼自 <a href="https://arxiv.org/abs/2311.09735">GEO: Generative Engine Optimization</a>，arXiv:2311.09735，v3 为 2024-06-28，已被 KDD 2024 接收。作者是 Pranjal Aggarwal、Vishvak Murahari、Tanmay Rajpurohit、Ashwin Kalyan、Karthik Narasimhan、Ameet Deshpande。读的是 arXiv 的 HTML 全文，不是只看摘要页。</p>
 </aside>
 
-- **是谁**：「GEO」这个术语出自这篇学术论文，已被 KDD 2024 接收（arXiv 页面写明）。
-- **读过的文章**：GEO: Generative Engine Optimization [https://arxiv.org/abs/2311.09735](https://arxiv.org/abs/2311.09735)（含 HTML 全文 v3）
-- **核心观点**：
-  1. 在 1 万条查询的 GEO-bench 测试集上，「加入引用来源」「加入权威引语」「加入统计数据」这几种方法效果最好，可见度最多提升 40% 以上；在真实的 Perplexity.ai 上最多提升 37%。
-  2. 传统 SEO 的**关键词堆砌在生成式引擎里效果不好**。
-  3. 效果因领域而异。
-  4. **原本排名靠后的网站受益更多**：排第 5 的网站可见度提升 115.1%，排第 1 的平均下降 30.3%。论文认为这对小创作者有利。
-- **对推广产品可直接用的做法**：
-  - 产品介绍和对比页里写具体数字（价格、速度、次数）。
-  - 给出来源链接，引用权威说法。
-  - 小站更值得做 GEO。
-- **与哥飞的一致和分歧**：
-  - 一致：哥飞说「结论式、语气确定的信息 AI 更相信」（[G13](https://mp.weixin.qq.com/s/vVxhdgwlnwWd64Ia1mSTHQ)），论文里「权威化表述」也是被测试的方法之一。
-  - 分歧：
-    - **关键词密度**：哥飞关心关键词密度（[G16](https://mp.weixin.qq.com/s/eDjezFKVMypoGK_R1bAHQw)、[G19](https://mp.weixin.qq.com/s/pvS_jDPL77wsps4zrnYeYg)）。论文显示在 AI 回答里，堆砌关键词没有帮助。我的判断：传统搜索里关键词出现在标题和 H1 仍然必要，但不要堆砌；GEO 更看数据和出处。
-  - 提醒：这是实验环境的结论，真实效果因平台而异。
+生成式引擎用大模型把多个来源收成一段回答，里面夹着引用。对提问的人更方便，对做网站的人更难：引擎是黑盒，而且变得快，创作者几乎控制不了自己的内容什么时候、以什么样子出现在回答里。论文把帮助创作者提高可见度的做法叫做 GEO，并说这是第一套针对生成式引擎的优化框架。
+
+传统搜索的可见度大致是你在一堆查询里的平均名次，结果是一条条网址。生成式引擎把多个来源写进同一段话，引用的长短、位置和写法都不一样，所以名次不够用。他们定义可见度时看和某条引用相关的句子占全文多少，并且位置越靠前权重越高，因为人更可能读到开头，这个衰减借用了搜索结果点击率随名次下降的研究。客观指标之外还有主观印象：引用和问题有多相关、影响有多大、材料独不独特、点进去的可能性、材料是不是多样。主观部分用当时最强的 LLM 评估方法 G-Eval 来打。
+
+为了能测，他们做了 GEO-bench：大约 1 万条查询，来自多个来源，再补上合成查询，按领域、难度和意图分类。当时没有现成的、专门给生成式引擎用的公开数据集。
+
+他们试了多种改写。和传统 SEO 对应的关键词堆砌，在这些指标上不好。有效的是改动很小的三种：把定性说法换成数字（Statistics Addition），加来自可靠来源的引语（Quotation Addition），加出处（Cite Sources）。最好的方法在位置调整后的字数指标上比基线高 41%，在主观印象上高 28%。摘要里的总说法是可见度最多提高 40% 以上。在真实的 Perplexity.ai 上，最多提高 37%。
+
+效果看领域。法律与政府、以及意见类问题，从加统计里受益更明显。论文还比较了原本排名不同的网站：排在后面的站可见度提升更多，表里排第 5 的是 115.1%，排第 1 的平均下降 30.3%。他们认为这对原本靠后的小创作者有利。这些是实验设定下的数字，换一个引擎，同一套改写不一定同样有效。

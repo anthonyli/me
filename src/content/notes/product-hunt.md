@@ -1,27 +1,20 @@
 ---
 title: "Product Hunt 官方帮助中心"
-description: "Product Hunt 官方帮助中心的推荐标准，以及 2026 年的发布指南公告。"
+description: "首页推荐看有用、新颖、做工和创意。等候名单、目录、模板和还不能用的产品不会被推荐。"
 date: "2026-12-10"
 category: "Product Hunt"
 tags:
   - "推广"
 ---
 <aside class="source-note">
-<p>整理日期：2026-12-10（北京时间）。每条观点都来自我本次实际打开读过的原文，链接附在旁边。「依据」只写能从原文页面核实的事实（作者简介、发表处等），不写传闻。标「二手」的内容，是我从第三方文章里看到的引述，原始页面没有打开。</p>
-<p>哥飞文章的简称（G1、G2……）链到公众号原文。出处表在 <a href="/notes/gefei#sources">哥飞这篇笔记</a>。</p>
-<p>按人分类：<a href="/notes/gefei">哥飞</a> · <a href="/notes/google-search">Google</a> · <a href="/notes/ahrefs">Ahrefs</a> · <a href="/notes/backlinko">Backlinko</a> · <a href="/notes/moz">Moz</a> · <a href="/notes/semrush">Semrush</a> · <a href="/notes/geo-paper">GEO 论文</a> · <a href="/notes/baoge">保哥</a> · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/seo-geo-consensus">汇总</a> · <a href="/notes/product-promotion">推广</a></p>
+<p>提炼自 Jake Crump 2026-03-10 写的 <a href="https://help.producthunt.com/en/articles/9883485-product-hunt-featuring-guidelines">Product Hunt Featuring Guidelines</a>。2026 年 11 月那则「新版发布指南已上线」的论坛公告，抓取文件几乎是空的，原文未能读取，下面不写它。</p>
+<p>按人分类：<a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/product-promotion">推广</a></p>
 </aside>
 
-- **读过的文章**：Product Hunt Featuring Guidelines [https://help.producthunt.com/en/articles/9883485-product-hunt-featuring-guidelines](https://help.producthunt.com/en/articles/9883485-product-hunt-featuring-guidelines)；官方论坛公告 The new Product Hunt Launch Guide is live!（2026-11）[https://www.producthunt.com/p/producthunt/the-new-product-hunt-launch-guide-is-live](https://www.producthunt.com/p/producthunt/the-new-product-hunt-launch-guide-is-live)
-- **核心规则**：
-  1. 被选上首页推荐（featured）看四个标准：有用、新颖、做工精良、有创意，不需要每项都高。
-  2. 不推荐的类型：只有等候名单的产品（除非能立即使用）、目录或列表、还做不出来的「空气产品」，以及看起来只想马上变现、缺少差异化的产品。
-  3. 二手（来自第三方文章对官方帮助中心的引述，原页面我没打开）：
-     - 不要请人点赞（upvote），只能请人试用、评论、反馈；
-     - 和点赞挂钩的抽奖不允许；
-     - 发布日从太平洋时间 0:01 开始。
-- **对推广产品可直接用的做法**：
-  - 产品真正可用后再发；提前几周用个人账号正常参与社区。
-  - 发布当天第一时间发「制作者评论」（maker comment），回复每一条评论。
-  - 从中国发布时，北京时间下午 4 点左右开始（太平洋标准时间 0:01 = 北京时间 16:01，我自己换算的）。
-- **与哥飞**：哥飞的文章没有专门讲 Product Hunt（我读过的部分里没有）。
+Product Hunt 想在首页放最新、也最有影响的科技产品。不是每件提交都能上首页。主要看数字产品和服务，而且必须是现在就能用的。
+
+推荐时看四件事，不必每项都高，常常是一两项特别突出：有用，对用户是否实际有好处；新颖，做法或解法是否不一样；做工，好不好用、用起来是否愉快；有创意，是否有趣、让人想试。目标是既有用，又能让社区得到启发或信息。
+
+明确不推荐的包括：只有等候名单、不能马上用的；目录或列表；模板；脚手架代码；播客；课程；报告；活动；书；服务；网店；优惠聚合；和科技无关的；还不能用的 Kickstarter，除非发布时已经完全能用；没有明显数字部分的硬件，AI 可穿戴这种算有。另外三条：还做不出来的「空气产品」不要；看起来只想马上赚钱、缺少差异、也不打算长期提供价值的，不要；标准会随行业变，昨天新鲜的今天可能已经普通。互动数据重要，但不是唯一标准。
+
+审核在产品出现在站上之前就已经做过多次，绝大多数决定是终局，依据是提交时填的信息和链接。额外写信很少有必要，补材料也不保证被推荐。只有原提交里缺了关键信息才值得联系。同一家公司同一天有两个发布时，可能把其中一个改期，好让每个产品都有曝光。没被推荐不等于产品差。
