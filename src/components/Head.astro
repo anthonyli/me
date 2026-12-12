@@ -23,17 +23,19 @@ const person = {
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<script is:inline async src="/baidu-analytics.js"></script>
+<meta name="color-scheme" content={valley ? "light" : "dark"} />
+<meta name="theme-color" content={valley ? "#119efa" : "#05060f"} />
+<slot />
+<script is:inline async fetchpriority="low" src="/baidu-analytics.js"></script>
 {loadAdSense && (
   <script
     is:inline
     async
+    fetchpriority="low"
     src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
     crossorigin="anonymous"
   ></script>
 )}
-<meta name="color-scheme" content={valley ? "light" : "dark"} />
-<meta name="theme-color" content={valley ? "#119efa" : "#05060f"} />
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="author" content={site.name} />

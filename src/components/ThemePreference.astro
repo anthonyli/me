@@ -17,21 +17,23 @@
       url.searchParams.delete("theme");
       history.replaceState(history.state, "", url);
     }
-    if (notes) {
-      const root = document.documentElement;
-      root.dataset.siteTheme = theme;
-      if (theme !== "valley") return;
-      let night = false;
-      try {
-        const save = JSON.parse(localStorage.getItem("sangmu.valley") || "{}");
-        night = !!save?.night && (save.unlocked === true || save.coins === 5);
-      } catch {}
-      root.dataset.sky = night ? "night" : "day";
-      document.querySelector('meta[name="color-scheme"]').content = night ? "dark" : "light";
-      document.querySelector('meta[name="theme-color"]').content = night ? "#101932" : "#fffbed";
-    } else if (classic !== (theme === "classic")) {
+    if (!notes && classic !== (theme === "classic")) {
       url.pathname = theme === "classic" ? "/classic/" : "/";
       location.replace(url);
+      return;
+    }
+    const root = document.documentElement;
+    root.dataset.siteTheme = theme;
+    if (theme !== "valley") return;
+    let night = false;
+    try {
+      const save = JSON.parse(localStorage.getItem("sangmu.valley") || "{}");
+      night = save?.night === true && (save.unlocked === true || save.coins === 5);
+    } catch {}
+    root.dataset.sky = night ? "night" : "day";
+    document.querySelector('meta[name="color-scheme"]').content = night ? "dark" : "light";
+    if (notes || night) {
+      document.querySelector('meta[name="theme-color"]').content = notes ? (night ? "#101932" : "#fffbed") : "#060648";
     }
   })();
 </script>

@@ -7,46 +7,43 @@ import Icon from "../components/GameIcon.astro";
 import PixelName from "../components/PixelName.astro";
 import Link from "../components/Link.astro";
 import { annuals, projects, site, validateContent } from "../lib/content";
-import "../styles/valley.css";
+import ValleyCover from "../components/ValleyCover.astro";
+import ValleyHeader from "../components/ValleyHeader.astro";
+import ValleyScene from "../components/ValleyScene.astro";
+import valleyStyles from "../styles/valley.css?inline";
 
 validateContent();
 const edition = annuals.items.find(item => item.current) ?? annuals.items.at(-1)!;
-const nav = [
-  ["首页", "#top"], ["作品", "#projects"], ["关于我", "#about"], ["笔记", "/notes"],
-  ["孩子们的作品", "/kids/"], ["圣诞书", edition.href],
-];
 ---
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <Head valley />
-    <ThemePreference />
-    <link rel="preload" href="/fonts/fusion-pixel.woff2" as="font" type="font/woff2" crossorigin />
+    <Head valley>
+      <ThemePreference />
+      <ValleyScene />
+      <style is:inline set:html={valleyStyles}></style>
+    </Head>
   </head>
   <body>
     <a class="skip" href="#projects">跳到作品</a>
     <main id="main">
       <section id="top" aria-label="像素山谷">
-        <picture class="world">
-          <source media="(max-aspect-ratio: 1/1)" srcset="/valley/portrait.webp" />
-          <img src="/valley/day.webp" alt="山坡上，我戴着耳机写代码。橘猫坐在一旁，远处的火车正驶过湖边小镇。" fetchpriority="high" />
-        </picture>
-        <header>
-          <a href="#top" class="logo"><Icon name="game"/>桑木</a>
-          <nav id="navigation" aria-label="主页">
-            {nav.map(([label,href]) => <a href={href}>{label}</a>)}
-          </nav>
-          <div class="tools">
-            <button class="key" id="sound" type="button" aria-pressed="false" title="开启声音" aria-label="开启声音"><Icon name="music"/></button>
-            <button class="key" id="switcher" type="button" aria-controls="themes" aria-expanded="false"><Icon name="shirt"/>切换主题</button>
-            <button class="key" id="menu" type="button" aria-controls="navigation" aria-label="导航" aria-expanded="false"><Icon name="menu"/></button>
-            <div class="popup" id="themes" hidden>
-              <button id="day" aria-pressed="true">像素山谷</button>
-              <button id="night" aria-pressed="false">星空山谷</button>
-              <a href="/classic/?theme=classic">经典霓虹</a>
-            </div>
-          </div>
-        </header>
+        <script is:inline>
+          (() => {
+            const sky = document.documentElement.dataset.sky;
+            if (!sky) return;
+            const scene = document.getElementById("top");
+            scene.classList.toggle("night", sky === "night");
+            scene.prepend(document.getElementById("scene-" + sky).content.cloneNode(true));
+          })();
+        </script>
+        <noscript>
+          <picture class="world">
+            <source media="(max-aspect-ratio: 1/1)" srcset="/valley/portrait.webp" />
+            <img src="/valley/day.webp" alt="山坡上，我戴着耳机写代码。橘猫坐在一旁，远处的火车正驶过湖边小镇。" fetchpriority="high" />
+          </picture>
+        </noscript>
+        <ValleyHeader bookHref={edition.href} />
         <div class="opening">
           <h1 aria-label={site.name}><PixelName /></h1>
           <p>{site.slogan.join("")}</p>
@@ -97,8 +94,8 @@ const nav = [
           <button id="support">支持桑木 <Icon name="heart"/></button>
         </div>
         <div class="extras">
-          <a href="/kids/"><img src="/kids/ember-run.png" width="640" height="320" loading="lazy" alt="余晖突击" />孩子们的作品<Icon name="arrow"/></a>
-          <a id="annual" href={edition.href}><Image src={cover} width={640} alt="" />{edition.name} · {edition.cta}<Icon name="arrow"/></a>
+          <a href="/kids/"><ValleyCover><img src="/kids/ember-run.png" width="640" height="320" loading="lazy" fetchpriority="low" alt="余晖突击" /></ValleyCover>孩子们的作品<Icon name="arrow"/></a>
+          <a id="annual" href={edition.href}><ValleyCover><Image src={cover} width={640} loading="lazy" fetchpriority="low" alt="" /></ValleyCover>{edition.name} · {edition.cta}<Icon name="arrow"/></a>
         </div>
       </section>
     </main>

@@ -8,8 +8,8 @@
   if (!cv || !box || !document.getElementById('play-lv')) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = Math.min(innerWidth, innerHeight) < 760;
-  const N = small ? 280 : 700;
-  const ctx = cv.getContext('2d');
+  const N = reduce ? 0 : small ? 280 : 700;
+  const ctx = reduce ? null : cv.getContext('2d');
   let seed = 20260312;
   const rand = () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -115,13 +115,18 @@
     hud();
   }
 
+  let palette, inks;
   function colors() {
+    const key = root.dataset.palette;
+    if (inks && key === palette) return inks;
+    palette = key;
     const style = getComputedStyle(root);
-    return [
+    inks = [
       style.getPropertyValue('--c0').trim() || 'rgb(0,240,255)',
       style.getPropertyValue('--c1').trim() || 'rgb(255,43,214)',
       style.getPropertyValue('--c2').trim() || 'rgb(255,224,74)',
     ];
+    return inks;
   }
   function resize() {
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
@@ -133,16 +138,20 @@
     const h = cv.height;
     const [c0, c1, c2] = colors();
     ctx.clearRect(0, 0, w, h);
-    const sx = px < 0 ? -9999 : (px / innerWidth) * w;
-    const sy = py < 0 ? -9999 : (py / innerHeight) * h;
+    const pointing = px >= 0 && py >= 0;
+    const sx = pointing ? (px / innerWidth) * w : 0;
+    const sy = pointing ? (py / innerHeight) * h : 0;
+    const radius = w * 0.12;
+    const ox = waveOn ? (wx / innerWidth) * w : 0;
+    const oy = waveOn ? (wy / innerHeight) * h : 0;
     for (const p of pts) {
-      if (!reduce) {
-        p.x = (p.x + p.vx + 1) % 1;
-        p.y = (p.y + p.vy + 1) % 1;
+      p.x = (p.x + p.vx + 1) % 1;
+      p.y = (p.y + p.vy + 1) % 1;
+      if (pointing) {
         const dx = p.x * w - sx;
         const dy = p.y * h - sy;
-        const dist = Math.hypot(dx, dy);
-        if (dist < w * 0.12 && dist > 0) {
+        const dist = Math.abs(dx) < radius && Math.abs(dy) < radius ? Math.hypot(dx, dy) : 0;
+        if (dist < radius && dist > 0) {
           p.x += (dx / dist) * 0.004;
           p.y += (dy / dist) * 0.004;
         }
@@ -150,13 +159,12 @@
       let x = p.x * w;
       let y = p.y * h;
       if (waveOn) {
-        const ox = (wx / innerWidth) * w;
-        const oy = (wy / innerHeight) * h;
         const ddx = x - ox;
         const ddy = y - oy;
-        const dist = Math.hypot(ddx, ddy) / Math.max(w, 1);
+        const distance = Math.hypot(ddx, ddy);
+        const dist = distance / w;
         const ring = Math.exp(-Math.pow((dist - wave) * 5, 2));
-        const len = Math.hypot(ddx, ddy) || 1;
+        const len = distance || 1;
         x += (ddx / len) * ring * 18;
         y += (ddy / len) * ring * 18;
       }
@@ -167,8 +175,8 @@
     ctx.globalAlpha = 1;
   }
 
-  resize();
   if (!reduce) {
+    resize();
     addEventListener('resize', resize);
     addEventListener('pointermove', (event) => {
       px = event.clientX;
@@ -206,7 +214,6 @@
     state.pokes = (state.pokes || 0) + 1;
     hit(x, y, 2);
     if (state.pokes >= 12) award('poke');
-    if (reduce) draw();
   }
   document.addEventListener('pointerdown', (event) => {
     if (root.classList.contains('playing-intro')) return;

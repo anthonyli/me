@@ -28,6 +28,7 @@ const issue = issueDate();
         </svg>
       </Link>
       <button class="tool" type="button" data-palette-toggle>霓虹</button>
+      <button class="tool" type="button" id="playHome" aria-haspopup="dialog" aria-controls="home-intro">播放开场</button>
       <a class="tool" href="/?theme=valley">像素主题</a>
     </div>
   </div>
@@ -64,8 +65,12 @@ const issue = issueDate();
     .play-hud { padding-bottom: 8px; }
     .mini { display: none; }
   }
-  @media (max-width: 540px) {
+  @media (max-width: 600px) {
     .mast .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
     .tools { flex-wrap: wrap; }
+  }
+  @media (max-width: 374px) {
+    .tools { gap: 5px; }
+    .tools .tool { padding-inline: 7px; }
   }
 </style>

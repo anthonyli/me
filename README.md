@@ -4,6 +4,7 @@ Anthony Li 的个人主页。默认首页是像素山谷，展示 7 个公开项
 
 - 点击金币寻宝。集齐五枚解锁星空，点夜空可以放烟花。点爱心获取提示，点「怎么玩」可以重玩。音效默认关闭，减少动态效果时关闭烟花和动画。
 - 右上角「切换主题」可进入经典版，经典版页头的「像素主题」可以切回。主题和进度存在浏览器本地，经典版的霓虹、矩阵、日落配色单独保存。
+- 经典版打开后可以直接浏览作品。在页头点「播放开场」可观看原来的 5.4 秒动画，按 Esc 或点「跳过开场」可退出。系统开启「减少动态效果」时隐藏播放入口。
 - [笔记](https://sangmu.me/notes/)的列表、分类、标签和正文沿用首页的主题与昼夜状态。阅读时可以直接切换经典版，保留文章和章节链接。长文在桌面显示随阅读更新的目录，手机上可展开目录。
 - 首页逻辑在 `src/lib/valley.ts` 和 `src/lib/fireworks.ts`，桌面和手机的昼夜场景在 `public/valley/`。像素字使用本地 Fusion Pixel 12px Proportional SC，许可见 `public/fonts/fusion-pixel-OFL.txt`。
 
@@ -109,7 +110,19 @@ npm run check
 }
 ```
 
-标题用了自托管的 Noto Serif SC 子集，数字用 Newsreader。如果新标题里出现缺字，运行 `npm run fonts` 重新截取子集。
+### 首页字体与加载检查
+
+两版首页都内联样式。像素版还内嵌本页的像素字，按昼夜和屏幕方向预加载一张山谷原图。经典版的 Noto Serif SC 和 Newsreader 只加载本页用到的字。笔记、孩子们的作品和圣诞书继续使用原字体文件。
+
+改了首页文案、作品名或寻宝提示后，用 [uv](https://docs.astral.sh/uv/) 从构建结果和本地字体重新生成子集。如果经典版新标题的字不在本地源字体里，先用 `npm run fonts` 更新源字体。
+
+```bash
+npm run build
+uv run scripts/subset-home-fonts.py
+npm run build
+```
+
+生成的字体和 `src/styles/classic-fonts.css` 随代码提交。正常构建无需 Python。`npm run build` 会检查两版首页是否引入阻塞样式表，并检查每页压缩后的 HTML（24 KiB 以内）和经典版字体总量（48 KiB 以内）。
 
 ## 2019 年的记录
 

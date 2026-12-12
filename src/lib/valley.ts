@@ -5,9 +5,6 @@ function element<T extends HTMLElement = HTMLElement>(id: string) {
 }
 
 const scene = element("top");
-const themes = element("themes");
-const nav = element("navigation");
-const menu = element("menu");
 const switcher = element("switcher");
 const pickup = element<HTMLButtonElement>("pickup");
 const instructions = element<HTMLDialogElement>("instructions");
@@ -20,36 +17,6 @@ function say(text: string) {
   clearTimeout(timer);
   timer = window.setTimeout(() => { element("message").textContent = ""; }, 3200);
 }
-
-function panels(active?: HTMLElement) {
-  themes.hidden = active !== switcher;
-  nav.classList.toggle("open", active === menu);
-  for (const control of [menu, switcher]) {
-    control.setAttribute("aria-expanded", String(active === control));
-  }
-}
-document.addEventListener("click", event => {
-  const button = (event.target as Element).closest("button");
-  if (button === menu || button === switcher) {
-    const opening = button.getAttribute("aria-expanded") !== "true";
-    panels(opening ? button : undefined);
-    if (opening && event.detail === 0) {
-      const panel = button === menu ? nav : themes;
-      panel.querySelector<HTMLElement>("a,button")?.focus();
-    }
-  } else {
-    panels();
-  }
-});
-document.addEventListener("focusin", event => {
-  if (!(event.target as Element).closest("header")) panels();
-});
-document.addEventListener("keydown", event => {
-  if (event.key !== "Escape") return;
-  if (!themes.hidden) switcher.focus();
-  if (nav.classList.contains("open")) menu.focus();
-  panels();
-});
 
 let audio: AudioContext | undefined;
 function chime(...notes: number[]) {
@@ -107,51 +74,53 @@ function sync() {
   element("night").setAttribute("aria-pressed", String(night));
   element("day").setAttribute("aria-pressed", String(!night));
   scene.classList.toggle("night", night);
+  document.documentElement.dataset.sky = night ? "night" : "day";
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", night ? "dark" : "light");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", night ? "#060648" : "#119efa");
+  for (const layer of scene.querySelectorAll(".world")) {
+    layer.setAttribute("aria-hidden", String(layer.classList.contains("dark") !== night));
+  }
   try {
     localStorage.setItem("sangmu.valley", JSON.stringify({coins, night, unlocked}));
   } catch {}
 }
 
-let nightImage: HTMLImageElement | undefined;
-function prepareNight() {
-  if (!nightImage) {
-    const layer = document.createElement("picture");
-    layer.className = "world dark";
-    const mobile = document.createElement("source");
-    mobile.media = "(max-aspect-ratio: 1/1)";
-    mobile.srcset = "/valley/portrait-night.webp";
-    nightImage = new Image();
-    nightImage.alt = "";
-    layer.append(mobile, nightImage);
+function prepareScene(dark: boolean) {
+  const selector = dark ? ".world.dark" : ".world:not(.dark)";
+  let layer = scene.querySelector<HTMLPictureElement>(selector);
+  if (!layer) {
+    const template = element<HTMLTemplateElement>(dark ? "scene-night" : "scene-day");
+    layer = template.content.querySelector("picture")!.cloneNode(true) as HTMLPictureElement;
+    layer.setAttribute("aria-hidden", "true");
     scene.prepend(layer);
-    nightImage.src = "/valley/night.webp";
   }
-  return nightImage;
+  return layer.querySelector("img")!;
 }
+
 let change = 0;
 async function light(dark: boolean) {
   const request = ++change;
-  if (dark) {
-    try {
-      await prepareNight().decode();
-    } catch {
-      if (request !== change) return;
-      nightImage?.parentElement?.remove();
-      nightImage = undefined;
-      say("夜景加载失败，请在切换主题里重试");
-      return;
+  const image = prepareScene(dark);
+  try {
+    await image.decode();
+  } catch {
+    if (request !== change) return;
+    image.parentElement?.remove();
+    // 直接打开已解锁的夜景时，页面还没有白天的底图。
+    if (dark && !scene.querySelector(".world")) {
+      prepareScene(false);
+      night = false;
+      sync();
     }
+    say(dark ? "夜景加载失败，请在切换主题里重试" : "日景加载失败，请在切换主题里重试");
+    return;
   }
   if (request !== change) return;
   night = dark;
   sync();
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", night ? "#060648" : "#119efa");
-}
-if (night) {
-  night = false;
-  void light(true);
 }
 sync();
+if (night) void light(true);
 
 const burst = fireworks(scene);
 function celebrate(x: number, y: number) {
@@ -195,7 +164,7 @@ function collect() {
   }
   coins++;
   element("message").textContent = "";
-  if (coins === total - 1) prepareNight();
+  if (coins === total - 1) prepareScene(true);
   if (coins === total) {
     unlocked = true;
     chime(523, 659, 784, 1047, 1319, 1568);

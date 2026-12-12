@@ -1,0 +1,30 @@
+---
+const alt = "山坡上，我戴着耳机写代码。橘猫坐在一旁，远处的火车正驶过湖边小镇。";
+---
+<!-- 模板中的图片不会被预取。只请求当前昼夜和屏幕方向对应的原图。 -->
+<template id="scene-day">
+  <picture class="world">
+    <source media="(max-aspect-ratio: 1/1)" srcset="/valley/portrait.webp" />
+    <img src="/valley/day.webp" alt={alt} fetchpriority="high" />
+  </picture>
+</template>
+<template id="scene-night">
+  <picture class="world dark">
+    <source media="(max-aspect-ratio: 1/1)" srcset="/valley/portrait-night.webp" />
+    <img src="/valley/night.webp" alt={alt} fetchpriority="high" />
+  </picture>
+</template>
+<script is:inline>
+  (() => {
+    const sky = document.documentElement.dataset.sky;
+    if (!sky) return; // 正在跳转到经典版
+    const picture = document.getElementById("scene-" + sky).content;
+    const portrait = picture.querySelector("source");
+    const preload = document.createElement("link");
+    preload.rel = "preload";
+    preload.as = "image";
+    preload.fetchPriority = "high";
+    preload.href = matchMedia(portrait.media).matches ? portrait.srcset : picture.querySelector("img").getAttribute("src");
+    document.head.append(preload);
+  })();
+</script>

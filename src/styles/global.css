@@ -1,6 +1,3 @@
-@import "./fonts.css";
-@import "./book.css";
-
 :root {
   --c0: rgb(0, 240, 255);
   --c1: rgb(255, 43, 214);
@@ -210,7 +207,7 @@ h1 em, h2 em { font-style: normal; color: var(--a); }
 
 .mast .wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
   align-items: center;
   gap: 16px;
   padding-top: 18px;
@@ -561,6 +558,13 @@ section[id] { scroll-margin-top: 76px; }
 #home-intro {
   display: none;
   position: fixed;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
   inset: 0;
   z-index: 70;
   overflow: hidden;
@@ -1043,7 +1047,7 @@ html.playing-intro body {
 
 .facts dt { color: var(--ink-4); font: 600 12px/1.6 var(--mono); letter-spacing: 0.08em; }
 
-.facts a { color: var(--c2); }
+.facts a { color: var(--c2); overflow-wrap: anywhere; }
 
 .foot { position: relative; z-index: 1; padding-bottom: 28px; }
 
@@ -1152,6 +1156,7 @@ html.playing-intro body {
   #orbs .orb::after,
   .play-pop { animation: none !important; }
 
+  #playHome,
   #home-intro,
   html.playing-intro #home-intro { display: none !important; }
 

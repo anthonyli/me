@@ -11,14 +11,17 @@ import Playworks from "../components/Playworks.astro";
 import Projects from "../components/Projects.astro";
 import Base from "../layouts/Base.astro";
 import { validateContent } from "../lib/content";
+import styles from "../styles/global.css?inline";
+import fonts from "../styles/classic-fonts.css?inline";
 
 validateContent();
 ---
 
 <Base>
   <ThemePreference slot="head" />
-  <Intro />
+  <style slot="head" is:inline set:html={fonts + styles}></style>
   <Mast />
+  <Intro />
   <main id="main">
     <Hero />
     <Playworks />

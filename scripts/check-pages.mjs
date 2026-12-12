@@ -1,4 +1,5 @@
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
+import { gzipSync } from "node:zlib";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,21 +27,32 @@ for (const image of ["day", "night", "portrait", "portrait-night"]) {
   if (!existsSync(path.join(root, "dist/valley", image + ".webp"))) fail("缺少山谷场景 " + image);
 }
 const rooted = (value) => /(?:href|src|url)\(\s*["']?\/me\//.test(value) || /(?:href|src)=["']\/me\//.test(value);
-if (rooted(html)) fail("页面资源用了 /me/ 前缀");
 if (!html.includes('rel="canonical" href="https://sangmu.me/"')) {
   fail("缺少指向 https://sangmu.me/ 的 canonical");
 }
 if (!html.includes('href="/favicon.svg"')) fail("favicon 不是站点根路径");
 if (!html.includes('href="/site.webmanifest"')) fail("manifest 不是站点根路径");
 
-const cssFiles = html.match(/href="(\/_astro\/[^"]+\.css)"/g) ?? [];
-if (cssFiles.length === 0) fail("没有找到构建出的样式");
-for (const href of cssFiles) {
-  const file = href.slice('href="'.length, -1);
-  const css = await readFile(path.join(root, "dist", file), "utf8");
-  if (rooted(css)) fail(`样式里出现了 /me/：${file}`);
-  if (!/url\(\s*["']?\/fonts\//.test(css)) fail(`字体没有从站点根目录加载：${file}`);
+// GitHub Pages 会压缩 HTML。两版首页都应在不等待额外样式表的情况下绘制。
+for (const [name, page] of [["像素", html], ["经典", classic]]) {
+  if (rooted(page)) fail(name + "首页样式或资源出现 /me/ 前缀");
+  if (!page.includes("<style>") || /<link[^>]+rel="stylesheet"/.test(page)) {
+    fail(name + "首页应内联首屏样式");
+  }
+  if (gzipSync(page).length > 24 * 1024) fail(name + "首页压缩后的 HTML 超过 24 KiB");
 }
+if (!html.includes("data:font/woff2;base64,") || html.includes("fusion-pixel.woff2")) {
+  fail("像素首页应只内嵌精简像素字体");
+}
+const classicFonts = new Set([...classic.matchAll(/url\(["']?(\/fonts\/[^"')]+\.woff2)/g)].map(match => match[1]));
+if (!classicFonts.size) fail("经典首页缺少本地字体");
+let fontSize = 0;
+for (const file of classicFonts) {
+  if (!file.startsWith("/fonts/classic-")) fail("经典首页加载了完整字体：" + file);
+  fontSize += statSync(path.join(root, "dist", file)).size;
+}
+if (fontSize > 48 * 1024) fail("经典首页字体超过 48 KiB");
+if (!classic.includes('id="playHome"')) fail("经典首页缺少播放开场入口");
 
 if (html.includes('id="book"') || html.includes('id="accent"') || html.includes('id="gl"')) {
   fail("首页不应再放圣诞书或圣诞树");

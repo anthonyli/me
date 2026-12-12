@@ -1,0 +1,22 @@
+<!-- 慢网下浏览器会提前几屏加载 lazy 图片。给封面留好位置，到附近再取图。 -->
+<span class="cover">
+  <template><slot /></template>
+  <noscript><slot /></noscript>
+</span>
+<script>
+  const covers = document.querySelectorAll<HTMLTemplateElement>(".cover template");
+  const load = () => {
+    for (const cover of covers) cover.replaceWith(cover.content);
+  };
+  const extras = document.querySelector(".extras");
+  if (extras && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      load();
+    }, { rootMargin: "320px" });
+    observer.observe(extras);
+  } else {
+    load();
+  }
+</script>
