@@ -19,6 +19,12 @@ const cname = (await readFile(path.join(root, "dist/CNAME"), "utf8")).trim();
 if (cname !== "sangmu.me") fail(`dist/CNAME 应为 sangmu.me，实际是 ${cname}`);
 
 const html = await readFile(path.join(root, "dist/index.html"), "utf8");
+const classic = await readFile(path.join(root, "dist/classic/index.html"), "utf8");
+if (!html.includes('href="/classic/?theme=classic"') || !classic.includes('href="/?theme=valley"')) fail("主题切换入口缺失");
+if (!html.includes('id="pickup"') || !html.includes('id="instructions"')) fail("像素山谷缺少寻宝入口");
+for (const image of ["day", "night", "portrait", "portrait-night"]) {
+  if (!existsSync(path.join(root, "dist/valley", image + ".webp"))) fail("缺少山谷场景 " + image);
+}
 const rooted = (value) => /(?:href|src|url)\(\s*["']?\/me\//.test(value) || /(?:href|src)=["']\/me\//.test(value);
 if (rooted(html)) fail("页面资源用了 /me/ 前缀");
 if (!html.includes('rel="canonical" href="https://sangmu.me/"')) {
@@ -40,34 +46,36 @@ if (html.includes('id="book"') || html.includes('id="accent"') || html.includes(
   fail("首页不应再放圣诞书或圣诞树");
 }
 if (html.includes("/xmas/accent.js")) fail("首页不应再加载粒子树");
-if (!html.includes('id="play-lv"') || !html.includes("/xmas/play.js")) fail("首页缺少可玩层");
-if (!html.includes("跳过开场")) fail("首页开场不能跳过");
-if (!html.includes("prefers-reduced-motion")) fail("首页开场应在减少动态时跳过");
-if (!html.includes('href="/book"') || !html.includes("打开 2026")) fail("首页缺少标明 2026 的圣诞书入口");
-if (html.includes('href="#notes"') || html.includes('href="#friends"') || html.includes('href="#archive"') || html.includes('id="archive"')) {
-  fail("动态、推荐和履历不应再留在首页");
-}
-if (!html.includes("继续写代码")) fail("首页缺少正式标题");
-if (html.includes("score.m4a") || html.includes("data:audio")) fail("首页 HTML 不应内嵌或预取背景音乐");
-if (!html.includes("Laya Pilot") || !html.includes("调酒师")) fail("正式站点正文不在首页里");
-if (html.includes("笔记、播客期数和粉丝数")) fail("关于我里的待补充说明不应再出现");
-for (const url of ["https://pageon.cc", "https://pet.pageon.cc/zh", "https://compare.sangmu.me"]) {
-  if (!html.includes(`href="${url}"`)) fail(`首页缺少公开站点：${url}`);
-}
-for (const phrase of ["待补充", "主页链接还没齐", "下面四个平台的主页链接还没有", "目前写明地址的，只有这里"]) {
-  if (html.includes(phrase)) fail(`首页不应再写：${phrase}`);
-}
-for (const name of ["抖音", "小红书", "哔哩哔哩", "微信视频号"]) {
-  if (html.includes(name)) fail(`首页不应再列没有主页的平台：${name}`);
-}
-if (!html.includes("ABCD伐木雷")) fail("自媒体账号名没有写上");
-const nameCount = html.match(/ABCD伐木雷/g)?.length ?? 0;
-if (nameCount !== 1) fail(`账号名应只在自媒体区写一次，现在是 ${nameCount} 次`);
-if (!html.includes('href="https://x.com/lianthony292788"')) fail("首页缺少 X");
-if (!html.includes('href="https://github.com/anthonyli"')) fail("首页缺少 GitHub");
-if (html.includes("查看作品实图")) fail("首页不应再放作品实图");
-if (/href="https?:\/\/[^"]*(douyin|xiaohongshu|bilibili|weixin)/i.test(html)) {
-  fail("没有核实过的平台主页不应写成链接");
+if (!classic.includes('id="play-lv"') || !classic.includes("/xmas/play.js")) fail("经典首页缺少可玩层");
+if (!classic.includes("跳过开场")) fail("经典首页开场不能跳过");
+if (!classic.includes("prefers-reduced-motion")) fail("经典首页开场应在减少动态时跳过");
+for (const page of [html, classic]) {
+  if (!page.includes('href="/book"') || !page.includes("打开 2026")) fail("首页缺少标明 2026 的圣诞书入口");
+  if (page.includes('href="#notes"') || page.includes('href="#friends"') || page.includes('href="#archive"') || page.includes('id="archive"')) {
+    fail("动态、推荐和履历不应再留在首页");
+  }
+  if (!page.includes("继续写代码")) fail("首页缺少正式标题");
+  if (page.includes("score.m4a") || page.includes("data:audio")) fail("首页 HTML 不应内嵌或预取背景音乐");
+  if (!page.includes("Laya Pilot") || !page.includes("调酒师")) fail("正式站点正文不在首页里");
+  if (page.includes("笔记、播客期数和粉丝数")) fail("关于我里的待补充说明不应再出现");
+  for (const url of ["https://pageon.cc", "https://pet.pageon.cc/zh", "https://compare.sangmu.me"]) {
+    if (!page.includes(`href="${url}"`)) fail(`首页缺少公开站点：${url}`);
+  }
+  for (const phrase of ["待补充", "主页链接还没齐", "下面四个平台的主页链接还没有", "目前写明地址的，只有这里"]) {
+    if (page.includes(phrase)) fail(`首页不应再写：${phrase}`);
+  }
+  for (const name of ["抖音", "小红书", "哔哩哔哩", "微信视频号"]) {
+    if (page.includes(name)) fail(`首页不应再列没有主页的平台：${name}`);
+  }
+  if (!page.includes("ABCD伐木雷")) fail("自媒体账号名没有写上");
+  const nameCount = page.match(/ABCD伐木雷/g)?.length ?? 0;
+  if (nameCount !== 1) fail(`账号名应只在自媒体区写一次，现在是 ${nameCount} 次`);
+  if (!page.includes('href="https://x.com/lianthony292788"')) fail("首页缺少 X");
+  if (!page.includes('href="https://github.com/anthonyli"')) fail("首页缺少 GitHub");
+  if (page.includes("查看作品实图")) fail("首页不应再放作品实图");
+  if (/href="https?:\/\/[^"]*(douyin|xiaohongshu|bilibili|weixin)/i.test(page)) {
+    fail("没有核实过的平台主页不应写成链接");
+  }
 }
 const bookHtmlPath = path.join(root, "dist/book/index.html");
 if (!existsSync(bookHtmlPath)) fail("缺少 /book 页面");

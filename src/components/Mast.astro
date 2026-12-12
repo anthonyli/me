@@ -28,6 +28,7 @@ const issue = issueDate();
         </svg>
       </Link>
       <button class="tool" type="button" data-palette-toggle>霓虹</button>
+      <a class="tool" href="/?theme=valley">像素主题</a>
     </div>
   </div>
 </header>
@@ -55,3 +56,16 @@ const issue = issueDate();
     </div>
   </div>
 </div>
+
+<style>
+  @media (max-width: 900px) {
+    .navbar .wrap { flex-wrap: wrap; gap: 0; }
+    .nav { width: 100%; }
+    .play-hud { padding-bottom: 8px; }
+    .mini { display: none; }
+  }
+  @media (max-width: 540px) {
+    .mast .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    .tools { flex-wrap: wrap; }
+  }
+</style>

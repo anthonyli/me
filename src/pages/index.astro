@@ -1,33 +1,124 @@
 ---
-import About from "../components/About.astro";
-import Annuals from "../components/Annuals.astro";
-import Channels from "../components/Channels.astro";
-import Footer from "../components/Footer.astro";
-import Hero from "../components/Hero.astro";
-import Intro from "../components/Intro.astro";
-import Mast from "../components/Mast.astro";
-import Playworks from "../components/Playworks.astro";
-import Projects from "../components/Projects.astro";
-import Base from "../layouts/Base.astro";
-import { validateContent } from "../lib/content";
+import { Image } from "astro:assets";
+import cover from "../../docs/preview/book.png";
+import Head from "../components/Head.astro";
+import ThemePreference from "../components/ThemePreference.astro";
+import Icon from "../components/GameIcon.astro";
+import PixelName from "../components/PixelName.astro";
+import Link from "../components/Link.astro";
+import { annuals, projects, site, validateContent } from "../lib/content";
+import "../styles/valley.css";
 
 validateContent();
+const edition = annuals.items.find(item => item.current) ?? annuals.items.at(-1)!;
+const nav = [
+  ["首页", "#top"], ["作品", "#projects"], ["关于我", "#about"],
+  ["孩子们的作品", "/kids/"], ["圣诞书", edition.href],
+];
 ---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <Head valley />
+    <ThemePreference />
+    <link rel="preload" href="/fonts/fusion-pixel.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#projects">跳到作品</a>
+    <main id="main">
+      <section id="top" aria-label="像素山谷">
+        <picture class="world">
+          <source media="(max-aspect-ratio: 1/1)" srcset="/valley/portrait.webp" />
+          <img src="/valley/day.webp" alt="山坡上，我戴着耳机写代码。橘猫坐在一旁，远处的火车正驶过湖边小镇。" fetchpriority="high" />
+        </picture>
+        <header>
+          <a href="#top" class="logo"><Icon name="game"/>桑木</a>
+          <nav id="navigation" aria-label="主页">
+            {nav.map(([label,href]) => <a href={href}>{label}</a>)}
+          </nav>
+          <div class="tools">
+            <button class="key" id="sound" type="button" aria-pressed="false" title="开启声音" aria-label="开启声音"><Icon name="music"/></button>
+            <button class="key" id="switcher" type="button" aria-controls="themes" aria-expanded="false"><Icon name="shirt"/>切换主题</button>
+            <button class="key" id="menu" type="button" aria-controls="navigation" aria-label="导航" aria-expanded="false"><Icon name="menu"/></button>
+            <div class="popup" id="themes" hidden>
+              <button id="day" aria-pressed="true">像素山谷</button>
+              <button id="night" aria-pressed="false">星空山谷</button>
+              <a href="/classic/?theme=classic">经典霓虹</a>
+            </div>
+          </div>
+        </header>
+        <div class="opening">
+          <h1 aria-label={site.name}><PixelName /></h1>
+          <p>{site.slogan.join("")}</p>
+          <div class="actions">
+            <a href="#projects" class="key gold"><Icon name="play" />探索作品</a>
+            <Link class="key" href={site.social.github}><Icon name="github" />GitHub</Link>
+          </div>
+        </div>
+        <div class="flock" aria-hidden="true"><i></i><i></i><i></i></div>
+        <button id="coder" aria-label="和桑木聊聊"><span>...</span></button>
+        <button id="cat" aria-label="摸摸橘猫"><Icon name="heart"/></button>
+        <button id="pickup" data-step="0" aria-label="收集金币"><Icon name="coin"/></button>
+        <div class="hud">
+          <button id="hint" aria-label="查看金币提示">
+            <span class="health" aria-hidden="true"><Icon name="heart"/><Icon name="heart"/><Icon name="heart"/></span>
+            <Icon name="coin"/> <span id="score">0/5</span>
+          </button>
+          <a href="#projects" class="scroll" aria-label="向下看作品"><Icon name="down"/></a>
+          <button id="help"><Icon name="game"/>怎么玩</button>
+        </div>
+        <div id="message" role="status"></div>
+      </section>
 
-<Base>
-  <Intro />
-  <Mast />
-  <main id="main">
-    <Hero />
-    <Playworks />
-    <Annuals />
-    <Channels />
-    <Projects />
-    <About />
-  </main>
-  <Footer />
-  <canvas id="sparks" aria-hidden="true"></canvas>
-  <div id="orbs"></div>
-  <div id="play-toast" role="status"></div>
-  <script is:inline defer src="/xmas/play.js"></script>
-</Base>
+      <section id="projects" class="paper">
+        <div class="section-title">
+          <h2>我的作品</h2>
+          <Link href={projects.more.href}>GitHub <Icon name="arrow"/></Link>
+        </div>
+        <div class="inventory">
+          {projects.items.map((item,i) => (
+            <article>
+              <span class="number">{String(i+1).padStart(2,"0")}</span>
+              <h3>{item.name}</h3>
+              <p>{item.summary}</p>
+              <div class="links">
+                {item.site && <Link href={item.site}>官网<Icon name="arrow"/></Link>}
+                <Link href={item.repo} ariaLabel={item.name + " 源码"}>源码<Icon name="arrow"/></Link>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section id="about" class="paper">
+        <div>
+          <h2>关于我</h2>
+          <p>我是 {site.name}，也叫桑木。做程序员之前，我当过调酒师。后来在深圳、上海、杭州工作，做过管理，写代码这件事一做就是大约十六年。</p>
+          <p id="channels">现在我写代码、做产品，也用「ABCD伐木雷」这个名字做自媒体。在 <Link href={site.social.x}>X</Link> 上可以找到我，也欢迎给我<a href={`mailto:${site.social.email}`}>写邮件</a>。</p>
+          <button id="support">支持桑木 <Icon name="heart"/></button>
+        </div>
+        <div class="extras">
+          <a href="/kids/"><img src="/kids/ember-run.png" width="640" height="320" loading="lazy" alt="余晖突击" />孩子们的作品<Icon name="arrow"/></a>
+          <a id="annual" href={edition.href}><Image src={cover} width={640} alt="" />{edition.name} · {edition.cta}<Icon name="arrow"/></a>
+        </div>
+      </section>
+    </main>
+    <footer class="paper">
+      <span>© {new Date().getFullYear()} {site.name}</span>
+      <a href="#top">回到山谷 <Icon name="down"/></a>
+    </footer>
+    <dialog id="instructions" aria-labelledby="rules">
+      <form method="dialog"><button aria-label="关闭"><Icon name="close"/></button></form>
+      <h2 id="rules">山谷寻宝</h2>
+      <p>点一下空中的金币，下一枚就会出现。集齐五枚，山谷会亮起星光。之后可以在「切换主题」里自由切换昼夜。</p>
+      <p>找不到金币时，点左下角的爱心。也可以摸摸橘猫，或点点戴耳机的我。</p>
+      <button class="key gold" id="start">开始寻宝</button>
+    </dialog>
+    <dialog id="thanks" aria-label="支持桑木">
+      <form method="dialog"><button aria-label="关闭"><Icon name="close"/></button></form>
+      <img width="1152" height="1152" src="/support/sangmu.png" alt="桑木的微信赞赏码" loading="lazy" />
+    </dialog>
+    <script>
+      import "../lib/valley";
+    </script>
+  </body>
+</html>

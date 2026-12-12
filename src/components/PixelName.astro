@@ -1,0 +1,38 @@
+---
+import { site } from "../lib/content";
+
+// Custom bitmap lettering. Square joins keep the outline aligned to the pixel grid.
+const letters: Record<string, string[]> = {
+  A: ["..####..",".######.","###..###","###..###","###..###","########","########","###..###","###..###","###..###"],
+  n: ["","","","##.###.","#######","###.###","###.###","###.###","###.###","###.###"],
+  t: ["",".###..",".###..","######","######",".###..",".###..",".###..",".#####","..####"],
+  h: ["###....","###....","###....","###.##.","#######","###.###","###.###","###.###","###.###","###.###"],
+  o: ["","","",".#####.","#######","###.###","###.###","###.###","#######",".#####."],
+  y: ["","","","###.###","###.###","###.###","###.###","###.###",".######","....###","#######","######."],
+  " ": ["..."],
+  L: ["###....","###....","###....","###....","###....","###....","###....","###....","#######","#######"],
+  i: ["###","###","","###","###","###","###","###","###","###"],
+};
+let x = 1;
+let path = "";
+for (const char of site.name) {
+  const glyph = letters[char];
+  if (!glyph) throw new Error("Missing pixel glyph: " + char);
+  glyph.forEach((row,y) => {
+    for (const run of row.matchAll(/#+/g)) {
+      path += `M${x+run.index!} ${y+1}h${run[0].length}v1h-${run[0].length}Z`;
+    }
+  });
+  x += Math.max(...glyph.map(row => row.length)) + 1;
+}
+---
+<svg viewBox={`0 0 ${x} 15`} aria-hidden="true" shape-rendering="crispEdges">
+  <defs><path id="letters" d={path} /></defs>
+  <g fill="#152545" stroke="#152545" stroke-width="1.25">
+    <use href="#letters" y="1.1" />
+    <use href="#letters" y=".55" />
+    <use href="#letters" />
+  </g>
+  <use href="#letters" y=".48" fill="#9ac8ec" />
+  <use href="#letters" fill="#fffdf3" />
+</svg>
