@@ -2,7 +2,7 @@
 title: "不懂 SEO 也能用的产品推广指南"
 description: "不懂 SEO 也能顺着做的产品推广路线：地基、需求、页面、首发、外链和 GEO。"
 date: "2026-12-10"
-category: "推广"
+category: "Anthony Li"
 tags:
   - "SEO"
   - "GEO"

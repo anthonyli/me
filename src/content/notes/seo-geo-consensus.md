@@ -2,7 +2,7 @@
 title: "汇总：大家都同意的做法，以及主要分歧"
 description: "把各篇笔记里已经写开的做法放在一起：能对上的当成共同做法，对不上的写下各自的原话和条件。"
 date: "2026-12-10"
-category: "汇总"
+category: "Anthony Li"
 tags:
   - "SEO"
   - "GEO"

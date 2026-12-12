@@ -8,7 +8,7 @@ tags:
 ---
 <aside class="source-note">
 <p>提炼自 Y Combinator 的 <a href="https://news.ycombinator.com/showhn.html">Show HN 规则</a>。这是发帖规则，不是排名技巧。</p>
-<p>按人分类：<a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/product-hunt">Product Hunt</a> · <a href="/notes/product-promotion">推广</a></p>
+<p>按人分类：<a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/product-hunt">Product Hunt</a> · <a href="/notes/product-promotion">推广指南</a></p>
 </aside>
 
 Show HN 用来发你做出的、别人能玩的东西。读者可以试用、给反馈、在帖子里提问。
