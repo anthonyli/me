@@ -1,0 +1,53 @@
+---
+import Icon from "./GameIcon.astro";
+import { annuals } from "../lib/content";
+const book = annuals.items.find(item => item.current) ?? annuals.items.at(-1)!;
+const links = [
+  ["首页", "/"], ["作品", "/#projects"], ["关于我", "/#about"],
+  ["笔记", "/notes/"], ["孩子们的作品", "/kids/"], ["圣诞书", book.href],
+];
+---
+
+<header class="journal-bar">
+  <div class="wrap">
+    <a href="/" class="journal-brand"><Icon name="game" />桑木</a>
+    <nav id="journal-links" aria-label="站内">
+      {links.map(([title,href]) => <a href={href} aria-current={href === "/notes/" ? "page" : undefined}>{title}</a>)}
+    </nav>
+    <a class="journal-key" href="?theme=classic" data-note-theme title="切换到经典主题">
+      <Icon name="shirt" />经典主题
+    </a>
+    <button class="journal-key" type="button" aria-label="导航" aria-controls="journal-links" aria-expanded="false">
+      <Icon name="menu" />
+    </button>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('[aria-controls="journal-links"]')!;
+  const nav = document.getElementById("journal-links")!;
+  function setOpen(open: boolean) {
+    menu.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("open", open);
+  }
+  menu.addEventListener("click", () => {
+    const open = menu.getAttribute("aria-expanded") !== "true";
+    setOpen(open);
+    if (open) nav.querySelector("a")?.focus();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("open")) {
+      setOpen(false);
+      menu.focus();
+    }
+  });
+  document.addEventListener("click", event => {
+    if (!menu.contains(event.target as Node)) setOpen(false);
+  });
+  document.addEventListener("focusin", event => {
+    if (!(event.target as Element).closest(".journal-bar")) setOpen(false);
+  });
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-note-theme]")) {
+    link.addEventListener("click", () => { link.hash = location.hash; });
+  }
+</script>

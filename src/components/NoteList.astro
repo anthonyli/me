@@ -1,5 +1,8 @@
 ---
-import { categoryPath, notePath, tagPath, type Note } from "../lib/notes";
+import "../styles/valley-list.css";
+import {
+  categories, categoryPath, notePath, notesInCategory, notesWithTag, tagPath, tags, type Note,
+} from "../lib/notes";
 
 interface Props {
   notes: Note[];
@@ -8,47 +11,121 @@ interface Props {
 }
 
 const { notes, current, empty = "这里还没有笔记。" } = Astro.props;
+const entries = !current ? notes : current.kind === "category"
+  ? notesInCategory(notes, current.value)
+  : notesWithTag(notes, current.value);
+const groups = [
+  { kind: "category", name: "分类", items: categories(notes), path: categoryPath },
+  { kind: "tag", name: "标签", items: tags(notes), path: tagPath },
+] as const;
+
+// The busiest topics are one click away. The full index stays available on every list.
+const topics = groups[1].items
+  .map(tag => ({ tag, count: notesWithTag(notes, tag).length }))
+  .sort((a, b) => b.count - a.count)
+  .slice(0, 4);
 
 function currentFor(kind: "category" | "tag", value: string) {
   return current?.kind === kind && current.value === value ? "page" : undefined;
 }
 ---
 
-{
-  notes.length === 0 ? (
-    <p class="quiet">{empty}</p>
+<header class:list={["note-head", "archive-head", { "archive-main": !current }]}>
+  <p class="kicker">{current ? (current.kind === "category" ? "分类" : "标签") : "Notes"}</p>
+  <h1>
+    <span class="notebook" aria-hidden="true">
+      <svg viewBox="0 0 24 24" shape-rendering="crispEdges">
+        <path fill="#152545" d="M4 1h16v2h2v18h-2v2H4v-2H2V3h2z" />
+        <path fill="#ffcf45" d="M4 3h16v13H4z" />
+        <path fill="#f58c25" d="M4 3h3v13H4zm3 11h13v2H7z" />
+        <path fill="#ffffdd" d="M8 3h11v1H8zm1 3h9v5H9zM4 18h16v3H4z" />
+        <path fill="#152545" d="M7 3h1v13H7zm3 5h7v1h-7z" />
+        <path fill="#f74c47" d="M14 18h3v6h-1v-1h-1v1h-1z" />
+      </svg>
+    </span>
+    <span>{current?.value ?? "笔记"}</span>
+  </h1>
+  {current ? (
+    <p><a class="more" href="/notes">全部笔记</a></p>
   ) : (
-    <div class="note-list">
-      {
-        notes.map((note) => (
-          <article class="entry">
-            <div class="m">
-              <span class="when">
-                创建于
-                <time class="latin" datetime={note.data.date}>
-                  {note.data.date}
-                </time>
-              </span>
-              <a href={categoryPath(note.data.category)} aria-current={currentFor("category", note.data.category)}>
-                {note.data.category}
-              </a>
-            </div>
-            <h3>
-              <a href={notePath(note)}>{note.data.title}</a>
-            </h3>
-            <p>{note.data.description}</p>
-            <ul class="chips" aria-label="标签">
-              {note.data.tags.map((tag) => (
-                <li>
-                  <a href={tagPath(tag)} aria-current={currentFor("tag", tag)}>
-                    {tag}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))
-      }
-    </div>
-  )
-}
+    <p>每篇一个分类，可以有多个标签。点分类或标签，只看对应的笔记。专家和推广笔记的分类是作者或机构。</p>
+  )}
+</header>
+
+{!current && notes.length > 0 && (
+  <div class="term-index classic-index">
+    {groups.map(group => (
+      <div>
+        <b>{group.name}</b>
+        <ul class="chips">
+          {group.items.map(item => <li><a href={group.path(item)}>{item}</a></li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+)}
+
+<nav class="notebook-index" aria-label="浏览笔记">
+  <a class="all-notes" href="/notes" aria-current={!current ? "page" : undefined}>全部笔记</a>
+  {topics.map(({tag}) => (
+    <a class="quick-tag" href={tagPath(tag)} aria-current={currentFor("tag", tag)}>{tag}</a>
+  ))}
+  {groups.map(group => (
+    <details name="note-filter" class:list={{ selected: current?.kind === group.kind }}>
+      <summary>{group.name}</summary>
+      <ul>
+        {group.items.map(item => (
+          <li><a href={group.path(item)} aria-current={currentFor(group.kind, item)}>{item}</a></li>
+        ))}
+      </ul>
+    </details>
+  ))}
+  <span class="note-count">{entries.length} 篇</span>
+</nav>
+
+{entries.length === 0 ? (
+  <p class="quiet">{empty}</p>
+) : (
+  <div class="note-list">
+    {entries.map(note => (
+      <article class="entry">
+        <div class="m">
+          <span class="when">
+            创建于
+            <time class="latin" datetime={note.data.date}>{note.data.date}</time>
+          </span>
+          <a href={categoryPath(note.data.category)} aria-current={currentFor("category", note.data.category)}>
+            {note.data.category}
+          </a>
+        </div>
+        <h3><a href={notePath(note)}>{note.data.title}</a></h3>
+        <p>{note.data.description}</p>
+        <ul class="chips" aria-label="标签">
+          {note.data.tags.map(tag => (
+            <li><a href={tagPath(tag)} aria-current={currentFor("tag", tag)}>{tag}</a></li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </div>
+)}
+
+<script>
+  const filters = document.querySelectorAll<HTMLDetailsElement>(".notebook-index details");
+  function dismiss(event: Event) {
+    for (const filter of filters) {
+      if (!filter.open || filter.contains(event.target as Node)) continue;
+      filter.open = false;
+    }
+  }
+  document.addEventListener("click", dismiss);
+  document.addEventListener("focusin", dismiss);
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    for (const filter of filters) {
+      if (!filter.open) continue;
+      filter.open = false;
+      filter.querySelector("summary")?.focus();
+    }
+  });
+</script>

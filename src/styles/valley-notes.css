@@ -1,0 +1,121 @@
+@font-face {
+  font-family: Pixel;
+  src: url("/fonts/fusion-pixel.woff2") format("woff2");
+  font-display: swap;
+}
+
+.journal-bar, html[data-site-theme="valley"] .note-bar { display: none; }
+html[data-site-theme="valley"] {
+  --pixel: Pixel, monospace;
+  --bg: #fffbed;
+  --paper: var(--bg);
+  --paper-2: #f6f0d9;
+  --panel: #fffef8;
+  --ink: #152545;
+  --ink-2: #2f405a;
+  --ink-3: #50617b;
+  --ink-4: #586985;
+  --edge: #a6afba;
+  --rule: #d3d3c8;
+  --rule-strong: var(--ink);
+  --a: #085990;
+  --gold: #ffce3f;
+  --c2: var(--a);
+  --max: calc(1180px + var(--gutter) * 2);
+  color-scheme: light;
+  background: var(--bg);
+  scrollbar-color: var(--ink-3) var(--bg);
+}
+html[data-site-theme="valley"][data-sky="night"] {
+  --bg: #101932;
+  --paper-2: #1d2c4e;
+  --panel: #16223f;
+  --ink: #fffae8;
+  --ink-2: #d7e1f6;
+  --ink-3: #b0bfd9;
+  --ink-4: #a2b2d0;
+  --edge: #596c90;
+  --rule: #35476a;
+  --a: #83dcff;
+  color-scheme: dark;
+}
+html[data-site-theme="valley"] body { background: var(--bg); color: var(--ink); }
+html[data-site-theme="valley"] body::after { display: none; }
+html[data-site-theme="valley"] :is(h1,h2,.foot-name) { text-shadow: none; }
+html[data-site-theme="valley"] :focus-visible { outline: 3px solid var(--a); outline-offset: 4px; }
+html[data-site-theme="valley"] ::selection { background: var(--gold); color: #152545; }
+html[data-site-theme="valley"] .skip { background: var(--gold); color: #152545; }
+
+html[data-site-theme="valley"] .journal-bar {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  font: 21px/1.2 var(--pixel);
+  background: var(--bg);
+  border-bottom: 2px solid var(--ink);
+}
+.journal-bar .wrap, .journal-brand, #journal-links, .journal-key { display: flex; align-items: center; }
+.journal-bar .wrap { min-height: 76px; justify-content: space-between; gap: 16px; position: relative; }
+.journal-bar .sprite { width: 1.12em; height: 1.12em; color: #152545; }
+.journal-brand { font-size: 30px; gap: 10px; }
+.journal-brand .game { width: 48px; height: 48px; }
+#journal-links { gap: clamp(18px, 2.5vw, 40px); }
+#journal-links a { padding: 9px 0; }
+#journal-links a:hover { text-decoration: underline; text-underline-offset: 6px; }
+#journal-links [aria-current] {
+  box-shadow: 0 0 0 2px #152545;
+  color: #152545;
+  background: var(--gold);
+  padding-inline: 12px;
+}
+.journal-key {
+  border: 3px solid #152545;
+  background: #fffbed;
+  font: 19px/1 var(--pixel);
+  gap: 7px;
+  color: #152545;
+  padding: 0 12px;
+  min-height: 42px;
+  border-radius: 6px;
+  box-shadow: inset 0 -3px #d3d6ce, 0 3px #152545;
+}
+.journal-key:hover { background: #ffe48e; }
+.journal-key:active { transform: translateY(2px); }
+button.journal-key { display: none; }
+html[data-site-theme="valley"] .foot { background: var(--paper-2); border-top: 2px solid var(--ink); }
+html[data-site-theme="valley"] .foot-top { border: 0; padding-top: 36px; }
+html[data-site-theme="valley"] .foot-name { font: 36px/1.2 var(--pixel); }
+html[data-site-theme="valley"] .foot h2 { font: 22px/1.25 var(--pixel); color: var(--ink); }
+html[data-site-theme="valley"] .foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
+html[data-site-theme="valley"] .foot-b { border-color: var(--rule); color: var(--ink-3); }
+html[data-site-theme="valley"] .support-link { border: 2px solid; color: var(--ink); font: 18px/1.6 var(--pixel); }
+html[data-sky="night"] .journal-brand .game { filter: drop-shadow(1px 1px #fffbed); }
+@media (max-width: 880px) {
+  .journal-bar .wrap { gap: 10px; min-height: 66px; }
+  .journal-brand { margin-right: auto; font-size: 24px; gap: 6px; }
+  .journal-brand .game { width: 38px; }
+  .journal-key { font-size: 17px; padding: 0 9px; }
+  button.journal-key { display: flex; }
+  #journal-links { display: none; }
+  #journal-links.open {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 8px;
+    text-align: center;
+    padding: 12px;
+    position: absolute;
+    top: 100%;
+    left: var(--gutter);
+    right: var(--gutter);
+    background: var(--bg);
+    border: 2px solid var(--ink);
+    box-shadow: 0 4px var(--ink);
+    font-size: 18px;
+  }
+}
+@media (max-width: 580px) {
+  .note-bar .wrap { gap: 5px; }
+  .note-bar .brand .mark, .note-bar .note-nav [aria-current] { display: none; }
+  .note-bar .wrap :is(.tool, .note-nav a) { padding-inline: 8px; }
+}

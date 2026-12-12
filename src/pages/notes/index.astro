@@ -1,44 +1,11 @@
 ---
 import NoteList from "../../components/NoteList.astro";
 import NotesLayout from "../../layouts/Notes.astro";
-import { allNotes, categories, categoryPath, tagPath, tags } from "../../lib/notes";
+import { allNotes } from "../../lib/notes";
 
 const notes = await allNotes();
-const categoryNames = categories(notes);
-const tagNames = tags(notes);
 ---
 
-<NotesLayout title="笔记 · Anthony Li" description="Anthony Li 的笔记。每篇一个分类，可以有多个标签。专家和推广笔记按作者或机构分类。">
-  <header class="note-head">
-    <p class="kicker">Notes</p>
-    <h1>笔记</h1>
-    <p>每篇一个分类，可以有多个标签。点分类或标签，只看对应的笔记。专家和推广笔记的分类是作者或机构。</p>
-  </header>
-  {
-    categoryNames.length > 0 && (
-      <div class="term-index">
-        <div>
-          <b>分类</b>
-          <ul class="chips">
-            {categoryNames.map((category) => (
-              <li>
-                <a href={categoryPath(category)}>{category}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <b>标签</b>
-          <ul class="chips">
-            {tagNames.map((tag) => (
-              <li>
-                <a href={tagPath(tag)}>{tag}</a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    )
-  }
+<NotesLayout title="笔记 · Anthony Li" description="Anthony Li 的笔记，记录 SEO、产品推广和 AI 工具的用法。">
   <NoteList notes={notes} />
 </NotesLayout>

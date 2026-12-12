@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import NotesLayout from "../../layouts/Notes.astro";
 import { allNotes, categoryPath, tagPath } from "../../lib/notes";
+import "../../styles/valley-article.css";
 
 export async function getStaticPaths() {
   const notes = await allNotes();
@@ -16,9 +17,15 @@ const { Content } = await render(note);
 ---
 
 <NotesLayout title={`${note.data.title} · Anthony Li`} description={note.data.description}>
-  <article class="article">
+  <article class="article" id="note-start">
     <header class="note-head">
       <p class="kicker">笔记</p>
+      <a class="note-return" href="/notes">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M7 2h3v3H7v3H4v1h14v3H4v1h3v3h3v3H7v-3H4v-3H1V8h3V5h3z" />
+        </svg>
+        全部笔记
+      </a>
       <h1>{note.data.title}</h1>
       <p class="byline">
         <span class="when">
@@ -38,9 +45,68 @@ const { Content } = await render(note);
         }
       </ul>
     </header>
+    <details class="note-outline" hidden>
+      <summary>文章目录</summary>
+      <nav aria-label="文章目录"><ol></ol></nav>
+    </details>
     <div class="note-body">
       <Content />
     </div>
-    <p class="article-foot"><a class="more" href="/notes">全部笔记</a></p>
+    <p class="article-foot">
+      <a class="more" href="/notes">全部笔记</a>
+      <a class="note-return" href="#note-start">回到顶部</a>
+    </p>
   </article>
+  <script>
+    // Some notes mix Markdown and hand-written headings with their own IDs.
+    const guide = document.querySelector<HTMLDetailsElement>(".note-outline");
+    const sections = [...document.querySelectorAll<HTMLElement>(".note-body h2[id]")];
+    if (guide && sections.length > 0 && document.documentElement.dataset.siteTheme === "valley") {
+      const list = guide.querySelector("ol")!;
+      const links = sections.map((heading) => {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = "#" + encodeURIComponent(heading.id);
+        link.textContent = heading.textContent;
+        item.append(link);
+        list.append(item);
+        return link;
+      });
+      const wide = matchMedia("(min-width: 960px)");
+      const sizeGuide = () => { guide.open = wide.matches; };
+      sizeGuide();
+      wide.addEventListener("change", sizeGuide);
+      guide.hidden = false;
+      list.addEventListener("click", (event) => {
+        if (!wide.matches && event.target instanceof HTMLAnchorElement) guide.open = false;
+      });
+
+      let current = -1;
+      function markSection() {
+        if (!guide?.open || !wide.matches) return;
+        const top = parseFloat(getComputedStyle(guide).top) + 32;
+        let next = -1;
+        for (const heading of sections) {
+          if (heading.getBoundingClientRect().top > top) break;
+          next++;
+        }
+        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+          next = sections.length - 1;
+        }
+        if (current === next) return;
+        links[current]?.removeAttribute("aria-current");
+        current = next;
+        const active = links[current];
+        if (!active) return;
+        active.setAttribute("aria-current", "location");
+        const y = active.offsetTop;
+        if (y < list.scrollTop || y + active.offsetHeight > list.scrollTop + list.clientHeight) {
+          list.scrollTop = y - list.clientHeight / 3;
+        }
+      }
+      guide.addEventListener("toggle", markSection);
+      window.addEventListener("scroll", markSection, { passive: true });
+      window.addEventListener("resize", markSection);
+    }
+  </script>
 </NotesLayout>

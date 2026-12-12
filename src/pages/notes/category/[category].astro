@@ -1,7 +1,7 @@
 ---
 import NoteList from "../../../components/NoteList.astro";
 import NotesLayout from "../../../layouts/Notes.astro";
-import { allNotes, categories, notesInCategory } from "../../../lib/notes";
+import { allNotes, categories } from "../../../lib/notes";
 
 export async function getStaticPaths() {
   const notes = await allNotes();
@@ -10,14 +10,9 @@ export async function getStaticPaths() {
 
 const category = Astro.params.category;
 if (!category) throw new Error("缺少分类");
-const notes = notesInCategory(await allNotes(), category);
+const notes = await allNotes();
 ---
 
 <NotesLayout title={`${category} · 笔记 · Anthony Li`} description={`分类「${category}」下的笔记。`}>
-  <header class="note-head">
-    <p class="kicker">分类</p>
-    <h1>{category}</h1>
-    <p><a class="more" href="/notes">全部笔记</a></p>
-  </header>
   <NoteList notes={notes} current={{ kind: "category", value: category }} empty="这个分类下还没有笔记。" />
 </NotesLayout>

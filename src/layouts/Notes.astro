@@ -1,5 +1,8 @@
 ---
 import "../styles/notes.css";
+import "../styles/valley-notes.css";
+import NoteNav from "../components/NoteNav.astro";
+import ThemePreference from "../components/ThemePreference.astro";
 import Footer from "../components/Footer.astro";
 import { site } from "../lib/content";
 import Base from "./Base.astro";
@@ -13,6 +16,8 @@ const { title, description } = Astro.props;
 ---
 
 <Base title={title} description={description}>
+  <ThemePreference slot="head" />
+  <NoteNav />
   <header class="note-bar">
     <div class="wrap">
       <a class="brand" href="/" aria-label={`${site.name} 首页`}>
@@ -23,6 +28,7 @@ const { title, description } = Astro.props;
         <a href="/notes" aria-current="page">笔记</a>
         <a href="/">首页</a>
       </nav>
+      <a href="?theme=valley" class="tool" data-note-theme>像素主题</a>
       <button class="tool" type="button" data-palette-toggle>霓虹</button>
     </div>
   </header>

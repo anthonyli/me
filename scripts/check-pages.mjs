@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -81,7 +81,22 @@ for (const page of [html, classic]) {
 }
 const kids = await readFile(path.join(root, "dist/kids/index.html"), "utf8");
 if (kids.includes("adsbygoogle.js")) fail("儿童作品页不能加载 AdSense");
-if (!existsSync(path.join(root, "dist/notes/index.html"))) fail("缺少笔记页");
+const notesDir = path.join(root, "dist/notes");
+if (!existsSync(path.join(notesDir, "index.html"))) fail("缺少笔记页");
+else {
+  for (const file of await readdir(notesDir, { recursive: true })) {
+    if (!file.endsWith("index.html")) continue;
+    const note = await readFile(path.join(notesDir, file), "utf8");
+    if (!note.includes('class="journal-bar"') || !note.includes('class="note-bar"') ||
+        !note.includes('?theme=classic') || !note.includes('?theme=valley')) {
+      fail(`笔记页缺少像素版或经典版导航：${file}`);
+    }
+    const list = file === "index.html" || /^(category|tag)\//.test(file);
+    if (!note.includes(list ? 'class="notebook-index"' : 'class="note-body"')) {
+      fail(`笔记页缺少筛选或正文：${file}`);
+    }
+  }
+}
 const bookHtmlPath = path.join(root, "dist/book/index.html");
 if (!existsSync(bookHtmlPath)) fail("缺少 /book 页面");
 else {

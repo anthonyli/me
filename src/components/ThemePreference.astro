@@ -2,16 +2,36 @@
   (() => {
     const url = new URL(location.href);
     const choice = url.searchParams.get("theme");
+    const notes = /^\/notes(?:\/|$)/.test(url.pathname);
     const classic = url.pathname.replace(/\/$/, "") === "/classic";
+    let theme = "valley";
     try {
-      if (choice === (classic ? "classic" : "valley")) {
-        localStorage.setItem("sangmu.theme", choice);
-        url.searchParams.delete("theme");
-        history.replaceState(null, "", url);
-      } else if (!classic && localStorage.getItem("sangmu.theme") === "classic") {
-        url.pathname = "/classic/";
-        location.replace(url);
-      }
+      if (localStorage.getItem("sangmu.theme") === "classic") theme = "classic";
     } catch {}
+    const explicit = choice === "classic" || choice === "valley";
+    if (classic || explicit) {
+      theme = explicit ? choice : "classic";
+      try { localStorage.setItem("sangmu.theme", theme); } catch {}
+    }
+    if (explicit) {
+      url.searchParams.delete("theme");
+      history.replaceState(history.state, "", url);
+    }
+    if (notes) {
+      const root = document.documentElement;
+      root.dataset.siteTheme = theme;
+      if (theme !== "valley") return;
+      let night = false;
+      try {
+        const save = JSON.parse(localStorage.getItem("sangmu.valley") || "{}");
+        night = !!save?.night && (save.unlocked === true || save.coins === 5);
+      } catch {}
+      root.dataset.sky = night ? "night" : "day";
+      document.querySelector('meta[name="color-scheme"]').content = night ? "dark" : "light";
+      document.querySelector('meta[name="theme-color"]').content = night ? "#101932" : "#fffbed";
+    } else if (classic !== (theme === "classic")) {
+      url.pathname = theme === "classic" ? "/classic/" : "/";
+      location.replace(url);
+    }
   })();
 </script>
