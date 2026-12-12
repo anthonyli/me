@@ -1,0 +1,17 @@
+<script is:inline>
+  (() => {
+    const url = new URL(location.href);
+    const choice = url.searchParams.get("theme");
+    const classic = url.pathname.replace(/\/$/, "") === "/classic";
+    try {
+      if (choice === (classic ? "classic" : "valley")) {
+        localStorage.setItem("sangmu.theme", choice);
+        url.searchParams.delete("theme");
+        history.replaceState(null, "", url);
+      } else if (!classic && localStorage.getItem("sangmu.theme") === "classic") {
+        url.pathname = "/classic/";
+        location.replace(url);
+      }
+    } catch {}
+  })();
+</script>

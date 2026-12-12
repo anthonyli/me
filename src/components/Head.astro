@@ -1,0 +1,51 @@
+---
+import { site } from "../lib/content";
+interface Props {
+  title?: string;
+  description?: string;
+  valley?: boolean;
+}
+const { title = site.title, description = site.description, valley = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// AdSense 站点验证（根域）；儿童作品页不加载。
+const adsenseClient = "ca-pub-9713065574581924";
+const loadAdSense = !Astro.url.pathname.startsWith("/kids");
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  description: site.description,
+  email: site.social.email,
+  url: canonical.href,
+  sameAs: [site.social.github, site.social.x],
+};
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<script is:inline async src="/baidu-analytics.js"></script>
+{loadAdSense && (
+  <script
+    is:inline
+    async
+    src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+    crossorigin="anonymous"
+  ></script>
+)}
+<meta name="color-scheme" content={valley ? "light" : "dark"} />
+<meta name="theme-color" content={valley ? "#119efa" : "#05060f"} />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={site.name} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+<link rel="manifest" href={`${base}site.webmanifest`} />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="zh_CN" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<script type="application/ld+json" set:html={JSON.stringify(person)} />

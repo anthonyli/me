@@ -1,6 +1,10 @@
 # Anthony Li
 
-Anthony Li 的个人主页。根路径是官网：口号、自媒体、7 个公开项目和关于我。版式用圣诞书的霓虹、切角和色差标题，打开时有一段可跳过的开场。整本可翻的圣诞书单独放在 `/book`。文案仍在 `src/data`。首页不放动态、推荐和 2019 年履历。圣诞书按年收，现在只列出 2026，入口在 `/book`。
+Anthony Li 的个人主页。默认首页是像素山谷，展示 7 个公开项目、个人介绍、自媒体、孩子们的作品和圣诞书。原来的互动首页保留在 `/classic/`。
+
+- 点击金币寻宝。集齐五枚解锁星空，点夜空可以放烟花。点爱心获取提示，点「怎么玩」可以重玩。音效默认关闭，减少动态效果时关闭烟花和动画。
+- 右上角「切换主题」可进入经典版，经典版页头的「像素主题」可以切回。主题和进度存在浏览器本地，经典版的霓虹、矩阵、日落配色单独保存。
+- 首页逻辑在 `src/lib/valley.ts` 和 `src/lib/fireworks.ts`，桌面和手机的昼夜场景在 `public/valley/`。像素字使用本地 Fusion Pixel 12px Proportional SC，许可见 `public/fonts/fusion-pixel-OFL.txt`。
 
 本地预览：<http://127.0.0.1:4477>
 
@@ -16,7 +20,7 @@ Anthony Li 的个人主页。根路径是官网：口号、自媒体、7 个公�
 - PageOn、萌芽、Falcon 的作品实图点开看大图
 - 书里的会话次数、Star 以外的版本号，都按书写的那年留下，不在这里改成新数字
 
-首页是自媒体、7 个公开项目和关于我（含调酒师那句）。2019 年履历还留在 `src/data/archive.json` 和 `history/`，页面上不再放。自媒体账号名 ABCD伐木雷 只在标题里写一次。能打开的是 X 和 GitHub。配色可以在霓虹、矩阵、日落之间换。
+经典首页包含自媒体、7 个公开项目和关于我。2019 年履历还留在 `src/data/archive.json` 和 `history/`，页面上不再放。自媒体账号名 ABCD伐木雷 只在标题里写一次。能打开的是 X 和 GitHub。配色可以在霓虹、矩阵、日落之间换。
 
 ## 运行
 
@@ -50,15 +54,19 @@ npm run check
 
 ## 预览
 
-官网首页，桌面宽度 1440：
+![像素山谷](docs/preview/valley.webp)
 
-![官网桌面预览](docs/preview/desktop.png)
+[手机预览](docs/preview/valley-mobile.webp) · [星空预览](docs/preview/valley-night.webp)
 
-官网首页，窄屏宽度 390：
+经典首页，桌面宽度 1440：
 
-![官网窄屏预览](docs/preview/mobile.png)
+![经典版桌面预览](docs/preview/desktop.png)
 
-首页上的 PageOn、Pet Bloom、Compare，以及 `/book` 里的 2026 圣诞书：
+经典首页，窄屏宽度 390：
+
+![经典版窄屏预览](docs/preview/mobile.png)
+
+经典首页上的 PageOn、Pet Bloom、Compare，以及 `/book` 里的 2026 圣诞书：
 
 ![三件公开站点](docs/preview/works.png)
 

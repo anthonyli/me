@@ -6,7 +6,7 @@ const year = issueDate().year;
 const supportImage = "/support/sangmu.png";
 
 function navHref(href: string) {
-  return href.startsWith("#") ? `/${href}` : href;
+  return href.startsWith("#") && !Astro.url.pathname.startsWith("/classic") ? `/${href}` : href;
 }
 ---
 

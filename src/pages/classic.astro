@@ -1,0 +1,35 @@
+---
+import ThemePreference from "../components/ThemePreference.astro";
+import About from "../components/About.astro";
+import Annuals from "../components/Annuals.astro";
+import Channels from "../components/Channels.astro";
+import Footer from "../components/Footer.astro";
+import Hero from "../components/Hero.astro";
+import Intro from "../components/Intro.astro";
+import Mast from "../components/Mast.astro";
+import Playworks from "../components/Playworks.astro";
+import Projects from "../components/Projects.astro";
+import Base from "../layouts/Base.astro";
+import { validateContent } from "../lib/content";
+
+validateContent();
+---
+
+<Base>
+  <ThemePreference slot="head" />
+  <Intro />
+  <Mast />
+  <main id="main">
+    <Hero />
+    <Playworks />
+    <Annuals />
+    <Channels />
+    <Projects />
+    <About />
+  </main>
+  <Footer />
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div id="orbs"></div>
+  <div id="play-toast" role="status"></div>
+  <script is:inline defer src="/xmas/play.js"></script>
+</Base>
