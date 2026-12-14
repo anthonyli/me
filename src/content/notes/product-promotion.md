@@ -11,6 +11,7 @@ tags:
 <aside class="source-note">
 <p>写给：做了一个产品（网站、工具、App），但不懂 SEO，想让更多人找到它的人。</p>
 <p>整理日期：2026-12-10（北京时间）。内容来自：哥飞公众号，Google 官方（含 Danny Sullivan、John Mueller），Ahrefs（Tim Soulo 等），Backlinko（Brian Dean 等），Moz，Semrush，GEO 学术论文，保哥（张文保），Paul Graham，Hacker News 和 Product Hunt 官方规则。每条关键结论后都附出处链接。标「<strong>补充</strong>」的是我加的常规做法，没有出处。</p>
+<p>2026-12-14 补充：参考<a href="https://siuserxiaowei.github.io/gefei-2026-winter/?v=26ac2f7">哥飞 2026 冬季出海复盘</a>，补了选词、找现有落地页和每周复盘的做法。案例只作示范，不代表站点实测。</p>
 <p>各位作者的原文提炼在按人分篇的笔记里，链接见下方。哥飞有正文的文章按主题写在 <a href="/notes/gefei">哥飞这篇</a>，读不到的篇目标在文末。</p>
 <p>按人分类：<a href="/notes/gefei">哥飞</a> · <a href="/notes/google-search">Google</a> · <a href="/notes/ahrefs">Ahrefs</a> · <a href="/notes/backlinko">Backlinko</a> · <a href="/notes/moz">Moz</a> · <a href="/notes/semrush">Semrush</a> · <a href="/notes/geo-paper">GEO 论文</a> · <a href="/notes/baoge">保哥</a> · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/product-hunt">Product Hunt</a> · <a href="/notes/seo-geo-consensus">汇总</a></p>
 </aside>
@@ -43,7 +44,7 @@ tags:
 | 第 2 个月起 | 6. GEO | AI 能说对、会推荐你 | 主流 AI 说出的产品信息正确 |
 | 每周 | 7. 复盘 | 按数据改 | 每周一条改进记录 |
 
-**顺序很重要**：下层没做好，上层白做。Moz 的「SEO 需求层次」把「能被抓取」放在最底层（[Moz](https://moz.com/beginners-guide-to-seo)），哥飞也说前端渲染的网站谷歌抓不到内容（[哥飞 渲染](https://mp.weixin.qq.com/s/ibWT766ftLAq2LrH4wMUWw)）。
+**顺序很重要**：下层没做好，上层白做。Moz 的「SEO 需求层次」把「能被抓取」放在最底层（[Moz](https://moz.com/beginners-guide-to-seo)），Google 能执行 JavaScript，但重要正文优先在初始 HTML 提供，能减少对后续渲染和接口的依赖（[Google JavaScript SEO 指南](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)）。
 
 ---
 
@@ -85,7 +86,9 @@ tags:
 | 6 | canonical 正确 | 源码里 `rel="canonical"` 是否指向当前页自己 | 每页指向自己，不是全部指向首页 | [哥飞 canonical](https://mp.weixin.qq.com/s/C4Q_h6gYOp_fohELvAfQMQ) |
 | 7 | 多语言有独立网址 | 切换语言时网址会不会变 | 每种语言一个网址，互相加 hreflang 标注 | [哥飞 理解](https://mp.weixin.qq.com/s/Dgf_3fJmNrBWj6u76essUw)、[Google hreflang](https://developers.google.com/search/docs/specialty/international/localized-versions) |
 
-**示例**：compare.sangmu.me 的第 1、3、5、6 项都通过了，第 7 项不通过：中英文在同一个网址里靠 JS 切换，没有 hreflang。sangmu.me 的第 3、5 项不通过：robots.txt 和 sitemap 都是 404。
+**如果正文靠 JavaScript 加载**：先看初始 HTML，再用 GSC 的[网址检查](https://support.google.com/webmasters/answer/9012289)实时测试，看渲染结果有没有正文，检查脚本和数据是否加载失败。不存在的页面应返回 404，避免把空白或错误页当正常页返回 200（[Google 的 soft 404 说明](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics#avoid-soft-404-errors-in-single-page-apps)）。实时测试通过只说明页面可能具备被索引的条件，不等于已收录。
+
+**原笔记示例（2026-12-10 的观察）**：compare.sangmu.me 的第 1、3、5、6 项都通过了，第 7 项不通过：中英文在同一个网址里靠 JS 切换，没有 hreflang。sangmu.me 的第 3、5 项不通过：robots.txt 和 sitemap 都是 404。
 
 **不用做的事**：llms.txt。谷歌搜索不使用它，做了对谷歌排名无益也无害（[Google AI 指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)）。其他 AI 服务可能会用（[Semrush](https://www.semrush.com/blog/google-publishes-generative-ai-search-guide/)），所以优先级最低。
 
@@ -104,6 +107,13 @@ tags:
 
 ### 2.2 弄清用户想要什么
 - **怎么做**：把词放到谷歌里搜，点开第一页的前几个结果看看是什么类型的页面；再问 AI「人们搜 xxx 是想找什么？」，两边对照（[哥飞 用户要什么](https://mp.weixin.qq.com/s/bbqFltIfMlUkTQLfM6LAlg)）。
+
+**补充：搜完第一页，再决定值不值得做。** 参考[冬季出海复盘](https://siuserxiaowei.github.io/gefei-2026-winter/?v=26ac2f7)的选词工作台，可以先记四件事：
+
+1. **第一页是什么**：对比、教程、工具、商品还是下载页？结果混杂时，先写清楚要服务哪种需求。
+2. **竞争弱在哪里**：例如靠前的页面没回答关键条件、只覆盖别的系统，或价格已过期。不要只看关键词难度分，也别把一次搜索当长期结论；记下查询、地区、设备和日期，方便复查。
+3. **自己能补什么证据**：例如免费限制、系统版本，或同一条件下的实际操作结果。没亲测就标明是文档核对，不把猜测写成结论。
+4. **有没有现成页面**：有且回答的是同一需求，就优先更新；同义词自然放在同一页，不为词序变体单开页。只有需求不同、现有页面确实接不住时才考虑新页面。
 
 ### 2.3 收集用户会问 AI 的问题（GEO 用）
 - **怎么做**：写下 5–10 个用户可能问 AI 的完整问句，例如「Mac 上有没有免费、没水印的录屏软件」。拿去问 ChatGPT、Perplexity，记下 AI 引用了哪些网站（[Backlinko 2026 趋势](https://backlinko.com/seo-this-year)）。
@@ -270,10 +280,22 @@ tags:
 | 哪些页面没被收录 | GSC「网页」报告 | 先给它们加内链，不要急着加新页面 | [哥飞 新站不批量](https://mp.weixin.qq.com/s/X4lIBRE_tjjLNMhU1jfQdA)、[哥飞 内链](https://mp.weixin.qq.com/s/s3wjxhNTrfqj5go6hFqXJg) |
 | 曝光高、点击率低的词 | GSC「效果」报告 | 先改已经有排名的页，不要急着为同一个词再做一页。公开案例里，一个词 7 天曝光 43125、平均排名 6.4、点击率 2.1%、点击 886；改完现有页之后排名到第 2，当天点击过了 900。那 20 分钟具体改了哪一行，原文没写 | [哥飞 1000UV 案例](https://mp.weixin.qq.com/s/zQBG7BeCWYv9NkpLcyAAvQ) |
 | AI 概览带来的曝光 | GSC 生成式 AI 报告 | 补内容、更新事实 | [Google AI 指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) |
-| 停留时间、跳出率 | 统计后台 | 放宽免费试用，补小工具和内页 | [哥飞 排名回升](https://mp.weixin.qq.com/s/FFHZTTnfOxERt-kQ7If3cw) |
+| 停留时间、跳出率 | 统计后台 | 用来发现体验问题，不据此断定排名为什么变动 | [哥飞 排名回升](https://mp.weixin.qq.com/s/FFHZTTnfOxERt-kQ7If3cw) |
 | 排名下降 | GSC | 先看竞争是否变强，再改内容和体验、加外链 | [哥飞 真相](https://mp.weixin.qq.com/s/_OtniXBdKlKUuz_5zr9UKw) |
 
-**完成标准**：每周写一条「改了什么、预期什么、下周看什么」。
+### 7.1 把曝光、点击和站内动作分开看
+
+| 看到的情况 | 先排查什么 |
+|---|---|
+| 几乎没曝光 | 用 GSC 查收录和页面对应的查询，再判断需求是否存在、页面是否答对题 |
+| 有曝光、少点击 | 在相近排名以及同一国家、设备下，比同类查询的点击率；看标题和摘要是否说清答案 |
+| 有点击、少动作 | 在站内统计看用户有没有完成下一步，例如打开同类对比、点击官网或开始试用；先改承接，再考虑做新页 |
+
+GSC 看[查询、页面、国家、设备等维度](https://support.google.com/webmasters/answer/7576553)；站内统计看落地页会话和动作。两边的口径不同，不用 GSC 点击数当站内转化率的分母，也不要把教程的阅读和工具页的试用混成一个指标。
+
+**拿软件对比做个假设演练**：假如 GSC 已有「Mac 免费录屏软件」的曝光，先在「查询 → 网页」看哪一页在接流量。如果现有分类页已在接，就先补免费限制、水印、系统声音和各自来源，再看同一查询的曝光、点击率，以及该落地页引导到对比或官网的比例。「免费 Mac 录屏软件」若是同一需求，不另建一页。这里没有读取实际 GSC 数据，也不设所谓通用达标线。
+
+**完成标准**：每周写一条「改了哪一页、针对哪种需求、用什么指标复查」。
 
 ---
 
@@ -281,7 +303,7 @@ tags:
 
 | 实践 | 哥飞怎么说 | 其他专家怎么说 | 结论 |
 |---|---|---|---|
-| 正文服务端渲染 | 前端渲染谷歌抓不到（[G2](https://mp.weixin.qq.com/s/ibWT766ftLAq2LrH4wMUWw)） | 谷歌：能处理 JS，但更复杂（[AI 指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)）；Ahrefs：AI 只看可见 HTML（[链接](https://ahrefs.com/blog/how-to-optimize-for-ai-search/)）；Moz：可抓取是最底层（[链接](https://moz.com/beginners-guide-to-seo)） | ✅ 一致：做服务端渲染 |
+| 初始 HTML 提供重要正文 | 原文建议服务端渲染（[G2](https://mp.weixin.qq.com/s/ibWT766ftLAq2LrH4wMUWw)） | 谷歌：能处理 JS，但更复杂（[AI 指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)）；Ahrefs：AI 只看可见 HTML（[链接](https://ahrefs.com/blog/how-to-optimize-for-ai-search/)）；Moz：可抓取是最底层（[链接](https://moz.com/beginners-guide-to-seo)） | 优先考虑预渲染或服务端渲染；已有 JS 页面用网址检查验证 |
 | 先确认有人搜 | 搜索量来自共识（[G17](https://mp.weixin.qq.com/s/EvOmXsY-gX4_Ntxw_PK7aw)） | Ahrefs：90.63% 的页面零流量（[链接](https://ahrefs.com/blog/keyword-research/)） | ✅ 一致 |
 | 页面类型跟着需求走 | 不要只做博客（[G23](https://mp.weixin.qq.com/s/bbqFltIfMlUkTQLfM6LAlg)） | Ahrefs：对比页、场景页（[链接](https://ahrefs.com/blog/how-to-optimize-for-ai-search/)）；Backlinko：细分内容（[链接](https://backlinko.com/seo-this-year)） | ✅ 一致 |
 | 选词难度 | 新站只做低竞争词（[G15](https://mp.weixin.qq.com/s/F4Z3HmA25GJvUPeqUW3zXw)） | Tim Soulo：别回避高难度词，早开始（[链接](https://ahrefs.com/blog/keyword-research/)） | ⚠️ 分歧 → 八成低竞争词，加 1–2 个核心难词 |
@@ -300,7 +322,7 @@ tags:
 | 用户行为信号 | 停留时间、跳出率影响排名（[G26](https://mp.weixin.qq.com/s/tr2uOLXGfaj9GKKURLIWJQ)） | 我读过的谷歌文档里没有表态 | ❓ 未核实；改善体验总归有益 |
 | 新鲜度 | 新鲜度占比约 6%（[G16](https://mp.weixin.qq.com/s/eDjezFKVMypoGK_R1bAHQw)） | Ahrefs：AI 更常引用新内容；谷歌：不要假改日期 | ✅ 一致 |
 | 早期主动拉用户 | 去 Reddit 验证需求（[G5](https://mp.weixin.qq.com/s/VVC13q_rar8Qsbz_a7JcrA)） | Paul Graham：手动招募用户（[链接](https://paulgraham.com/ds.html)） | ✅ 互补 |
-| 免注册试用 | 不登录就能用，能提升排名（[G26](https://mp.weixin.qq.com/s/tr2uOLXGfaj9GKKURLIWJQ)） | Show HN：尽量免注册（[链接](https://news.ycombinator.com/showhn.html)） | ✅ 一致 |
+| 免注册试用 | 不登录就能用，能提升排名（[G26](https://mp.weixin.qq.com/s/tr2uOLXGfaj9GKKURLIWJQ)） | Show HN：尽量免注册（[链接](https://news.ycombinator.com/showhn.html)） | ✅ 免注册对试用体验有帮助；不等于能提高排名 |
 
 ## 附录 B：用到的作者和来源
 
