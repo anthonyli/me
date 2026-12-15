@@ -6,9 +6,11 @@ import ThemePreference from "../components/ThemePreference.astro";
 import Icon from "../components/GameIcon.astro";
 import PixelName from "../components/PixelName.astro";
 import Link from "../components/Link.astro";
+import SupportCode from "../components/SupportCode.astro";
 import { annuals, projects, site, validateContent } from "../lib/content";
 import ValleyCover from "../components/ValleyCover.astro";
 import ValleyHeader from "../components/ValleyHeader.astro";
+import ValleyPicture from "../components/ValleyPicture.astro";
 import ValleyScene from "../components/ValleyScene.astro";
 import valleyStyles from "../styles/valley.css?inline";
 
@@ -38,10 +40,7 @@ const edition = annuals.items.find(item => item.current) ?? annuals.items.at(-1)
           })();
         </script>
         <noscript>
-          <picture class="world">
-            <source media="(max-aspect-ratio: 1/1)" srcset="/valley/portrait.webp" />
-            <img src="/valley/day.webp" alt="山坡上，我戴着耳机写代码。橘猫坐在一旁，远处的火车正驶过湖边小镇。" fetchpriority="high" />
-          </picture>
+          <ValleyPicture />
         </noscript>
         <ValleyHeader bookHref={edition.href} />
         <div class="opening">
@@ -91,7 +90,7 @@ const edition = annuals.items.find(item => item.current) ?? annuals.items.at(-1)
           <h2>关于我</h2>
           <p>我是 {site.name}，也叫桑木。做程序员之前，我当过调酒师。后来在深圳、上海、杭州工作，做过管理，写代码这件事一做就是大约十六年。</p>
           <p id="channels">现在我写代码、做产品，也用「ABCD伐木雷」这个名字做自媒体。在 <Link href={site.social.x}>X</Link> 上可以找到我，也欢迎给我<a href={`mailto:${site.social.email}`}>写邮件</a>。</p>
-          <button id="support">支持桑木 <Icon name="heart"/></button>
+          <a id="support" data-support href="/support/sangmu.png" aria-haspopup="dialog" aria-controls="thanks">支持桑木 <Icon name="heart"/></a>
         </div>
         <div class="extras">
           <a href="/kids/"><ValleyCover><img src="/kids/ember-run.png" width="640" height="320" loading="lazy" fetchpriority="low" alt="余晖突击" /></ValleyCover>孩子们的作品<Icon name="arrow"/></a>
@@ -112,7 +111,7 @@ const edition = annuals.items.find(item => item.current) ?? annuals.items.at(-1)
     </dialog>
     <dialog id="thanks" aria-label="支持桑木">
       <form method="dialog"><button aria-label="关闭"><Icon name="close"/></button></form>
-      <img width="1152" height="1152" src="/support/sangmu.png" alt="桑木的微信赞赏码" loading="lazy" />
+      <SupportCode />
     </dialog>
     <script>
       import "../lib/valley";

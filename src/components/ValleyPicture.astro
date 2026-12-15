@@ -1,0 +1,20 @@
+---
+import { getImage } from "astro:assets";
+import day from "../../public/valley/day.webp";
+import night from "../../public/valley/night.webp";
+import portrait from "../../public/valley/portrait.webp";
+import portraitNight from "../../public/valley/portrait-night.webp";
+
+const { dark = false } = Astro.props;
+const [wide, tall] = await Promise.all([
+  getImage({ src: dark ? night : day, format: "avif", quality: 56 }),
+  getImage({ src: dark ? portraitNight : portrait, format: "avif", quality: 56 }),
+]);
+const vertical = "(max-aspect-ratio: 1/1)";
+---
+<picture class:list={["world", { dark }]}>
+  <source type="image/avif" media={vertical} srcset={tall.src} />
+  <source type="image/avif" srcset={wide.src} />
+  <source media={vertical} srcset={dark ? "/valley/portrait-night.webp" : "/valley/portrait.webp"} />
+  <img src={dark ? "/valley/night.webp" : "/valley/day.webp"} alt="山坡上，我戴着耳机写代码。橘猫坐在一旁，远处的火车正驶过湖边小镇。" fetchpriority="high" />
+</picture>

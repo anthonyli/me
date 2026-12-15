@@ -1,30 +1,26 @@
 ---
-const alt = "山坡上，我戴着耳机写代码。橘猫坐在一旁，远处的火车正驶过湖边小镇。";
+import ValleyPicture from "./ValleyPicture.astro";
 ---
-<!-- 模板中的图片不会被预取。只请求当前昼夜和屏幕方向对应的原图。 -->
+<!-- 不支持 AVIF 的浏览器跳过预加载，由 picture 选择 WebP。 -->
 <template id="scene-day">
-  <picture class="world">
-    <source media="(max-aspect-ratio: 1/1)" srcset="/valley/portrait.webp" />
-    <img src="/valley/day.webp" alt={alt} fetchpriority="high" />
-  </picture>
+  <ValleyPicture />
 </template>
 <template id="scene-night">
-  <picture class="world dark">
-    <source media="(max-aspect-ratio: 1/1)" srcset="/valley/portrait-night.webp" />
-    <img src="/valley/night.webp" alt={alt} fetchpriority="high" />
-  </picture>
+  <ValleyPicture dark />
 </template>
 <script is:inline>
   (() => {
     const sky = document.documentElement.dataset.sky;
     if (!sky) return; // 正在跳转到经典版
     const picture = document.getElementById("scene-" + sky).content;
-    const portrait = picture.querySelector("source");
+    const source = [...picture.querySelectorAll('source[type="image/avif"]')]
+      .find(item => !item.media || matchMedia(item.media).matches);
     const preload = document.createElement("link");
     preload.rel = "preload";
     preload.as = "image";
+    preload.type = source.type;
     preload.fetchPriority = "high";
-    preload.href = matchMedia(portrait.media).matches ? portrait.srcset : picture.querySelector("img").getAttribute("src");
+    preload.href = source.srcset;
     document.head.append(preload);
   })();
 </script>

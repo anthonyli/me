@@ -1,5 +1,6 @@
 ---
 import Link from "./Link.astro";
+import SupportCode from "./SupportCode.astro";
 import { issueDate, site } from "../lib/content";
 
 const year = issueDate().year;
@@ -15,7 +16,7 @@ function navHref(href: string) {
     <div>
       <p class="foot-name">{site.name}</p>
       <p class="foot-lead">{site.footer.lead}</p>
-      <a class="support-link" href={supportImage} aria-haspopup="dialog" aria-controls="support-dialog">支持桑木</a>
+      <a class="support-link" data-support href={supportImage} aria-haspopup="dialog" aria-controls="support-dialog">支持桑木</a>
     </div>
     <div>
       <h2>站内</h2>
@@ -51,16 +52,11 @@ function navHref(href: string) {
     <h2 id="support-title">支持桑木</h2>
     <form method="dialog"><button>关闭</button></form>
   </header>
-  <img src={supportImage} width="1152" height="1152" loading="lazy" alt="桑木的微信赞赏码" />
+  <SupportCode />
 </dialog>
 
 <script>
   const dialog = document.querySelector<HTMLDialogElement>("#support-dialog");
-  document.querySelector<HTMLAnchorElement>(".support-link")?.addEventListener("click", (event) => {
-    if (!dialog?.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    dialog.showModal();
-  });
   dialog?.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
@@ -87,5 +83,4 @@ function navHref(href: string) {
   #support-dialog header { display: flex; justify-content: space-between; align-items: center; padding: .5rem 1rem; }
   #support-dialog h2 { margin: 0; font-size: 1rem; }
   #support-dialog button { cursor: pointer; padding: .25rem .5rem; background: none; border: 0; color: var(--a); }
-  #support-dialog img { width: 100%; height: auto; }
 </style>

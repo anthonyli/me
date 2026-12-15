@@ -46,10 +46,12 @@ for (const column of updates.columns ?? []) {
 }
 if (placeholders < 2) fail("至少保留两条标明待补充的动态");
 
-const publicProjects = ["Laya Pilot", "Vi-Say", "PageOn", "Pet Bloom", "Compare", "DeckSay", "AI Relay"];
+const publicProjects = ["token-free-model", "Laya Pilot", "Vi-Say", "PageOn", "Pet Bloom", "Compare", "DeckSay", "AI Relay"];
 if ((projects.items ?? []).length !== publicProjects.length) {
-  fail("公开项目应保持 7 个，更早的项目放在 archive.json");
+  fail(`公开项目应保持 ${publicProjects.length} 个，更早的项目放在 archive.json`);
 }
+if (site.stats.find(stat => stat.href === "#projects")?.value !== String(publicProjects.length) ||
+    projects.kicker !== `Projects · ${publicProjects.length} public`) fail("公开项目统计与项目列表不符");
 for (const [index, item] of (projects.items ?? []).entries()) {
   if (item.name !== publicProjects[index]) fail(`公开项目顺序被改掉了：${item.name}`);
   if (!item.repo?.startsWith("https://github.com/")) fail(`项目缺 GitHub：${item.name}`);

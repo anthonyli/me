@@ -181,7 +181,7 @@ function collect() {
 }
 pickup.onclick = collect;
 
-const phrases = ["我是桑木。这里的七件作品，都能在下面找到。", "我当过调酒师，现在写代码。", "试试摸摸旁边的橘猫。"];
+const phrases = ["我是桑木。往下翻，就能看到我的作品。", "我当过调酒师，现在写代码。", "试试摸摸旁边的橘猫。"];
 let line = 0;
 element("coder").onclick = () => { chime(440, 554); say(phrases[line++ % phrases.length]); };
 element("cat").onclick = () => {
@@ -192,7 +192,6 @@ element("cat").onclick = () => {
 };
 
 element("help").onclick = () => instructions.showModal();
-element("support").onclick = () => element<HTMLDialogElement>("thanks").showModal();
 for (const dialog of document.querySelectorAll("dialog")) {
   dialog.onclick = event => {
     if (event.target !== dialog) return;

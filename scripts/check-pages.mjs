@@ -11,6 +11,15 @@ function fail(message) {
   process.exitCode = 1;
 }
 
+function checkOptimizedImage(original, optimized) {
+  const source = statSync(path.join(root, "dist", original), { throwIfNoEntry: false });
+  if (!source?.isFile()) return fail("缺少原图 " + original);
+  if (!optimized) return fail("首页未引用优化图 " + original);
+  const output = statSync(path.join(root, "dist", optimized), { throwIfNoEntry: false });
+  if (!output?.isFile() || !output.size) return fail("缺少优化图 " + optimized);
+  if (output.size >= source.size) fail(`${optimized} 应小于原图 ${original}`);
+}
+
 const config = await readFile(path.join(root, "astro.config.mjs"), "utf8");
 if (!config.includes('site: "https://sangmu.me"')) fail("astro.config.mjs 的 site 必须是 https://sangmu.me");
 if (!config.includes('base: "/"')) fail('astro.config.mjs 的 base 必须是 "/"');
@@ -23,8 +32,11 @@ const html = await readFile(path.join(root, "dist/index.html"), "utf8");
 const classic = await readFile(path.join(root, "dist/classic/index.html"), "utf8");
 if (!html.includes('href="/classic/?theme=classic"') || !classic.includes('href="/?theme=valley"')) fail("主题切换入口缺失");
 if (!html.includes('id="pickup"') || !html.includes('id="instructions"')) fail("像素山谷缺少寻宝入口");
+const scenes = [...html.matchAll(/<source\b[^>]*\bsrcset="(\/_astro\/[^"]+\.avif)"/g)].map(match => match[1]);
 for (const image of ["day", "night", "portrait", "portrait-night"]) {
-  if (!existsSync(path.join(root, "dist/valley", image + ".webp"))) fail("缺少山谷场景 " + image);
+  const original = `/valley/${image}.webp`;
+  if (!html.includes(`"${original}"`)) fail("首页缺少 WebP 备用图 " + original);
+  checkOptimizedImage(original, scenes.find(src => src.startsWith(`/_astro/${image}.`)));
 }
 const rooted = (value) => /(?:href|src|url)\(\s*["']?\/me\//.test(value) || /(?:href|src)=["']\/me\//.test(value);
 if (!html.includes('rel="canonical" href="https://sangmu.me/"')) {
@@ -35,6 +47,14 @@ if (!html.includes('href="/site.webmanifest"')) fail("manifest 不是站点根�
 
 // GitHub Pages 会压缩 HTML。两版首页都应在不等待额外样式表的情况下绘制。
 for (const [name, page] of [["像素", html], ["经典", classic]]) {
+  if (!/<a\b[^>]*\shref="https:\/\/github\.com\/anthonyli\/token-free-model"/.test(page)) {
+    fail(name + "首页缺少 token-free-model 仓库链接");
+  }
+  const support = page.match(/<a\b[^>]*\bid="support-code"[^>]*>\s*<img\b[^>]*>/)?.[0] ?? "";
+  if (!support.includes('href="/support/sangmu.png"') || !/<a\b[^>]*data-support[^>]*href="\/support\/sangmu\.png"/.test(page)) {
+    fail(name + "首页的赞赏入口和弹窗都应能打开原图");
+  }
+  checkOptimizedImage("/support/sangmu.png", support.match(/\ssrc="(\/_astro\/sangmu\.[^"]+\.webp)"/)?.[1]);
   if (rooted(page)) fail(name + "首页样式或资源出现 /me/ 前缀");
   if (!page.includes("<style>") || /<link[^>]+rel="stylesheet"/.test(page)) {
     fail(name + "首页应内联首屏样式");

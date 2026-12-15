@@ -9,7 +9,7 @@ import updates from "../data/updates.json";
 
 export { about, annuals, archive, channels, friends, projects, site, updates };
 
-const publicProjects = ["Laya Pilot", "Vi-Say", "PageOn", "Pet Bloom", "Compare", "DeckSay", "AI Relay"];
+const publicProjects = ["token-free-model", "Laya Pilot", "Vi-Say", "PageOn", "Pet Bloom", "Compare", "DeckSay", "AI Relay"];
 
 export type FriendItem = {
   category: string;
@@ -84,7 +84,7 @@ export function validateContent() {
   if (placeholders < 2) fail("笔记占位太少，空目录会看起来像已经写过");
 
   if (projects.items.length !== publicProjects.length) {
-    fail("公开项目应保持 7 个，更早的项目放在 archive.json");
+    fail(`公开项目应保持 ${publicProjects.length} 个，更早的项目放在 archive.json`);
   }
   projects.items.forEach((item, index) => {
     if (item.name !== publicProjects[index]) fail(`公开项目顺序被改掉了：${item.name}`);

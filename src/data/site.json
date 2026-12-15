@@ -16,19 +16,19 @@
       "external": false
     },
     {
-      "value": "7",
+      "value": "8",
       "label": "个本页展示的公开项目",
       "href": "#projects",
       "external": false
     },
     {
-      "value": "90",
-      "label": "颗 Star，公开仓库、不含 fork，截至 2026-11-28",
+      "value": "99",
+      "label": "颗 Star，公开仓库、不含 fork，截至 2026-12-16",
       "href": "https://github.com/anthonyli",
       "external": true
     }
   ],
-  "figuresAsOf": "2026-11-28",
+  "figuresAsOf": "2026-12-16",
   "dateline": {
     "label": "X 上的 Anthony Li",
     "href": "https://x.com/lianthony292788"

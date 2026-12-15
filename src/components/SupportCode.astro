@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import code from "../../public/support/sangmu.png";
+---
+
+<a id="support-code" href="/support/sangmu.png" target="_blank" rel="noopener" title="打开赞赏码原图">
+  <Image src={code} format="webp" quality={86} alt="桑木的微信赞赏码" loading="lazy" />
+</a>
+
+<style>
+  #support-code, #support-code img { display: block; width: 100%; height: auto; }
+</style>
+
+<script>
+  const trigger = document.querySelector<HTMLAnchorElement>("[data-support]");
+  const link = document.querySelector<HTMLAnchorElement>("#support-code");
+  const image = link?.querySelector("img");
+  const dialog = link?.closest("dialog");
+  if (trigger && link && image && dialog) {
+    trigger.addEventListener("click", event => {
+      if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      image.loading = "eager";
+      dialog.showModal();
+    });
+    // 隐藏的弹窗不会触发原生懒加载。在入口靠近视口时提前取图。
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        image.loading = "eager";
+        observer.disconnect();
+      }, { rootMargin: "1200px 0px" });
+      observer.observe(trigger);
+    }
+    image.addEventListener("error", () => {
+      image.src = link.href;
+    }, { once: true });
+  }
+</script>

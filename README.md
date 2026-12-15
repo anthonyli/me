@@ -1,7 +1,9 @@
 # Anthony Li
 
-Anthony Li 的个人主页。默认首页是像素山谷，展示 7 个公开项目、个人介绍、自媒体、孩子们的作品和圣诞书。原来的互动首页保留在 `/classic/`。
+Anthony Li 的个人主页。默认首页是像素山谷，展示 8 个公开项目、个人介绍、自媒体、孩子们的作品和圣诞书。原来的互动首页保留在 `/classic/`。
 
+- 两版首页的作品列表都把 [token-free-model](https://github.com/anthonyli/token-free-model) 放在首位。用一个 API 即可调用本地模型和云端免费模型。
+- 点「支持桑木」可查看微信赞赏码。靠近入口时预加载 WebP，加载失败时改用 PNG 原图。点击赞赏码也能打开原图。
 - 点击金币寻宝。集齐五枚解锁星空，点夜空可以放烟花。点爱心获取提示，点「怎么玩」可以重玩。音效默认关闭，减少动态效果时关闭烟花和动画。
 - 右上角「切换主题」可进入经典版，经典版页头的「像素主题」可以切回。主题和进度存在浏览器本地，经典版的霓虹、矩阵、日落配色单独保存。
 - 经典版打开后可以直接浏览作品。在页头点「播放开场」可观看原来的 5.4 秒动画，按 Esc 或点「跳过开场」可退出。系统开启「减少动态效果」时隐藏播放入口。
@@ -22,11 +24,11 @@ Anthony Li 的个人主页。默认首页是像素山谷，展示 7 个公开项
 - PageOn、萌芽、Falcon 的作品实图点开看大图
 - 书里的会话次数、Star 以外的版本号，都按书写的那年留下，不在这里改成新数字
 
-经典首页包含自媒体、7 个公开项目和关于我。2019 年履历还留在 `src/data/archive.json` 和 `history/`，页面上不再放。自媒体账号名 ABCD伐木雷 只在标题里写一次。能打开的是 X 和 GitHub。配色可以在霓虹、矩阵、日落之间换。
+经典首页包含自媒体、8 个公开项目和关于我。2019 年履历还留在 `src/data/archive.json` 和 `history/`，页面上不再放。自媒体账号名 ABCD伐木雷 只在标题里写一次。能打开的是 X 和 GitHub。配色可以在霓虹、矩阵、日落之间换。
 
 ## 运行
 
-需要 Node.js 22+。
+需要 Node.js 22.23.4 或更高版本。
 
 ```bash
 npm install
@@ -46,7 +48,9 @@ npm run preview
 
 正式地址是 <https://sangmu.me>。合并到 `master` 后，`.github/workflows/pages.yml` 用 GitHub Actions 构建 `dist/`，再用 `actions/upload-pages-artifact` 和 `actions/deploy-pages` 发布。Pull Request 只构建、不发布。
 
-仓库的 Pages 现在还没打开。这次用的凭据改不了这个设置（API 403）。请到 `anthonyli/me` 的 Settings → Pages，把 Source 选成 GitHub Actions。不要选 Deploy from a branch，否则仓库根目录会直接被当成网站。
+如需同时发布到 [EdgeOne Makers](https://pages.edgeone.ai/document/importing-a-git-repository)，在控制台导入 `anthonyli/me`，选择 `master` 作为生产分支，根目录保持为仓库根目录。[edgeone.json](edgeone.json) 指定 Node.js 24.11.0、安装和构建命令以及输出目录。两边独立构建，只有带内容哈希的 `/_astro/` 文件使用一年缓存。
+
+导入仓库不会自动切换域名。先用独立的自定义子域名验证 HTTPS、两版首页、笔记和赞赏码。启用中国大陆节点前需按[平台要求](https://pages.edgeone.ai/document/custom-domain)完成域名备案。
 
 检查文案字段和类型：
 
@@ -86,7 +90,8 @@ npm run check
 | `src/data/site.json` | 标题、简介、三个数字、导航、页脚、X / GitHub / 邮箱 |
 | `src/data/updates.json` | 本期目录。占位条目把 `placeholder` 设为 `true`，标题里写明「待补充」 |
 | `src/data/channels.json` | 自媒体。标题里写一次 ABCD伐木雷。只放已经核实的 X 和 GitHub |
-| `src/data/projects.json` | 近作：名称、介绍、官网、仓库、Star。保持这 7 个公开项目 |
+| `src/data/projects.json` | 8 个公开项目的名称、介绍、官网、仓库和 Star 数 |
+| `public/support/sangmu.png` | 微信赞赏码原图。构建时由 `src/components/SupportCode.astro` 生成 WebP |
 | `src/data/archive.json` | 2019 年履历。四类名称不要改。没有外链的项目继续让 `href` 为 `null` |
 | `src/data/friends.json` | 朋友的产品。`items` 目前是空数组 |
 | `src/data/about.json` | 关于我正文和右侧事实 |
@@ -112,7 +117,9 @@ npm run check
 
 ### 首页字体与加载检查
 
-两版首页都内联样式。像素版还内嵌本页的像素字，按昼夜和屏幕方向预加载一张山谷原图。经典版的 Noto Serif SC 和 Newsreader 只加载本页用到的字。笔记、孩子们的作品和圣诞书继续使用原字体文件。
+两版首页都内联样式。像素版还内嵌本页的像素字。经典版的 Noto Serif SC 和 Newsreader 只加载本页用到的字。笔记、孩子们的作品和圣诞书继续使用原字体文件。
+
+构建时，`src/components/ValleyPicture.astro` 为四张山谷 WebP 原图生成同尺寸的 AVIF。像素首页按昼夜和屏幕方向只预加载一张 AVIF，不支持 AVIF 的浏览器使用 WebP。构建会检查四张 AVIF 和赞赏码 WebP 均小于各自的原图。
 
 改了首页文案、作品名或寻宝提示后，用 [uv](https://docs.astral.sh/uv/) 从构建结果和本地字体重新生成子集。如果经典版新标题的字不在本地源字体里，先用 `npm run fonts` 更新源字体。
 
@@ -135,8 +142,8 @@ npm run build
 ## 页面上的数字
 
 - **16**：编程大约十六年，本人所说的约数。
-- **7**：本页「项目」一节列出的公开近作，不含 2019 年履历。
-- **90**：2026-11-28 统计的公开、非 fork 仓库 Star 合计。
-- 各项目旁的 Star 也是这一天的公开数字：Laya Pilot 65、Vi-Say 9、PageOn 5、Pet Bloom 3、Compare 2、DeckSay 2、AI Relay 1。
+- **8** 个公开近作，不含 2019 年履历。
+- **99** 颗 Star，统计截至 2026-12-16 的全部公开非 fork 仓库。
+- 同日展示的 8 个项目分别为 token-free-model 1、Laya Pilot 66、Vi-Say 14、PageOn 5、Pet Bloom 4、Compare 2、DeckSay 2、AI Relay 1。
 
-之后变了，改 `src/data/site.json` 和 `src/data/projects.json` 里的数字，以及 `figuresAsOf`。
+更新数字时，同步调整 `src/data/site.json` 的 `figuresAsOf` 和统计文案，以及 `src/data/projects.json` 的 `starsAsOf`。

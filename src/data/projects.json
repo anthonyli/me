@@ -1,19 +1,27 @@
 {
-  "kicker": "Projects · 7 public",
+  "kicker": "Projects · 8 public",
   "title": ["这些是公开的，", "点进去就能看。"],
   "more": {
     "label": "GitHub",
     "href": "https://github.com/anthonyli"
   },
-  "starsAsOf": "2026-11-28",
+  "starsAsOf": "2026-12-16",
   "items": [
+    {
+      "name": "token-free-model",
+      "tag": "模型网关",
+      "summary": "用一个 API 调用本地模型和云端免费模型。开启自动模式后，遇到限流或额度用尽，TF 会尝试切换到同类免费模型。",
+      "site": null,
+      "repo": "https://github.com/anthonyli/token-free-model",
+      "stars": 1
+    },
     {
       "name": "Laya Pilot",
       "tag": "测试",
       "summary": "从真实页面生成可回放的 Excel 测试用例，或用 Playwright 与本地 Laya、兼容决策 API 运行已有 Excel 用例。",
       "site": null,
       "repo": "https://github.com/anthonyli/laya-pilot",
-      "stars": 65
+      "stars": 66
     },
     {
       "name": "Vi-Say",
@@ -21,7 +29,7 @@
       "summary": "把 GitHub 项目、官网、文章、已有视频或主题做成讲解视频、动态演示和海报。",
       "site": null,
       "repo": "https://github.com/anthonyli/vi-say",
-      "stars": 9
+      "stars": 14
     },
     {
       "name": "PageOn",
@@ -37,7 +45,7 @@
       "summary": "面向学校和班级的游戏化宠物养成与学生成长激励平台。",
       "site": "https://pet.pageon.cc/zh",
       "repo": "https://github.com/anthonyli/pet-bloom",
-      "stars": 3
+      "stars": 4
     },
     {
       "name": "Compare",

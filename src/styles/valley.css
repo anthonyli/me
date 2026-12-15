@@ -161,7 +161,7 @@ h3 { font-size: 32px; }
 .paper a, #support { display: inline-flex; align-items: center; gap: 7px; }
 .paper a:hover, #support:hover { text-decoration: underline; text-underline-offset: 6px; }
 .paper .arrow { width: .8em; }
-article { display: grid; align-items: center; grid-template-columns: 36px 20% 1fr 170px; gap: 2%; border-bottom: 2px dashed #b6bdc3; padding: 24px 0; }
+article { display: grid; align-items: center; grid-template-columns: 36px 252px 1fr 170px; gap: 2%; border-bottom: 2px dashed #b6bdc3; padding: 24px 0; }
 article:hover { background: #ffefb7; }
 .number { color: #496580; }
 .paper p, dialog p { line-height: 1.8; }
@@ -181,14 +181,13 @@ dialog h2 { font-size: 32px; }
 dialog form { float: right; }
 dialog button { font: 24px var(--pixel); min-width: 36px; }
 dialog .key { margin-top: 26px; }
-#thanks img { width: 100%; height: auto; }
 @media (max-width: 1080px) {
   nav { font-size: 20px; gap: 18px; }
   .logo { font-size: 24px; gap: 7px; }
   .logo .game { width: 44px; }
   .tools { gap: 8px; }
   .opening { left: 6%; width: 48%; }
-  article { grid-template-columns: 32px 24% 1fr; }
+  article { grid-template-columns: 32px 252px 1fr; }
   .links { grid-column: 2/-1; justify-content: start; margin-top: 10px; }
   #about { grid-template-columns: 1fr; gap: 32px; }
 }
@@ -249,6 +248,7 @@ dialog .key { margin-top: 26px; }
   .flock { display: none; }
 }
 @media (max-width: 350px) {
+  .inventory h3 { font-size: 28px; }
   .tools { gap: 5px; }
   #switcher .sprite { display: none; }
 }
