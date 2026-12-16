@@ -104,7 +104,7 @@ for (const page of [html, classic]) {
   if (!page.includes("ABCD伐木雷")) fail("自媒体账号名没有写上");
   const nameCount = page.match(/ABCD伐木雷/g)?.length ?? 0;
   if (nameCount !== 1) fail(`账号名应只在自媒体区写一次，现在是 ${nameCount} 次`);
-  if (!page.includes('href="https://x.com/lianthony292788"')) fail("首页缺少 X");
+  if (!page.includes('href="https://x.com/sangmu666"')) fail("首页缺少 X");
   if (!page.includes('href="https://github.com/anthonyli"')) fail("首页缺少 GitHub");
   if (page.includes("查看作品实图")) fail("首页不应再放作品实图");
   if (/href="https?:\/\/[^"]*(douyin|xiaohongshu|bilibili|weixin)/i.test(page)) {

@@ -89,7 +89,7 @@ if ((channelCopy.match(/ABCD伐木雷/g) ?? []).length !== 1) fail("自媒体文
 for (const phrase of ["待补充", "主页链接还没齐", "下面四个平台的主页链接还没有", "抖音", "小红书", "哔哩哔哩", "微信视频号"]) {
   if (channelCopy.includes(phrase)) fail(`自媒体文案不应再写：${phrase}`);
 }
-if (channels.featured?.href !== "https://x.com/lianthony292788") fail("X 地址被改掉了");
+if (channels.featured?.href !== "https://x.com/sangmu666") fail("X 地址被改掉了");
 if (!channels.also?.some((item) => item.href === "https://github.com/anthonyli")) fail("GitHub 地址被改掉了");
 
 if (!Array.isArray(friends.items)) fail("friends.json 的 items 必须是数组");
