@@ -46,7 +46,16 @@ if (!html.includes('href="/favicon.svg"')) fail("favicon 不是站点根路径")
 if (!html.includes('href="/site.webmanifest"')) fail("manifest 不是站点根路径");
 
 // GitHub Pages 会压缩 HTML。两版首页都应在不等待额外样式表的情况下绘制。
+for (let i = 1; i <= 6; i++) {
+  for (const side of ["", "-back"]) {
+    const file = `origin/${i}${side}.webp`;
+    if (!statSync(path.join(root, "dist", file), { throwIfNoEntry: false })?.size) fail("缺少身份卡样图 " + file);
+  }
+}
 for (const [name, page] of [["像素", html], ["经典", classic]]) {
+  if (!page.includes('aria-controls="fans-card"') || !/<dialog id="fans-card"[^>]*>[\s\S]*?href="https:\/\/fans\.sangmu\.me\/#pick"/.test(page)) {
+    fail(name + "首页缺少身份卡弹窗入口或选号链接");
+  }
   if (!/<a\b[^>]*\shref="https:\/\/github\.com\/anthonyli\/token-free-model"/.test(page)) {
     fail(name + "首页缺少 token-free-model 仓库链接");
   }

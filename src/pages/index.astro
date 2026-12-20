@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import cover from "../../docs/preview/book.png";
 import Head from "../components/Head.astro";
+import FansCard from "../components/FansCard.astro";
 import ThemePreference from "../components/ThemePreference.astro";
 import Icon from "../components/GameIcon.astro";
 import PixelName from "../components/PixelName.astro";
@@ -48,6 +49,7 @@ const edition = annuals.items.find(item => item.current) ?? annuals.items.at(-1)
           <p>{site.slogan.join("")}</p>
           <div class="actions">
             <a href="#projects" class="key gold"><Icon name="play" />探索作品</a>
+            <a href="https://fans.sangmu.me/#pick" class="key" aria-haspopup="dialog" aria-controls="fans-card">身份卡</a>
             <a class="key" href="/tools/cover/">试裁封面</a>
           </div>
         </div>
@@ -124,6 +126,7 @@ const edition = annuals.items.find(item => item.current) ?? annuals.items.at(-1)
       <a href="/privacy/">隐私说明</a>
       <a href="#top">回到山谷 <Icon name="down"/></a>
     </footer>
+    <FansCard />
     <dialog id="instructions" aria-labelledby="rules">
       <form method="dialog"><button aria-label="关闭"><Icon name="close"/></button></form>
       <h2 id="rules">山谷寻宝</h2>

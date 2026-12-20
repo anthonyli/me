@@ -1,0 +1,105 @@
+---
+import styles from "../styles/fans-card.css?inline";
+
+// 双面样卡由 fans/web/shared/engraving.ts 的 face(1, back, undefined, false, index, .6) 导出。
+const realms = [
+  ["凝气", "#efc480"], ["筑基", "#89dec0"], ["结丹", "#ffab32"],
+  ["元婴", "#ff8593"], ["化神", "#75bdff"], ["问鼎", "#cfa0ff"],
+];
+---
+<style is:inline set:html={styles}></style>
+<dialog id="fans-card" aria-labelledby="fans-title" aria-describedby="fans-intro">
+  <button type="button" class="dismiss" aria-label="关闭身份卡" autofocus>
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" stroke="currentColor" stroke-width="1.6"/></svg>
+  </button>
+  <div class="origin" aria-hidden="true">ORIGIN</div>
+  <h2 id="fans-title">同行者身份卡</h2>
+  <p id="fans-intro">送给最早支持我的 1,000 位朋友</p>
+  <button type="button" class="preview" aria-label="翻转身份卡" aria-pressed="false" disabled>
+    <span class="stage"></span>
+    <span class="flip-tip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 11a9 9 0 0 1 16-5l2 3m0-6v6h-6m6 4a9 9 0 0 1-16 5l-2-3m0 6v-6h6"/></svg>点击翻转</span>
+  </button>
+  <div class="realms" role="group" aria-label="预览六境样卡">
+    {realms.map(([name, color], index) => (
+      <button type="button" style={{ "--gem": color }} aria-pressed={index === 0}>{name}</button>
+    ))}
+  </div>
+  <p>六境样卡仅供预览，首次领取从凝气开始</p>
+  <a class="pick" href="https://fans.sangmu.me/#pick">去选号 <span aria-hidden="true">→</span></a>
+  <div class="choices">
+    <button type="button" class="later">这次关闭</button>
+    <button type="button" class="never">不再提示</button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#fans-card")!;
+  const trigger = document.querySelector<HTMLAnchorElement>('[aria-controls="fans-card"]')!;
+  const preview = dialog.querySelector<HTMLButtonElement>(".preview")!;
+  const stage = preview.querySelector(".stage")!;
+  const options = [...dialog.querySelectorAll<HTMLButtonElement>(".realms button")];
+  const key = "sangmu.fansCard";
+  let selected = 0;
+
+  async function select(index: number) {
+    selected = index;
+    preview.disabled = true;
+    options.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+    const faces = ["", "-back"].map(suffix => {
+      const image = new Image();
+      image.alt = "";
+      image.src = `/origin/${index + 1}${suffix}.webp`;
+      return image;
+    });
+    try {
+      await Promise.all(faces.map(image => image.decode()));
+    } catch {
+      if (selected === index && dialog.open) stage.textContent = "样卡加载失败，仍可去选号";
+      return;
+    }
+    if (selected !== index || !dialog.open) return;
+    const card = document.createElement("span");
+    card.className = "faces";
+    card.append(...faces);
+    stage.replaceChildren(card);
+    preview.setAttribute("aria-label", `翻转${options[index].textContent}样卡`);
+    preview.setAttribute("aria-pressed", "false");
+    preview.disabled = false;
+  }
+
+  function openCard() {
+    dialog.showModal();
+    try { sessionStorage.setItem(key, "seen"); } catch {}
+    select(selected);
+  }
+
+  trigger.addEventListener("click", event => {
+    if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openCard();
+  });
+  options.forEach((button, index) => button.onclick = () => select(index));
+  preview.onclick = () => {
+    preview.setAttribute("aria-pressed", String(preview.getAttribute("aria-pressed") !== "true"));
+  };
+  dialog.querySelectorAll(".later, .dismiss, .pick").forEach(el => el.addEventListener("click", () => dialog.close()));
+  dialog.querySelector(".never")!.addEventListener("click", () => {
+    try { localStorage.setItem(key, "hide"); } catch {}
+    dialog.close();
+  });
+  dialog.onclick = event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  };
+  dialog.addEventListener("close", () => stage.replaceChildren());
+
+  // 跳到具体章节、切换主题或存储不可用时，不打断访客。
+  const classic = location.pathname.replace(/\/$/, "") === "/classic";
+  const redirecting = classic !== (document.documentElement.dataset.siteTheme === "classic");
+  if (!location.hash && !redirecting && !document.querySelector("dialog[open]")) {
+    try {
+      if (!localStorage.getItem(key) && !sessionStorage.getItem(key)) openCard();
+    } catch {}
+  }
+</script>

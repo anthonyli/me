@@ -47,14 +47,14 @@ def save_subset(source, output, chars):
 
 # 像素版还要覆盖浏览器端生成的金币提示、昼夜切换和对话。
 valley = BeautifulSoup((root / "dist/index.html").read_text(encoding="utf-8"), "html.parser")
-pixel = characters(valley, "#top, h2, h3, .number, .links, .section-title, footer, .extras, #support, dialog button")
+pixel = characters(valley, "#top, h2:not(#fans-title), h3, .number, .links, .section-title, footer, .extras, #support, dialog:not(#fans-card) button")
 script = (root / "src/lib/valley.ts").read_text(encoding="utf-8")
 pixel.update(c for c in re.sub(r"//.*", "", script) if not c.isascii())
 save_subset("fusion-pixel.woff2", "valley.woff2", pixel | set(" 0123456789"))
 
 # 按 global.css 的字体选择器取字。周数、年份、Star 数会变化，保留所有数字。
 classic = BeautifulSoup((root / "dist/classic/index.html").read_text(encoding="utf-8"), "html.parser")
-serif = characters(classic, "h1, h2, .wm, .mini, .home-intro-title, .work-name, .annuals a span:not(.cta), .pr h3, .foot-name")
+serif = characters(classic, "h1, h2:not(#fans-title), .wm, .mini, .home-intro-title, .work-name, .annuals a span:not(.cta), .pr h3, .foot-name")
 for paragraph in classic.select(".prose .first"):
     serif.update(paragraph.get_text(strip=True)[:1])
 latin = characters(classic, ".latin")

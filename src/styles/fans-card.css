@@ -1,0 +1,109 @@
+html:has(#fans-card[open]) { overflow: hidden; }
+#fans-card {
+  width: min(490px, 94vw);
+  max-width: none;
+  max-height: 96dvh;
+  padding: 26px clamp(14px, 5vw, 36px) 8px;
+  margin: auto;
+  text-align: center;
+  border: 1px solid #b69560;
+  border-radius: 24px;
+  color: #fff5df;
+  background: radial-gradient(ellipse at 50% 35%, #3c3226, transparent 60%), #101114;
+  box-shadow: 0 22px 70px #0007, inset 0 0 0 5px #181819;
+  font: 14px/1.5 system-ui, sans-serif;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#fans-card::backdrop { background: #060b1bb5; backdrop-filter: blur(6px); }
+#fans-card button { border: 0; padding: 0; min-width: 0; font: inherit; }
+#fans-card :focus-visible { outline: 2px solid #ffdc94; outline-offset: 2px; }
+#fans-card .dismiss {
+  position: absolute; top: 10px; right: 10px;
+  width: 42px; height: 42px; display: grid; place-items: center;
+  color: #d2c9ba; border-radius: 50%;
+}
+#fans-card .dismiss:hover { background: #ffffff16; }
+#fans-card .origin {
+  display: flex; justify-content: center; align-items: center; gap: 14px;
+  font: 14px Georgia, serif; letter-spacing: .28em; color: #ebca8d;
+}
+#fans-card .origin::before, #fans-card .origin::after {
+  content: ""; width: 48px; height: 1px; background: linear-gradient(90deg, transparent, #c8a770);
+}
+#fans-card .origin::after { transform: rotate(180deg); }
+#fans-title {
+  font: 600 clamp(24px, 6vw, 30px)/1.4 "Songti SC", "STSong", serif;
+  letter-spacing: .08em; margin: 8px 0 0; text-shadow: none;
+}
+#fans-card p { color: #c6beb1; font-size: clamp(12px, 3vw, 13px); margin: 12px 0; line-height: 1.5; }
+#fans-card #fans-intro { margin: 4px 0 20px; font-size: 14px; }
+#fans-card .preview { width: 100%; display: block; }
+#fans-card .stage {
+  display: grid; place-items: center; perspective: 1050px;
+  aspect-ratio: 21/13; margin: auto; width: min(100%, max(235px, 60dvh));
+}
+#fans-card .stage:empty::after { content: "正在加载样卡…"; color: #e2c899; }
+#fans-card .faces {
+  display: block; width: 100%; height: 100%; position: relative;
+  transform-style: preserve-3d;
+}
+#fans-card .faces img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  backface-visibility: hidden; border-radius: 4.5% / 7.2%; box-shadow: 0 9px 24px #0008;
+}
+#fans-card .faces img + img, #fans-card .preview[aria-pressed="true"] .faces { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  #fans-card .faces {
+    animation: reveal-card .82s cubic-bezier(.2,.64,.26,1);
+    transition: transform .56s ease-in-out;
+  }
+  @keyframes reveal-card {
+    from { transform: translateY(20%) scale(.24) rotateY(-190deg) rotateZ(-10deg); }
+    75% { transform: scale(1.035) rotateY(8deg); }
+    to { transform: none; }
+  }
+}
+#fans-card .flip-tip {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  color: #e0c89c; font-size: 12px; height: 38px;
+}
+#fans-card .realms { display: grid; grid-template-columns: repeat(6,1fr); gap: 4px; }
+#fans-card .realms button {
+  border: 1px solid transparent; border-radius: 9px; color: #e8e1d5;
+  height: 54px; font-size: 13px; background: #ffffff08;
+}
+#fans-card .realms button::before {
+  content: ""; display: block; margin: 0 auto 6px; width: 10px; height: 10px;
+  background: linear-gradient(135deg, white, var(--gem) 45%, #0007), var(--gem);
+  box-shadow: 0 0 11px color-mix(in srgb, var(--gem) 38%, transparent); transform: rotate(45deg);
+}
+#fans-card .realms button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--gem); color: var(--gem); background: color-mix(in srgb, var(--gem) 10%, transparent);
+}
+#fans-card .pick {
+  display: flex; align-items: center; justify-content: center; gap: 10px; height: 48px;
+  font-size: 17px; font-weight: 650; color: #241a0b; border-radius: 12px;
+  background: linear-gradient(115deg, #e5b878, #ffe8b9 53%, #ecc280);
+}
+#fans-card .pick:hover { filter: brightness(1.09); }
+#fans-card .choices { display: flex; justify-content: center; margin-top: 4px; }
+#fans-card .choices button { padding: 0 18px; height: 44px; color: #c4beb4; font-size: 13px; }
+#fans-card .choices button:hover { color: white; text-decoration: underline; }
+@media (max-height: 680px) {
+  #fans-card { padding-block: 14px 2px; }
+  #fans-card p, #fans-card #fans-intro { margin-block: 7px; }
+  #fans-card .stage { width: min(100%, 51dvh); }
+}
+@media (min-width: 560px) and (max-height: 530px) {
+  #fans-card[open] {
+    display: grid; width: min(94vw, 800px); padding: 18px 16px 6px;
+    grid-template-columns: 1fr 1fr; column-gap: 18px; align-items: center;
+  }
+  #fans-card .preview { grid-area: 1 / 1 / 8 / 2; }
+  #fans-card .stage { width: 100%; }
+  #fans-card .origin { display: none; }
+  #fans-title { margin: 0; font-size: 22px; }
+  #fans-card .pick { height: 42px; }
+  #fans-card p { font-size: 12px; }
+}
