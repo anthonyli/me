@@ -12,6 +12,13 @@ Anthony Li 的个人主页。默认首页是像素山谷，展示 8 个公开项
 
 本地预览：<http://127.0.0.1:4477>
 
+## 工具、笔记与隐私
+
+- `/tools/cover/` 使用浏览器本地图片、Canvas 和剪贴板。计算见 `src/lib/cover.ts`。两篇山谷手记基于提交 `0340eaf`，文件体积是一次构建的记录。
+- 所有旧分类和标签地址继续生成，统一设置 `noindex,follow`，只在站内导航展示至少两篇共用的标签。引文汇编保留链接供读者核对，暂不列入搜索索引。站点地图只列主要内容。新增笔记要区分自己的实践、原作者观点和未经核实的二手信息。
+- 首页用 AdSense 账号元标记验证，保留 `public/ads.txt`。当前不投放广告。百度统计只用于主域及 www 的首页、笔记区和圣诞书。调整统计、存储或投放前，同步检查 `src/components/Head.astro`、独立游戏 HTML、`/privacy/` 和构建检查。
+- 发布前运行 `npm run check` 和 `npm run build`。上线后核对首页源码、`/ads.txt`、`/robots.txt`、`/sitemap.xml`、工具、旧链接和隐私页，确认托管服务没有额外注入脚本。
+
 ## 圣诞书
 
 `/book` 的交互和章节原文来自 2026 年那本圣诞书，没有另写指标、引言或外链。
@@ -95,7 +102,7 @@ npm run check
 | `src/data/archive.json` | 2019 年履历。四类名称不要改。没有外链的项目继续让 `href` 为 `null` |
 | `src/data/friends.json` | 朋友的产品。`items` 目前是空数组 |
 | `src/data/about.json` | 关于我正文和右侧事实 |
-| `src/content/notes/` | 笔记。一篇一个 Markdown，front matter 写 `title`、`description`、`date`、`category`（一个）和 `tags`（多个）。列表在 `/notes`，分类在 `/notes/category/…`，标签在 `/notes/tag/…` |
+| `src/content/notes/` | 笔记。一篇一个 Markdown，front matter 写 `title`、`description`、`date`、`kind`（开发实践、资料综述、阅读笔记或引文汇编）、`category`（一个）和 `tags`（多个）。列表在 `/notes`，分类在 `/notes/category/…`，标签在 `/notes/tag/…` |
 
 仓库目录里那三条，是 2026-11-28 从 GitHub 公开提交标题收的，不是文章。写完的笔记放在 `src/content/notes`，从导航进 `/notes`。首页这份目录仍然不放正文。
 
@@ -137,7 +144,7 @@ npm run build
 
 ## 还没有放上首页的
 
-头像、播客、粉丝数、朋友产品名单都还没有。笔记在 `/notes`，首页正文里不放目录。没有核实过的地址不要写进首页，也不要编网址。邮箱用的是原来 README 里的公开地址。
+头像、播客、粉丝数、朋友产品名单都还没有。笔记在 `/notes`，首页优先展示工具和开发实践。没有核实过的地址不要写进首页，也不要编网址。邮箱用的是原来 README 里的公开地址。
 
 ## 页面上的数字
 

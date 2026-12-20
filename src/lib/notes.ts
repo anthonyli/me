@@ -34,10 +34,11 @@ function segment(value: string) {
   return encodeURIComponent(value);
 }
 
-export function categoryPath(category: string) {
-  return `/notes/category/${segment(category)}`;
-}
-
 export function tagPath(tag: string) {
   return `/notes/tag/${segment(tag)}`;
+}
+
+// Keep every static route for bookmarks. Only offer filters that group multiple notes.
+export function sharedTags(notes: Note[]) {
+  return tags(notes).filter(value => notesWithTag(notes, value).length > 1);
 }

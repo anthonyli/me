@@ -48,7 +48,7 @@ const edition = annuals.items.find(item => item.current) ?? annuals.items.at(-1)
           <p>{site.slogan.join("")}</p>
           <div class="actions">
             <a href="#projects" class="key gold"><Icon name="play" />探索作品</a>
-            <Link class="key" href={site.social.github}><Icon name="github" />GitHub</Link>
+            <a class="key" href="/tools/cover/">试裁封面</a>
           </div>
         </div>
         <div class="flock" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -64,6 +64,27 @@ const edition = annuals.items.find(item => item.current) ?? annuals.items.at(-1)
           <button id="help"><Icon name="game"/>怎么玩</button>
         </div>
         <div id="message" role="status"></div>
+      </section>
+
+      <section class="paper" id="practice">
+        <div class="section-title">
+          <h2>山谷开发手记</h2>
+          <a href="/notes">全部笔记 <Icon name="arrow"/></a>
+        </div>
+        <div class="field-notes">
+          <div>
+            <h3><a href="/tools/cover/">封面裁切工具 <Icon name="arrow"/></a></h3>
+            <p>用自己的图片试试横屏和竖屏。点选想保留的地方，调好位置就能下载 PNG 或复制 CSS。</p>
+          </div>
+          <div>
+            <h3><a href="/notes/valley-hotspots/">点得到橘猫吗？</a></h3>
+            <p>把横图铺满手机屏幕，猫可能被裁掉，按钮却还在。算一算它们差了多远。</p>
+          </div>
+          <div>
+            <h3><a href="/notes/valley-images/">四张图，只加载一张</a></h3>
+            <p>山谷分昼夜，也分横竖屏。打开浏览器的网络面板，检查首屏到底下载了哪一张。</p>
+          </div>
+        </div>
       </section>
 
       <section id="projects" class="paper">
@@ -100,6 +121,7 @@ const edition = annuals.items.find(item => item.current) ?? annuals.items.at(-1)
     </main>
     <footer class="paper">
       <span>© {new Date().getFullYear()} {site.name}</span>
+      <a href="/privacy/">隐私说明</a>
       <a href="#top">回到山谷 <Icon name="down"/></a>
     </footer>
     <dialog id="instructions" aria-labelledby="rules">

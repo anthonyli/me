@@ -2,6 +2,7 @@
 title: "不懂 SEO 也能用的产品推广指南"
 description: "不懂 SEO 也能顺着做的产品推广路线：地基、需求、页面、首发、外链和 GEO。"
 date: "2026-12-10"
+kind: "资料综述"
 category: "Anthony Li"
 tags:
   - "SEO"
@@ -10,10 +11,10 @@ tags:
 ---
 <aside class="source-note">
 <p>写给：做了一个产品（网站、工具、App），但不懂 SEO，想让更多人找到它的人。</p>
-<p>整理日期：2026-12-10（北京时间）。内容来自：哥飞公众号，Google 官方（含 Danny Sullivan、John Mueller），Ahrefs（Tim Soulo 等），Backlinko（Brian Dean 等），Moz，Semrush，GEO 学术论文，保哥（张文保），Paul Graham，Hacker News 和 Product Hunt 官方规则。每条关键结论后都附出处链接。标「<strong>补充</strong>」的是我加的常规做法，没有出处。</p>
+<p>整理日期：2026-12-10（北京时间）。内容来自：哥飞公众号，Google 官方（含 Danny Sullivan、John Mueller），Ahrefs（Tim Soulo 等），Backlinko（Brian Dean 等），Moz，Semrush，GEO 学术论文，保哥（张文保），Paul Graham，Hacker News 和 Product Hunt 官方规则。涉及平台规则时以平台原文为准。文中的完成标准和时间安排是行动建议。标「<strong>补充</strong>」的是我加的常规做法，没有出处。</p>
 <p>2026-12-14 补充：参考<a href="https://siuserxiaowei.github.io/gefei-2026-winter/?v=26ac2f7">哥飞 2026 冬季出海复盘</a>，补了选词、找现有落地页和每周复盘的做法。案例只作示范，不代表站点实测。</p>
 <p>各位作者的原文提炼在按人分篇的笔记里，链接见下方。哥飞有正文的文章按主题写在 <a href="/notes/gefei">哥飞这篇</a>，读不到的篇目标在文末。</p>
-<p>按人分类：<a href="/notes/gefei">哥飞</a> · <a href="/notes/google-search">Google</a> · <a href="/notes/ahrefs">Ahrefs</a> · <a href="/notes/backlinko">Backlinko</a> · <a href="/notes/moz">Moz</a> · <a href="/notes/semrush">Semrush</a> · <a href="/notes/geo-paper">GEO 论文</a> · <a href="/notes/baoge">保哥</a> · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/product-hunt">Product Hunt</a> · <a href="/notes/seo-geo-consensus">汇总</a></p>
+<p>相关笔记 · <a href="/notes/gefei">哥飞</a> · <a href="/notes/google-search">Google</a> · <a href="/notes/ahrefs">Ahrefs</a> · <a href="/notes/backlinko">Backlinko</a> · <a href="/notes/moz">Moz</a> · <a href="/notes/semrush">Semrush</a> · <a href="/notes/geo-paper">GEO 论文</a> · <a href="/notes/baoge">保哥</a> · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/hacker-news">Hacker News</a> · <a href="/notes/product-hunt">Product Hunt</a> · <a href="/notes/seo-geo-consensus">汇总</a></p>
 </aside>
 
 ## 第一部分：先搞懂 8 个词（只要 5 分钟）
@@ -79,7 +80,7 @@ tags:
 | # | 检查项 | 怎么查 | 合格标准 | 出处 |
 |---|---|---|---|---|
 | 1 | 正文在 HTML 里 | 浏览器右键「查看网页源代码」，Ctrl+F 搜页面上看得到的一句话 | 能搜到，且出现在 HTML 标签里，不是 JSON 数据里 | [哥飞 渲染](https://mp.weixin.qq.com/s/ibWT766ftLAq2LrH4wMUWw) |
-| 2 | 关键信息是可见文字 | 看价格、功能是否只存在于图片或结构化数据里 | 页面上有可见文字 | [Ahrefs AI 指南](https://ahrefs.com/blog/how-to-optimize-for-ai-search/)：5 个主流 AI 系统忽略 JSON-LD，只看可见 HTML |
+| 2 | 关键信息是可见文字 | 看价格、功能是否只存在于图片或结构化数据里 | 页面上有可见文字 | [Ahrefs AI 指南](https://ahrefs.com/blog/how-to-optimize-for-ai-search/)：该次测试中的 5 个系统忽略了 JSON-LD，只看可见 HTML |
 | 3 | robots.txt 可访问 | 打开 `你的域名/robots.txt` | 返回内容，没有误禁搜索引擎 | [哥飞 robots](https://mp.weixin.qq.com/s/KtgO0FQ2nOKFNNMM6VPoiw) |
 | 4 | 没有误禁 AI 搜索爬虫 | robots.txt 里没有 `Disallow` OAI-SearchBot | 想出现在 ChatGPT 搜索里，就要允许 OAI-SearchBot；GPTBot 只管训练，可以单独禁止 | [OpenAI 爬虫说明](https://platform.openai.com/docs/bots) |
 | 5 | sitemap 已提交 | 打开 `/sitemap.xml` 或 `/sitemap-index.xml`，再提交到 GSC | GSC 显示「成功」 | [哥飞 sitemap](https://mp.weixin.qq.com/s/tLICUE-1vSXN_maZXsDHgA) |
@@ -200,7 +201,7 @@ tags:
 - **完成标准**：帖子发出后，24 小时内回复了每一条评论。
 
 ### 4.4 Product Hunt
-- **被推荐的标准**：有用、新颖、做工精良、有创意；只有等候名单的产品、目录或列表、还做不出来的「空气产品」不会被推荐（[Product Hunt 推荐标准](https://help.producthunt.com/en/articles/9883485-product-hunt-featuring-guidelines)）。
+- **被推荐的标准**：有用、新颖、做工精良、有创意；只有等候名单且不能立即试用的产品、目录或列表、还做不出来的「空气产品」不会被推荐（[Product Hunt 推荐标准](https://help.producthunt.com/en/articles/9883485-product-hunt-featuring-guidelines)）。
 - 第三方文章转引的官方帮助中心说法（**二手**，原页面我没打开）：
   - 不要请人点赞，只请人试用、评论、反馈；
   - 用个人账号发布，提前几周就参与社区；
@@ -209,7 +210,7 @@ tags:
   1. 提前 2–4 周准备名称、一句话标语（tagline）、图片和演示视频；
   2. 发布当天第一时间发「制作者评论」，说明你是谁、为什么做、想要什么反馈；
   3. 回复每一条评论。
-  （官方论坛公告：[新版发布指南](https://www.producthunt.com/p/producthunt/the-new-product-hunt-launch-guide-is-live)）
+  （以上是准备建议。[新版发布指南公告](https://www.producthunt.com/p/producthunt/the-new-product-hunt-launch-guide-is-live)未核实正文，链接留作查阅。）
 - **完成标准**：提前写好清单，发布当天在线回复评论。
 
 ### 4.5 社区和论坛
@@ -261,8 +262,8 @@ tags:
 - AI 模式里每 5 次搜索就有 1 次用了语音、图片或文档；页面配上高质量图片和视频，能接住这类搜索（[Danny Sullivan](https://developers.google.com/search/blog/2026/12/the-ai-search-conversation)）。
 
 ### 6.4 结构化数据：可以加，但别指望它
-- 谷歌：生成式 AI 搜索不需要特殊的 Schema，但结构化数据对富结果仍有帮助（[Google AI 指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)）；FAQ 富结果从 2023 年起只给权威的政府和健康网站显示（[John Mueller](https://developers.google.com/search/blog/2023/08/howto-faq-changes)）。
-- Ahrefs 测试：主流 AI 系统忽略 JSON-LD（[Ahrefs AI 指南](https://ahrefs.com/blog/how-to-optimize-for-ai-search/)）。
+- 谷歌：生成式 AI 搜索不需要特殊的 Schema，但结构化数据对富结果仍有帮助（[Google AI 指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)）；[2023 年的限制](https://developers.google.com/search/blog/2023/08/howto-faq-changes)已是历史。按 [Google 更新日志](https://developers.google.com/search/updates)，2026 年 5 月 7 日起搜索结果不再展示 FAQ 富结果。
+- Ahrefs 测试：该次测试中的系统忽略了 JSON-LD（[Ahrefs AI 指南](https://ahrefs.com/blog/how-to-optimize-for-ai-search/)）。
 - **结论**：FAQ、价格、参数都要**写成页面上看得见的文字**；Schema 可以作为附加项。
 
 ### 6.5 测试 AI 怎么说你
@@ -303,7 +304,7 @@ GSC 看[查询、页面、国家、设备等维度](https://support.google.com/w
 
 | 实践 | 哥飞怎么说 | 其他专家怎么说 | 结论 |
 |---|---|---|---|
-| 初始 HTML 提供重要正文 | 原文建议服务端渲染（[G2](https://mp.weixin.qq.com/s/ibWT766ftLAq2LrH4wMUWw)） | 谷歌：能处理 JS，但更复杂（[AI 指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)）；Ahrefs：AI 只看可见 HTML（[链接](https://ahrefs.com/blog/how-to-optimize-for-ai-search/)）；Moz：可抓取是最底层（[链接](https://moz.com/beginners-guide-to-seo)） | 优先考虑预渲染或服务端渲染；已有 JS 页面用网址检查验证 |
+| 初始 HTML 提供重要正文 | 原文建议服务端渲染（[G2](https://mp.weixin.qq.com/s/ibWT766ftLAq2LrH4wMUWw)） | 谷歌：能处理 JS，但更复杂（[AI 指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)）；Ahrefs：该次测试只读到可见 HTML（[链接](https://ahrefs.com/blog/how-to-optimize-for-ai-search/)）；Moz：可抓取是最底层（[链接](https://moz.com/beginners-guide-to-seo)） | 优先考虑预渲染或服务端渲染；已有 JS 页面用网址检查验证 |
 | 先确认有人搜 | 搜索量来自共识（[G17](https://mp.weixin.qq.com/s/EvOmXsY-gX4_Ntxw_PK7aw)） | Ahrefs：90.63% 的页面零流量（[链接](https://ahrefs.com/blog/keyword-research/)） | ✅ 一致 |
 | 页面类型跟着需求走 | 不要只做博客（[G23](https://mp.weixin.qq.com/s/bbqFltIfMlUkTQLfM6LAlg)） | Ahrefs：对比页、场景页（[链接](https://ahrefs.com/blog/how-to-optimize-for-ai-search/)）；Backlinko：细分内容（[链接](https://backlinko.com/seo-this-year)） | ✅ 一致 |
 | 选词难度 | 新站只做低竞争词（[G15](https://mp.weixin.qq.com/s/F4Z3HmA25GJvUPeqUW3zXw)） | Tim Soulo：别回避高难度词，早开始（[链接](https://ahrefs.com/blog/keyword-research/)） | ⚠️ 分歧 → 八成低竞争词，加 1–2 个核心难词 |
@@ -317,7 +318,7 @@ GSC 看[查询、页面、国家、设备等维度](https://support.google.com/w
 | 外链 | 照着竞争对手的外链来源做；nofollow 也要（[G10](https://mp.weixin.qq.com/s/_OtniXBdKlKUuz_5zr9UKw)、[G8](https://mp.weixin.qq.com/s/-872PpGl9bX_Ya0Jo0GGwg)） | Brian Dean：摩天楼方法（[链接](https://backlinko.com/skyscraper-technique)）；谷歌：PageRank 只是信号之一 | ✅ 一致 |
 | 第三方平台露出 | 把信息放在高权重平台（[G12](https://mp.weixin.qq.com/s/8GlF3K6ZddK1KQ4M_hexlw)） | Backlinko：第三方信号是优先事项；谷歌：参与平台，但要真实 | ✅ 一致（前提是真实） |
 | 结论式表述 | 语气越确定，AI 越信（[G13](https://mp.weixin.qq.com/s/vVxhdgwlnwWd64Ia1mSTHQ)） | Ahrefs：被引用的段落更具体、更肯定；GEO 论文测试了权威化表述 | ✅ 一致（只说真话） |
-| FAQ / Schema | 没专门讲 | 保哥：FAQ Schema 大幅提升 AI 引用；Ahrefs：AI 忽略 JSON-LD；谷歌：FAQ 富结果只给政府和健康网站 | ⚠️ 分歧 → 写成可见文字，Schema 可选 |
+| FAQ / Schema | 没专门讲 | 保哥：FAQ Schema 大幅提升 AI 引用；Ahrefs：样本中 AI 忽略 JSON-LD；谷歌已停止展示 FAQ 富结果 | ⚠️ 分歧 → 写成可见文字，Schema 可选 |
 | llms.txt | 没讲 | 谷歌：不使用；Semrush：其他 AI 可能使用 | 优先级最低 |
 | 用户行为信号 | 停留时间、跳出率影响排名（[G26](https://mp.weixin.qq.com/s/tr2uOLXGfaj9GKKURLIWJQ)） | 我读过的谷歌文档里没有表态 | ❓ 未核实；改善体验总归有益 |
 | 新鲜度 | 新鲜度占比约 6%（[G16](https://mp.weixin.qq.com/s/eDjezFKVMypoGK_R1bAHQw)） | Ahrefs：AI 更常引用新内容；谷歌：不要假改日期 | ✅ 一致 |
@@ -326,7 +327,7 @@ GSC 看[查询、页面、国家、设备等维度](https://support.google.com/w
 
 ## 附录 B：用到的作者和来源
 
-- **哥飞**：公众号文章约 35 篇。这些笔记用到的简称 G1–G29 和原文链接见[哥飞笔记的出处表](/notes/gefei#sources)。
+- **哥飞**：[哥飞阅读笔记](/notes/gefei/)按主题逐段列出公众号原文，另列[未能读取的篇目](/notes/gefei/#unread)。
 - **Google Search Central**：入门指南、有用内容、AI 指南、垃圾政策、hreflang；Danny Sullivan 2026-12 博文；John Mueller 2023-08 FAQ 公告。
 - **Ahrefs**：Tim Soulo《Keyword Research》；Mateusz Makosiewicz《How to Optimize for AI Search》。
 - **Backlinko**：Brian Dean《Skyscraper Technique》；Amanda Milligan《5 Crucial SEO Trends in 2026》。
@@ -336,7 +337,7 @@ GSC 看[查询、页面、国家、设备等维度](https://support.google.com/w
 - **保哥（张文保）**：《AI 做 SEO 的 20 个实战用法》。
 - **Paul Graham**：《Do Things that Don't Scale》。
 - **Hacker News**：Show HN 规则。
-- **Product Hunt**：推荐标准、新版发布指南公告。
+- **Product Hunt**：推荐标准。新版发布指南公告只保留链接，未核实正文。
 
 ## 附录 C：没能核实的内容
 

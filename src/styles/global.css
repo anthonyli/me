@@ -1166,3 +1166,7 @@ html.playing-intro body {
   h1, h2, .proof b, .foot-name, .brand, .prose .first::first-letter,
   .home-intro-title { text-shadow: none; }
 }
+
+.practice { display: grid; gap: .65rem; padding-block: 2rem; border-block: 1px solid var(--edge); }
+.practice a { color: var(--a); }
+.practice a:hover { text-decoration: underline; }

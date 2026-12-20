@@ -1,14 +1,15 @@
 ---
-title: "Hacker News「Show HN」规则（Y Combinator 官方）"
+title: "发布前检查：Show HN 对试用和作者参与的要求"
 description: "Show HN 只收别人现在就能试用的东西。本人要在帖子里，不要请朋友点赞或评论。"
 date: "2026-12-10"
+kind: "阅读笔记"
 category: "Hacker News"
 tags:
   - "推广"
 ---
 <aside class="source-note">
 <p>提炼自 Y Combinator 的 <a href="https://news.ycombinator.com/showhn.html">Show HN 规则</a>。这是发帖规则，不是排名技巧。</p>
-<p>按人分类：<a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/product-hunt">Product Hunt</a> · <a href="/notes/product-promotion">推广指南</a></p>
+<p>相关笔记 · <a href="/notes/paul-graham">Paul Graham</a> · <a href="/notes/product-hunt">Product Hunt</a> · <a href="/notes/product-promotion">推广指南</a></p>
 </aside>
 
 Show HN 用来发你做出的、别人能玩的东西。读者可以试用、给反馈、在帖子里提问。

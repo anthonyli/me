@@ -91,7 +91,7 @@ html[data-site-theme="valley"] .foot a:hover { text-decoration: underline; text-
 html[data-site-theme="valley"] .foot-b { border-color: var(--rule); color: var(--ink-3); }
 html[data-site-theme="valley"] .support-link { border: 2px solid; color: var(--ink); font: 18px/1.6 var(--pixel); }
 html[data-sky="night"] .journal-brand .game { filter: drop-shadow(1px 1px #fffbed); }
-@media (max-width: 880px) {
+@media (max-width: 980px) {
   .journal-bar .wrap { gap: 10px; min-height: 66px; }
   .journal-brand { margin-right: auto; font-size: 24px; gap: 6px; }
   .journal-brand .game { width: 38px; }
@@ -115,7 +115,12 @@ html[data-sky="night"] .journal-brand .game { filter: drop-shadow(1px 1px #fffbe
   }
 }
 @media (max-width: 580px) {
-  .note-bar .wrap { gap: 5px; }
-  .note-bar .brand .mark, .note-bar .note-nav [aria-current] { display: none; }
   .note-bar .wrap :is(.tool, .note-nav a) { padding-inline: 8px; }
+}
+@media (max-width: 640px) {
+  .note-bar .wrap { flex-wrap: wrap; gap: 6px; padding-block: 8px; }
+  .note-bar .brand .wm { display: none; }
+  .note-bar .note-nav a[href="/"] { display: none; }
+  .note-bar .note-nav { gap: 4px; }
+  .note-bar .note-nav [aria-current] { display: none; }
 }

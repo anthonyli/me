@@ -1,14 +1,15 @@
 ---
 title: "汇总：大家都同意的做法，以及主要分歧"
-description: "把各篇笔记里已经写开的做法放在一起：能对上的当成共同做法，对不上的写下各自的原话和条件。"
+description: "把各篇笔记里已经写开的做法放在一起：能对上的当成共同做法，对不上的写下各方观点和适用条件。"
 date: "2026-12-10"
+kind: "资料综述"
 category: "Anthony Li"
 tags:
   - "SEO"
   - "GEO"
 ---
 <aside class="source-note">
-<p>这一篇不引入新的原文。每条都指向已经按原文提炼过的笔记。读不到正文的篇目不参与这里的判断。</p>
+<p>正文汇总各篇阅读笔记。2026-12-20 补核了 Google 的 FAQ 变更和生成式搜索指南。读不到正文的篇目不参与这里的判断。</p>
 </aside>
 
 ## 几篇原文对着说的时候，重合的部分
@@ -35,7 +36,7 @@ tags:
 
 要不要把内容切成小块。Ahrefs 要求每节开头先给结论，并引用「44.2% 的 AI 引用在页面前 30%」这一则二手研究。Semrush 转述的谷歌指南说不需要为了 AI 把文章切碎，系统能从一篇多主题的文章里抽出段落。[Semrush](https://www.semrush.com/blog/google-publishes-generative-ai-search-guide/)。谷歌那份指南原文这次没有读到。
 
-FAQ 的结构化数据。保哥写 FAQPage 能大幅提高被 AI 引用的概率，没有给数据。Ahrefs 的测试是主流 AI 忽略 JSON-LD。谷歌垃圾政策和有用内容都把可见、有用的文字当主体。Mueller 2023 年关于 FAQ 富结果只留给政府和健康网站的公告，原文未能读取。
+FAQ 的结构化数据。保哥写 FAQPage 能大幅提高被 AI 引用的概率，没有给数据。Ahrefs 在当次样本中观察到 AI 忽略 JSON-LD。谷歌垃圾政策和有用内容都把可见、有用的文字当主体。[2023 年的 FAQ 限制](https://developers.google.com/search/blog/2023/08/howto-faq-changes)后来有变化。[Google 更新日志](https://developers.google.com/search/updates)写明自 2026 年 5 月 7 日起不再展示 FAQ 富结果。搜索结果的样式和 AI 引用概率是两个问题。
 
 关键词堆砌。谷歌写成垃圾政策，并举例一段把「无限应用商店额度」重复多遍的文字。GEO 论文里 Keyword Stuffing 不如加统计和引语。哥飞仍在 2025 年排名因素解读里说要控制密度，并用 CSS `content` 把重复的按钮文案移出 HTML，避免 40 个 Play 冲掉核心词。[按钮文案](https://mp.weixin.qq.com/s/pvS_jDPL77wsps4zrnYeYg)。
 
@@ -45,4 +46,4 @@ FAQ 的结构化数据。保哥写 FAQPage 能大幅提高被 AI 引用的概率
 
 子域名还是子目录。哥飞用 fandom 的例子说明互不从属的主题用子域名，哈利波特子站月访问约 660 万；有上下级的词用目录。谷歌入门指南写按业务怎么好管理来选。
 
-llms.txt。Semrush 转述谷歌：爬虫可能看到，但没有特殊待遇；其他爬虫也许会用。谷歌指南原文未能读取。
+llms.txt。Semrush 转述谷歌：爬虫可能看到，但没有特殊待遇；其他爬虫也许会用。可对照 [Google 生成式搜索指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)。

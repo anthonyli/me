@@ -1,7 +1,7 @@
 ---
 import "../styles/valley-list.css";
 import {
-  categories, categoryPath, notePath, notesInCategory, notesWithTag, tagPath, tags, type Note,
+  sharedTags, notePath, notesInCategory, notesWithTag, tagPath, type Note,
 } from "../lib/notes";
 
 interface Props {
@@ -14,19 +14,9 @@ const { notes, current, empty = "这里还没有笔记。" } = Astro.props;
 const entries = !current ? notes : current.kind === "category"
   ? notesInCategory(notes, current.value)
   : notesWithTag(notes, current.value);
-const groups = [
-  { kind: "category", name: "分类", items: categories(notes), path: categoryPath },
-  { kind: "tag", name: "标签", items: tags(notes), path: tagPath },
-] as const;
-
-// The busiest topics are one click away. The full index stays available on every list.
-const topics = groups[1].items
-  .map(tag => ({ tag, count: notesWithTag(notes, tag).length }))
-  .sort((a, b) => b.count - a.count)
-  .slice(0, 4);
-
-function currentFor(kind: "category" | "tag", value: string) {
-  return current?.kind === kind && current.value === value ? "page" : undefined;
+const topics = sharedTags(notes);
+function currentTag(value: string) {
+  return current?.kind === "tag" && current.value === value ? "page" : undefined;
 }
 ---
 
@@ -48,37 +38,17 @@ function currentFor(kind: "category" | "tag", value: string) {
   {current ? (
     <p><a class="more" href="/notes">全部笔记</a></p>
   ) : (
-    <p>每篇一个分类，可以有多个标签。点分类或标签，只看对应的笔记。专家和推广笔记的分类是作者或机构。</p>
+    <p>从山谷开发实践开始，也可以按主题查找资料综述和阅读笔记。</p>
   )}
 </header>
 
-{!current && notes.length > 0 && (
-  <div class="term-index classic-index">
-    {groups.map(group => (
-      <div>
-        <b>{group.name}</b>
-        <ul class="chips">
-          {group.items.map(item => <li><a href={group.path(item)}>{item}</a></li>)}
-        </ul>
-      </div>
-    ))}
-  </div>
+{!current && (
+  <p class="note-start">想直接动手？<a href="/tools/cover/">用自己的图片试裁封面 →</a></p>
 )}
-
 <nav class="notebook-index" aria-label="浏览笔记">
-  <a class="all-notes" href="/notes" aria-current={!current ? "page" : undefined}>全部笔记</a>
-  {topics.map(({tag}) => (
-    <a class="quick-tag" href={tagPath(tag)} aria-current={currentFor("tag", tag)}>{tag}</a>
-  ))}
-  {groups.map(group => (
-    <details name="note-filter" class:list={{ selected: current?.kind === group.kind }}>
-      <summary>{group.name}</summary>
-      <ul>
-        {group.items.map(item => (
-          <li><a href={group.path(item)} aria-current={currentFor(group.kind, item)}>{item}</a></li>
-        ))}
-      </ul>
-    </details>
+  <a href="/notes" aria-current={!current ? "page" : undefined}>全部笔记</a>
+  {topics.map(tag => (
+    <a href={tagPath(tag)} aria-current={currentTag(tag)}>{tag}</a>
   ))}
   <span class="note-count">{entries.length} 篇</span>
 </nav>
@@ -94,38 +64,18 @@ function currentFor(kind: "category" | "tag", value: string) {
             创建于
             <time class="latin" datetime={note.data.date}>{note.data.date}</time>
           </span>
-          <a href={categoryPath(note.data.category)} aria-current={currentFor("category", note.data.category)}>
-            {note.data.category}
-          </a>
+          <span>{note.data.kind}</span>
         </div>
         <h3><a href={notePath(note)}>{note.data.title}</a></h3>
         <p>{note.data.description}</p>
-        <ul class="chips" aria-label="标签">
-          {note.data.tags.map(tag => (
-            <li><a href={tagPath(tag)} aria-current={currentFor("tag", tag)}>{tag}</a></li>
+        <ul class="chips" aria-label="分类和标签">
+          {note.data.kind === "阅读笔记" && <li>{note.data.category}</li>}
+          {note.data.kind === "引文汇编" && <li>原帖与仓库摘录</li>}
+          {note.data.tags.filter(tag => topics.includes(tag)).map(tag => (
+            <li><a href={tagPath(tag)} aria-current={currentTag(tag)}>{tag}</a></li>
           ))}
         </ul>
       </article>
     ))}
   </div>
 )}
-
-<script>
-  const filters = document.querySelectorAll<HTMLDetailsElement>(".notebook-index details");
-  function dismiss(event: Event) {
-    for (const filter of filters) {
-      if (!filter.open || filter.contains(event.target as Node)) continue;
-      filter.open = false;
-    }
-  }
-  document.addEventListener("click", dismiss);
-  document.addEventListener("focusin", dismiss);
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    for (const filter of filters) {
-      if (!filter.open) continue;
-      filter.open = false;
-      filter.querySelector("summary")?.focus();
-    }
-  });
-</script>

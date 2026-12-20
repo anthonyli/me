@@ -83,7 +83,7 @@ if (!classic.includes("跳过开场")) fail("经典首页开场不能跳过");
 if (!classic.includes("prefers-reduced-motion")) fail("经典首页开场应在减少动态时跳过");
 for (const page of [html, classic]) {
   if (!page.includes('href="/notes"')) fail("首页缺少笔记入口");
-  if (!page.includes("adsbygoogle.js?client=")) fail("首页缺少 AdSense 验证");
+  if (!page.includes('name="google-adsense-account" content="ca-pub-9713065574581924"')) fail("首页缺少 AdSense 验证");
   if (!page.includes('href="/book"') || !page.includes("打开 2026")) fail("首页缺少标明 2026 的圣诞书入口");
   if (page.includes('href="#notes"') || page.includes('href="#friends"') || page.includes('href="#archive"') || page.includes('id="archive"')) {
     fail("动态、推荐和履历不应再留在首页");
@@ -151,4 +151,35 @@ for (const asset of ["dist/xmas/score.m4a", "dist/xmas/samples/pageon.jpg", "dis
   if (!existsSync(path.join(root, asset))) fail(`缺少按需资源：${asset}`);
 }
 
+const dist = path.join(root, "dist");
+const ads = await readFile(path.join(dist, "ads.txt"), "utf8");
+if (!ads.includes("google.com, pub-9713065574581924, DIRECT, f08c47fec0942fa0")) fail("ads.txt 缺少主站账号");
+const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
+const robots = await readFile(path.join(dist, "robots.txt"), "utf8");
+if (!robots.includes("Sitemap: https://sangmu.me/sitemap.xml")) fail("robots.txt 缺少站点地图");
+for (const file of await readdir(dist, { recursive: true })) {
+  if (!file.endsWith(".html")) continue;
+  const page = await readFile(path.join(dist, file), "utf8");
+  const route = "/" + file.replace(/index\.html$/, "");
+  if (/adsbygoogle|googlesyndication\.com/.test(page)) fail(route + " 不应加载广告");
+  if (!page.includes('href="/privacy/') && route !== "/privacy/") fail(route + " 缺少隐私入口");
+  if (/^\/(kids|privacy|tools)\//.test(route) && /<script\b[^>]*\bsrc="[^"]*(?:baidu-analytics|hm\.baidu\.com)|google-adsense-account/.test(page)) {
+    fail(route + " 不应包含统计或广告验证");
+  }
+  const archive = /^\/notes\/(category|tag)\//.test(route) || route === "/notes/poteto-prompts/";
+  const listed = sitemap.includes(`<loc>https://sangmu.me${route}</loc>`);
+  if (archive && (listed || !page.includes('name="robots" content="noindex,follow"'))) {
+    fail(route + " 归档页索引设置错误");
+  }
+  if (listed && page.includes('name="robots" content="noindex')) fail(route + " 地图包含禁止索引的页面");
+  if (["/", "/classic/", "/notes/"].includes(route)) {
+    if (!page.includes('href="/tools/cover/"')) fail(route + " 缺少图片工具");
+    for (const slug of ["valley-hotspots", "valley-images"]) {
+      if (!page.includes(`href="/notes/${slug}`)) fail(route + " 缺少开发实践 " + slug);
+    }
+  }
+}
+for (const match of sitemap.matchAll(/<loc>https:\/\/sangmu\.me(.*?)<\/loc>/g)) {
+  if (!existsSync(path.join(dist, decodeURIComponent(match[1]), "index.html"))) fail("地图链接无效 " + match[1]);
+}
 if (!process.exitCode) console.log("pages ok");

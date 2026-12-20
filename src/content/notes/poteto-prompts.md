@@ -2,6 +2,7 @@
 title: "@poteto 的 AI 提示词与用法整理"
 description: "@poteto（lauren）公开发过的提示词原文、他的 pstack 技能库里的指令模板，以及长文里的工作流。提示词保持英文原文，说明用中文写。"
 date: "2026-12-07"
+kind: "引文汇编"
 category: AI
 tags:
   - AI
@@ -29,7 +30,7 @@ tags:
 
 <p>时间范围：2026-10-18 到 2026-12-06 的帖子（去重后约 160 条，含他的回复），加上 3 篇他自己的 X 长文（2026-08-31、2026-09-09、2026-11-18），再加上他公开的 pstack 仓库（<a href="https://github.com/cursor/plugins/tree/main/pstack">https://github.com/cursor/plugins/tree/main/pstack</a>，我读到的版本提交于 2026-12-06）。</p>
 
-<p>所有引用都带来源链接。英文提示词一字未改；我自己的话都是中文说明。</p>
+<p>英文示例和引文来自所列帖子及仓库，中文内容为整理说明。仓库链接指向持续更新的主分支，内容可能已有变化。复用前请核对原帖和仓库许可。</p>
 
 <h2 id="philosophy">一、他的核心思路</h2>
 
@@ -658,6 +659,6 @@ if there are specific tools/apps you use, mention that in your monologue, and bo
 <li>他在 AI Engineer 的演讲（YouTube：<a href="https://youtu.be/O_zcc6Xl12g">https://youtu.be/O_zcc6Xl12g</a>）没有文字稿，我没看视频，所以没提取演讲里的内容。</li>
 <li>2026-12-06 回复里提到的 ADR 长文（短链接）没能解析出文章，所以没有收录，也没有核实他“ADR 可能伤害 Agent”的具体结论。</li>
 <li>pstack 仓库有约 60 个技能、近 30 万字符的文档，我只读了与提示词最直接相关的：指南的 README、02、07、08、10 页，/sharpen、/reframe、/in-your-own-words、/bro、/correct、/no-comments 等技能，以及两篇长文的部分内容；其余的技能没有逐个收录，可以去仓库看。</li>
-<li>他没有公开发过自己的 CLAUDE.md 或 AGENTS.md；他公开的是 pstack。回复里的一些推文只拿到前几百字的预览，我只引用了拿到完整文本的部分。</li>
+<li>这批资料里没找到他个人的 CLAUDE.md 或 AGENTS.md；他公开的是 pstack。回复里的一些推文只拿到前几百字的预览，我只引用了拿到完整文本的部分。</li>
 <li>一些点赞、浏览数是我读取时（2026-12-07）的数字，之后会变。</li>
 </ul>

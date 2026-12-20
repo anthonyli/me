@@ -1,5 +1,11 @@
 /* Both themes share the same archive and article links. */
-.notebook, .notebook-index { display: none; }
+.notebook { display: none; }
+.notebook-index { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.notebook-index a, .note-start a { color: var(--a); }
+.note-start { margin: 18px 0 0; }
+.note-start a { text-decoration: underline; text-underline-offset: 4px; }
+.note-list .chips:empty { display: none; }
+.note-list .chips { align-items: center; color: var(--ink-3); font-size: 14px; }
 
 html[data-site-theme="valley"] {
   --archive-art: url("/valley/day.webp");
@@ -9,7 +15,7 @@ html[data-site-theme="valley"] {
     --archive-art: url("/valley/night.webp");
   }
 
-  .archive-head > p, .classic-index { display: none; }
+  .archive-head > p { display: none; }
 
   .archive-head {
     display: flex;
@@ -52,7 +58,7 @@ html[data-site-theme="valley"] {
     font: 22px/1.1 var(--pixel);
   }
 
-  .notebook-index > a, .notebook-index summary {
+  .notebook-index > a {
     display: inline-flex;
     gap: 10px;
     align-items: center;
@@ -64,40 +70,7 @@ html[data-site-theme="valley"] {
     list-style: none;
   }
 
-  .notebook-index summary::-webkit-details-marker { display: none; }
-
-  .notebook-index summary::after {
-    content: "";
-    width: 12px;
-    height: 8px;
-    background: currentColor;
-    clip-path: polygon(0 0,25% 0,25% 33%,75% 33%,75% 0,100% 0,100% 33%,75% 33%,75% 66%,60% 66%,60% 100%,40% 100%,40% 66%,25% 66%,25% 33%,0 33%);
-  }
-
-  .notebook-index details:first-of-type { margin-left: auto; }
-  .notebook-index details[open] summary::after { transform: rotate(180deg); }
-  .notebook-index details.selected:not([open]) summary:not(:hover) { color: var(--a); }
-
-  .notebook-index ul {
-    position: absolute;
-    right: 0;
-    top: calc(100% - 12px);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    width: min(100%, 35rem);
-    max-height: 50svh;
-    overflow: auto;
-    padding: 12px;
-    background: var(--paper);
-    border: 2px solid var(--ink);
-    box-shadow: 0 4px var(--ink);
-    font: 600 15px/1.4 var(--sans);
-  }
-
-  .notebook-index li a { display: block; padding: 10px 12px; }
-
-  .notebook-index :is(a:hover, summary:hover, [open] summary, a[aria-current]) {
+  .notebook-index :is(a:hover, a[aria-current]) {
     color: var(--archive-blue);
     background: var(--gold);
   }
@@ -148,7 +121,7 @@ html[data-site-theme="valley"] {
     font: 14px/1.5 var(--sans);
   }
 
-  .note-list .m a { color: var(--a); font: 22px/1.2 var(--pixel); }
+  .note-list .m > span:last-child { color: var(--a); font: 22px/1.2 var(--pixel); }
   .note-list time { font: inherit; font-variant-numeric: tabular-nums; }
   .note-list .entry :is(h3, p, .chips) { grid-column: 2; margin: 0; }
   .note-list .entry h3 { text-wrap: pretty; color: var(--ink); font: 700 clamp(20px, 2vw, 25px)/1.38 var(--sans); }
@@ -174,15 +147,14 @@ html[data-site-theme="valley"] {
   .note-list .entry:is(:hover,:focus-within)::after { background: var(--a); }
 
   @media (max-width: 900px) {
-    .notebook-index > a, .notebook-index summary { padding-inline: 10px; }
+    .notebook-index > a { padding-inline: 10px; }
     .notebook-index { font-size: 20px; }
     .note-count { padding-left: 12px; margin-left: 2px; }
   }
 
   @media (max-width: 760px) {
-    .notebook-index .quick-tag { display: none; }
     .notebook-index { padding-block: 12px; font-size: 18px; }
-    .notebook-index > a, .notebook-index summary { padding-inline: 8px; gap: 6px; }
+    .notebook-index > a { padding-inline: 8px; gap: 6px; }
     .note-count { font-size: 16px; }
     .archive-head { min-height: clamp(156px, 41vw, 204px); }
     .archive-head h1 { max-width: 63%; font-size: clamp(32px, 8vw, 52px); }
@@ -191,14 +163,14 @@ html[data-site-theme="valley"] {
     .note-list .entry :is(h3, p, .chips) { grid-column: 1 / -1; }
     .note-list .entry::after { grid-column: 2; margin-top: 2px; }
     .note-list .entry p { font-size: 15px; }
-    .note-list .m a { font-size: 19px; }
+    .note-list .m > span:last-child { font-size: 19px; }
     .note-list .entry .m { font-size: 13px; }
   }
 
   @media (max-width: 420px) {
     .notebook-index { gap: 2px; }
-    .note-count { border: 0; margin: 0; padding-left: 4px; }
-    .notebook-index > a, .notebook-index summary { padding-inline: 6px; }
+    .note-count { display: none; }
+    .notebook-index > a { padding-inline: 6px; }
     .archive-head h1 { font-size: 30px; text-shadow: -2px -2px var(--archive-blue), 2px -2px var(--archive-blue), -2px 3px var(--archive-blue), 2px 3px var(--archive-blue); }
   }
 }

@@ -1,21 +1,22 @@
 ---
-title: "Google Search Central（官方）：Danny Sullivan、John Mueller"
+title: "读 Google 搜索文档：页面抓取、内容质量和 AI 搜索"
 description: "谷歌入门指南、有用内容、垃圾政策和 Danny Sullivan 2026 年 12 月的博文：先让人用得上，再谈排名。"
 date: "2026-12-10"
+kind: "阅读笔记"
 category: "Google"
 tags:
   - "SEO"
   - "GEO"
 ---
 <aside class="source-note">
-<p>提炼自这次读到的谷歌页面：<a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">SEO 入门指南</a>、<a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">有用内容</a>、<a href="https://developers.google.com/search/docs/essentials/spam-policies">垃圾政策</a>、<a href="https://developers.google.com/search/blog/2023/02/google-search-and-ai-content">关于 AI 内容的说明</a>、<a href="https://developers.google.com/search/blog/2026/12/the-ai-search-conversation">Danny Sullivan，2026-12-01</a>。2026 年 5 月那份生成式 AI 优化指南的谷歌原文这次没有抓到，标为原文未能读取；Semrush 对它的转述在 <a href="/notes/semrush">Semrush 这篇</a>。John Mueller 2023-08 的 FAQ 富结果公告也不在这批正文里，原文未能读取。</p>
+<p>提炼自这次读到的谷歌页面：<a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">SEO 入门指南</a>、<a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">有用内容</a>、<a href="https://developers.google.com/search/docs/essentials/spam-policies">垃圾政策</a>、<a href="https://developers.google.com/search/blog/2023/02/google-search-and-ai-content">关于 AI 内容的说明</a>、<a href="https://developers.google.com/search/blog/2026/12/the-ai-search-conversation">Danny Sullivan，2026-12-01</a>。2026-12-20 补核了<a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">生成式搜索指南</a>。Google 没有要求为此增加专门的结构化标记。另见 <a href="/notes/semrush">Semrush 的解读</a>。</p>
 </aside>
 
 ## 入门指南：先被找到，再谈技巧
 
 [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) 把工作分成几段。
 
-让谷歌找到内容。用 Search Console 的网址检查工具看谷歌看到的页和用户看到的是不是一回事。不想被收录的页，用 robots 或 noindex 挡掉。站点地图把你在乎的网址列出来，有的 CMS 会自己生成。
+让谷歌找到内容。用 Search Console 的网址检查工具看谷歌看到的页和用户看到的是不是一回事。公开页面如果不希望出现在搜索结果里，可以加 [noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)，同时允许抓取，让爬虫读到这条指令。仅用 robots.txt 禁止抓取，网址仍可能出现在结果里。站点地图把你在乎的网址列出来，有的 CMS 会自己生成。
 
 把站整理清楚。URL 里的词会显示在面包屑里，所以写对人有用的词，不要只放随机编号。站上有几千个网址时，把相近主题放进同一个目录，谷歌更容易判断这些网址多久该再爬一次。同一内容挂在多个网址上就是重复内容，引擎会选一个规范网址给用户。不自己指定的话谷歌会猜。重复本身不会招来人工处罚，只是浪费抓取；抄别人的内容是另一回事。能 301 就跳到你想要的那个网址，不能跳就用 canonical。
 

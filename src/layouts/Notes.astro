@@ -27,7 +27,8 @@ const { title, description } = Astro.props;
         <span class="wm">{site.name}</span>
       </a>
       <nav class="note-nav" aria-label="站内">
-        <a href="/notes" aria-current="page">笔记</a>
+        <a href="/tools/cover/" aria-current={Astro.url.pathname.startsWith("/tools/") ? "page" : undefined}>图片工具</a>
+        <a href="/notes" aria-current={Astro.url.pathname.startsWith("/notes/") ? "page" : undefined}>笔记</a>
         <a href="/">首页</a>
       </nav>
       <a href="?theme=valley" class="tool" data-note-theme>像素主题</a>
@@ -78,14 +79,14 @@ const { title, description } = Astro.props;
       button.type = "button";
       button.className = "prompt-copy-btn";
       button.textContent = "复制";
-      button.setAttribute("aria-label", "复制这段提示词");
+      button.setAttribute("aria-label", "复制这段代码或文本");
       wrap.prepend(button);
 
       let reset = 0;
       const show = (label: string, copied: boolean) => {
         button.textContent = label;
         button.classList.toggle("is-copied", copied);
-        button.setAttribute("aria-label", label === "复制" ? "复制这段提示词" : label);
+        button.setAttribute("aria-label", label === "复制" ? "复制这段代码或文本" : label);
         window.clearTimeout(reset);
         if (label !== "复制") {
           reset = window.setTimeout(() => show("复制", false), 1600);

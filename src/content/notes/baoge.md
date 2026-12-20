@@ -2,6 +2,7 @@
 title: "保哥（张文保）：保哥笔记"
 description: "保哥把 AI 当成加快重复工作的草稿机：初稿、Meta、日志、Schema 和竞品都可以交出去，经验和判断留在人这边。"
 date: "2026-12-10"
+kind: "阅读笔记"
 category: "保哥"
 tags:
   - "SEO"

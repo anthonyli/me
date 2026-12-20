@@ -65,24 +65,6 @@
   align-items: baseline;
 }
 
-.term-index {
-  display: grid;
-  gap: 14px;
-  max-width: 46rem;
-  margin-bottom: 8px;
-  padding: 16px;
-  border: 1px solid var(--edge);
-  background: var(--panel);
-}
-
-.term-index b {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--a);
-  font: 600 12px/1.4 var(--mono);
-  letter-spacing: 0.14em;
-}
-
 .chips {
   display: flex;
   flex-wrap: wrap;

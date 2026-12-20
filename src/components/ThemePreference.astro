@@ -2,7 +2,7 @@
   (() => {
     const url = new URL(location.href);
     const choice = url.searchParams.get("theme");
-    const notes = /^\/notes(?:\/|$)/.test(url.pathname);
+    const innerPage = /^\/(notes|tools|privacy)(?:\/|$)/.test(url.pathname);
     const classic = url.pathname.replace(/\/$/, "") === "/classic";
     let theme = "valley";
     try {
@@ -17,7 +17,7 @@
       url.searchParams.delete("theme");
       history.replaceState(history.state, "", url);
     }
-    if (!notes && classic !== (theme === "classic")) {
+    if (!innerPage && classic !== (theme === "classic")) {
       url.pathname = theme === "classic" ? "/classic/" : "/";
       location.replace(url);
       return;
@@ -32,8 +32,8 @@
     } catch {}
     root.dataset.sky = night ? "night" : "day";
     document.querySelector('meta[name="color-scheme"]').content = night ? "dark" : "light";
-    if (notes || night) {
-      document.querySelector('meta[name="theme-color"]').content = notes ? (night ? "#101932" : "#fffbed") : "#060648";
+    if (innerPage || night) {
+      document.querySelector('meta[name="theme-color"]').content = innerPage ? (night ? "#101932" : "#fffbed") : "#060648";
     }
   })();
 </script>

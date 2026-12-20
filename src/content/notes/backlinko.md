@@ -2,6 +2,7 @@
 title: "Backlinko：Brian Dean（以及 Amanda Milligan）"
 description: "Brian Dean 的摩天楼是三步：找到已有很多链接的内容，做得更好，只联系链接过原内容的人。2026 年的趋势文把重点放到第三方引用和细分场景。"
 date: "2026-12-10"
+kind: "阅读笔记"
 category: "Backlinko"
 tags:
   - "SEO"

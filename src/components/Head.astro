@@ -8,16 +8,18 @@ interface Props {
 const { title = site.title, description = site.description, valley = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// AdSense 站点验证（根域）；儿童作品页不加载。
-const adsenseClient = "ca-pub-9713065574581924";
-const loadAdSense = !Astro.url.pathname.startsWith("/kids");
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const home = path === "/" || path === "/classic/";
+const kids = path.startsWith("/kids");
+const archive = /^\/notes\/(category|tag)\//.test(path) || path === "/notes/poteto-prompts/";
+const analytics = !kids && !path.startsWith("/tools/") && path !== "/privacy/";
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name,
   description: site.description,
   email: site.social.email,
-  url: canonical.href,
+  url: Astro.site?.href,
   sameAs: [site.social.github, site.social.x],
 };
 ---
@@ -26,16 +28,9 @@ const person = {
 <meta name="color-scheme" content={valley ? "light" : "dark"} />
 <meta name="theme-color" content={valley ? "#119efa" : "#05060f"} />
 <slot />
-<script is:inline async fetchpriority="low" src="/baidu-analytics.js"></script>
-{loadAdSense && (
-  <script
-    is:inline
-    async
-    fetchpriority="low"
-    src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
-    crossorigin="anonymous"
-  ></script>
-)}
+{analytics && <script is:inline async fetchpriority="low" src="/baidu-analytics.js"></script>}
+{home && <meta name="google-adsense-account" content="ca-pub-9713065574581924" />}
+{archive && <meta name="robots" content="noindex,follow" />}
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="author" content={site.name} />

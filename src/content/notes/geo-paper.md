@@ -2,6 +2,7 @@
 title: "GEO 论文：Aggarwal、Murahari、Rajpurohit、Kalyan、Narasimhan、Deshpande"
 description: "KDD 2024 的 GEO 论文：在生成式引擎里，加统计、引语和出处比堆关键词更有用，可见度最多提高约 40%。"
 date: "2026-12-10"
+kind: "阅读笔记"
 category: "GEO 论文"
 tags:
   - "SEO"

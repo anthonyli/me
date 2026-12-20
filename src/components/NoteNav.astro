@@ -3,7 +3,7 @@ import Icon from "./GameIcon.astro";
 import { annuals } from "../lib/content";
 const book = annuals.items.find(item => item.current) ?? annuals.items.at(-1)!;
 const links = [
-  ["首页", "/"], ["作品", "/#projects"], ["关于我", "/#about"],
+  ["首页", "/"], ["图片工具", "/tools/cover/"], ["作品", "/#projects"], ["关于我", "/#about"],
   ["笔记", "/notes/"], ["孩子们的作品", "/kids/"], ["圣诞书", book.href],
 ];
 ---
@@ -12,7 +12,7 @@ const links = [
   <div class="wrap">
     <a href="/" class="journal-brand"><Icon name="game" />桑木</a>
     <nav id="journal-links" aria-label="站内">
-      {links.map(([title,href]) => <a href={href} aria-current={href === "/notes/" ? "page" : undefined}>{title}</a>)}
+      {links.map(([title,href]) => <a href={href} aria-current={href !== "/" && Astro.url.pathname.startsWith(href) ? "page" : undefined}>{title}</a>)}
     </nav>
     <a class="journal-key" href="?theme=classic" data-note-theme title="切换到经典主题">
       <Icon name="shirt" />经典主题

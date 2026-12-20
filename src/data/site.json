@@ -42,6 +42,7 @@
   },
   "nav": [
     { "label": "首页", "href": "#top" },
+    { "label": "图片工具", "href": "/tools/cover/" },
     { "label": "内容", "href": "#channels" },
     { "label": "项目", "href": "#projects" },
     { "label": "关于", "href": "#about" },

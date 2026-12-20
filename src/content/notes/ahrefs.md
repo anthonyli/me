@@ -1,7 +1,8 @@
 ---
 title: "Ahrefs：Tim Soulo、Mateusz Makosiewicz"
-description: "Tim Soulo 讲怎么选词：看流量潜力，别只挑低难度。Makosiewicz 讲 AI 搜索只读看得见的 HTML。"
+description: "Tim Soulo 讲怎么选词：看流量潜力，别只挑低难度。Makosiewicz 结合一组测试解释为什么要把关键事实写进可见正文。"
 date: "2026-12-10"
+kind: "阅读笔记"
 category: "Ahrefs"
 tags:
   - "SEO"
