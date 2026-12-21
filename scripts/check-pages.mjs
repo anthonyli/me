@@ -53,6 +53,9 @@ for (let i = 1; i <= 6; i++) {
   }
 }
 for (const [name, page] of [["像素", html], ["经典", classic]]) {
+  if (!page.includes('href="https://fans.sangmu.me/coffee/"') || !page.includes(">约喝咖啡</a>")) {
+    fail(name + "首页缺少 Coffee 预约入口");
+  }
   if (!page.includes('aria-controls="fans-card"') || !/<dialog id="fans-card"[^>]*>[\s\S]*?href="https:\/\/fans\.sangmu\.me\/#pick"/.test(page)) {
     fail(name + "首页缺少身份卡弹窗入口或选号链接");
   }
