@@ -10,8 +10,8 @@
     {
       "name": "token-free-model",
       "tag": "模型网关",
-      "summary": "用一个 API 调用本地模型和云端免费模型。开启自动模式后，遇到限流或额度用尽，TF 会尝试切换到同类免费模型。",
-      "site": null,
+      "summary": "在 Mac 或 Windows 上管理本地模型和云端免费模型，也能用 API 接入。开启自动模式后，遇到限流或额度用完，TF 会尝试下一个可用模型。",
+      "site": "https://tf.sangmu.me/",
       "repo": "https://github.com/anthonyli/token-free-model",
       "stars": 1
     },

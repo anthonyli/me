@@ -104,7 +104,7 @@ for (const page of [html, classic]) {
   if (page.includes("score.m4a") || page.includes("data:audio")) fail("首页 HTML 不应内嵌或预取背景音乐");
   if (!page.includes("Laya Pilot") || !page.includes("调酒师")) fail("正式站点正文不在首页里");
   if (page.includes("笔记、播客期数和粉丝数")) fail("关于我里的待补充说明不应再出现");
-  for (const url of ["https://pageon.cc", "https://pet.pageon.cc/zh", "https://compare.sangmu.me"]) {
+  for (const url of ["https://tf.sangmu.me/", "https://pageon.cc", "https://pet.pageon.cc/zh", "https://compare.sangmu.me"]) {
     if (!page.includes(`href="${url}"`)) fail(`首页缺少公开站点：${url}`);
   }
   for (const phrase of ["待补充", "主页链接还没齐", "下面四个平台的主页链接还没有", "目前写明地址的，只有这里"]) {
