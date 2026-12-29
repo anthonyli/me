@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import cover from "../../docs/preview/book.png";
 import Head from "../components/Head.astro";
 import FansCard from "../components/FansCard.astro";
+import Friends from "../components/Friends.astro";
 import ThemePreference from "../components/ThemePreference.astro";
 import Icon from "../components/GameIcon.astro";
 import PixelName from "../components/PixelName.astro";
@@ -121,6 +122,7 @@ const edition = annuals.items.find(item => item.current) ?? annuals.items.at(-1)
           <a id="annual" href={edition.href}><ValleyCover><Image src={cover} width={640} loading="lazy" fetchpriority="low" alt="" /></ValleyCover>{edition.name} · {edition.cta}<Icon name="arrow"/></a>
         </div>
       </section>
+      <Friends class="paper" />
     </main>
     <footer class="paper">
       <span>© {new Date().getFullYear()} {site.name}</span>

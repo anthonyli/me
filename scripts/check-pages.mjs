@@ -30,6 +30,7 @@ if (cname !== "sangmu.me") fail(`dist/CNAME 应为 sangmu.me，实际是 ${cname
 
 const html = await readFile(path.join(root, "dist/index.html"), "utf8");
 const classic = await readFile(path.join(root, "dist/classic/index.html"), "utf8");
+const friends = JSON.parse(await readFile(path.join(root, "src/data/friends.json"), "utf8"));
 if (!html.includes('href="/classic/?theme=classic"') || !classic.includes('href="/?theme=valley"')) fail("主题切换入口缺失");
 if (!html.includes('id="pickup"') || !html.includes('id="instructions"')) fail("像素山谷缺少寻宝入口");
 const scenes = [...html.matchAll(/<source\b[^>]*\bsrcset="(\/_astro\/[^"]+\.avif)"/g)].map(match => match[1]);
@@ -53,6 +54,12 @@ for (let i = 1; i <= 6; i++) {
   }
 }
 for (const [name, page] of [["像素", html], ["经典", classic]]) {
+  const friendSection = page.match(/<section\b[^>]*\bid="friends"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+  for (const friend of friends.items) {
+    if (!friendSection.includes(`href="${friend.href}"`) || !friendSection.includes(friend.name)) {
+      fail(`${name}首页缺少友链：${friend.name}`);
+    }
+  }
   if (!page.includes('href="https://fans.sangmu.me/coffee/"') || !page.includes(">约喝咖啡</a>")) {
     fail(name + "首页缺少 Coffee 预约入口");
   }

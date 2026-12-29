@@ -11,22 +11,6 @@ export { about, annuals, archive, channels, friends, projects, site, updates };
 
 const publicProjects = ["token-free-model", "Laya Pilot", "Vi-Say", "PageOn", "Pet Bloom", "Compare", "DeckSay", "AI Relay"];
 
-export type FriendItem = {
-  category: string;
-  name: string;
-  tagline: string;
-  summary: string;
-  fit: string;
-  chips: string[];
-  href: string | null;
-  cta: string;
-  mark: string;
-};
-
-export function friendItems(): FriendItem[] {
-  return friends.items as FriendItem[];
-}
-
 export function issueDate(now = new Date()) {
   const ymd = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Shanghai",
@@ -118,9 +102,9 @@ export function validateContent() {
   if (channels.featured.href !== "https://x.com/sangmu666") fail("X 地址被改掉了");
   if (!channels.also.some((item) => item.href === "https://github.com/anthonyli")) fail("GitHub 地址被改掉了");
 
-  for (const item of friendItems()) {
-    if (!item.name || !item.summary) fail("朋友项目缺名称或介绍");
-    if (item.href && !item.href.startsWith("https://")) fail(`朋友项目链接不是 https：${item.name}`);
+  for (const item of friends.items) {
+    if (!item.name || !item.summary) fail("友链缺名称或介绍");
+    if (!item.href?.startsWith("https://")) fail(`友链需要 HTTPS 地址：${item.name}`);
   }
 
   if (!Array.isArray(annuals.items) || annuals.items.length < 1) fail("圣诞书至少要有一本已经做出来的年份");

@@ -166,7 +166,8 @@ article:hover { background: #ffefb7; }
 .number { color: #496580; }
 .paper p, dialog p { line-height: 1.8; }
 .links { display: flex; gap: 18px; justify-content: flex-end; font-size: 20px; }
-#about { padding-top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: end; }
+#about, #friends { padding-top: 0; }
+#about { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: end; }
 #about p, dialog p, #support { margin-top: 20px; }
 #about p a { display: inline; text-decoration: underline; text-underline-offset: 4px; }
 .extras { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; font-size: 20px; }

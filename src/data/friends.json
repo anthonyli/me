@@ -1,17 +1,22 @@
 {
-  "kicker": "Friends · 待补充",
-  "title": ["值得被看见的项目，", "还等一份真实名单。"],
-  "aside": "占位，待补充",
-  "emptySlots": 8,
-  "empty": {
-    "mark": "空",
-    "category": "待补充",
-    "name": "还没有朋友的产品",
-    "tagline": "这一栏的结构先留着",
-    "summary": "这里留给朋友正在做的项目。名单还没定，所以没有产品名，没有数据和外链，也不会先写一个看起来像推荐的条目。",
-    "fit": "待你决定推荐谁",
-    "chips": ["不编造名称", "不编造数据", "不放空链接"],
-    "cta": "待补充"
-  },
-  "items": []
+  "title": "友情链接",
+  "items": [
+    {
+      "name": "咖啡师",
+      "summary": "像素菌的博客",
+      "href": "https://coffeecoder.top/"
+    },
+    {
+      "name": "伊森",
+      "note": "人称军师",
+      "summary": "Rovin 英文阅读",
+      "href": "https://rovin.study/"
+    },
+    {
+      "name": "达菲",
+      "note": "日系潮人、玩猫达人",
+      "summary": "DeskMew 桌面猫",
+      "href": "https://deskmew.pet/"
+    }
+  ]
 }

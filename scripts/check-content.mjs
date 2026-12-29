@@ -94,7 +94,8 @@ if (!channels.also?.some((item) => item.href === "https://github.com/anthonyli")
 
 if (!Array.isArray(friends.items)) fail("friends.json 的 items 必须是数组");
 for (const item of friends.items) {
-  if (!item.name || !item.summary) fail("朋友项目缺名称或介绍");
+  if (!item.name || !item.summary) fail("友链缺名称或介绍");
+  if (!item.href?.startsWith("https://")) fail(`友链需要 HTTPS 地址：${item.name}`);
 }
 
 if (!Array.isArray(annuals.items) || annuals.items.length < 1) fail("圣诞书至少要有一本已经做出来的年份");
