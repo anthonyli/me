@@ -11,6 +11,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname.replace(/\/?$/, "/");
 const home = path === "/" || path === "/classic/";
 const kids = path.startsWith("/kids");
+const chat = home || path.startsWith("/notes/");
+const previewChat = import.meta.env.PUBLIC_FANS_CHAT_URL;
+const chatSrc = /^http:\/\/(?:127\.0\.0\.1|localhost|\[::1\]):8792\/chat\.js$/.test(previewChat)
+  ? previewChat : "https://fans.sangmu.me/chat.js";
 const archive = /^\/notes\/(category|tag)\//.test(path) || path === "/notes/poteto-prompts/";
 const analytics = !kids && !path.startsWith("/tools/") && path !== "/privacy/";
 const person = {
@@ -28,6 +32,7 @@ const person = {
 <meta name="color-scheme" content={valley ? "light" : "dark"} />
 <meta name="theme-color" content={valley ? "#119efa" : "#05060f"} />
 <slot />
+{chat && <script is:inline async src={chatSrc} data-site="me" data-theme={path === "/classic/" ? "neon" : "valley"} referrerpolicy="no-referrer"></script>}
 {analytics && <script is:inline async fetchpriority="low" src="/baidu-analytics.js"></script>}
 {home && <meta name="google-adsense-account" content="ca-pub-9713065574581924" />}
 {archive && <meta name="robots" content="noindex,follow" />}

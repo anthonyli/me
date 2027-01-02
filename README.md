@@ -16,6 +16,7 @@ Anthony Li 的个人主页。默认首页是像素山谷，展示 8 个公开项
 
 - `/tools/cover/` 使用浏览器本地图片、Canvas 和剪贴板。计算见 `src/lib/cover.ts`。两篇山谷手记基于提交 `0340eaf`，文件体积是一次构建的记录。
 - 所有旧分类和标签地址继续生成，统一设置 `noindex,follow`，只在站内导航展示至少两篇共用的标签。引文汇编保留链接供读者核对，暂不列入搜索索引。站点地图只列主要内容。新增笔记要区分自己的实践、原作者观点和未经核实的二手信息。
+- 两版首页与笔记区共用「联系作者」入口（`src/components/Contact.astro`）。Fans 用 `data-site="me"` 接管入口并显示未读提示，脚本不可用时仍可发邮件。笔记区跟随当前主题显示对应导航。允许的官网来源是 `https://sangmu.me` 和 `https://www.sangmu.me`。儿童作品、小游戏、圣诞书、图片工具和隐私页不加载私信脚本。
 - 首页用 AdSense 账号元标记验证，保留 `public/ads.txt`。当前不投放广告。百度统计只用于主域及 www 的首页、笔记区和圣诞书。调整统计、存储或投放前，同步检查 `src/components/Head.astro`、独立游戏 HTML、`/privacy/` 和构建检查。
 - 发布前运行 `npm run check` 和 `npm run build`。上线后核对首页源码、`/ads.txt`、`/robots.txt`、`/sitemap.xml`、工具、旧链接和隐私页，确认托管服务没有额外注入脚本。
 
@@ -49,7 +50,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` 会检查正式域名配置：`site` 是 `https://sangmu.me`，`base` 是 `/`，`dist/CNAME` 只有一行 `sangmu.me`。没有环境变量，也没有后端。
+`npm run build` 会检查正式域名配置：`site` 是 `https://sangmu.me`，`base` 是 `/`，`dist/CNAME` 只有一行 `sangmu.me`。生产构建无需环境变量，私信使用 `https://fans.sangmu.me/chat.js`。本地联调时，先在 Fans 的 `me` 配置中允许 `http://127.0.0.1:4477`，再运行 `PUBLIC_FANS_CHAT_URL=http://127.0.0.1:8792/chat.js npm run build` 和 `npm run preview`。仅接受本机回环地址的 8792 端口和固定脚本路径。
 
 ## 发布
 

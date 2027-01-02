@@ -1,0 +1,5 @@
+---
+import { site } from "../lib/content";
+interface Props { class: "key" | "journal-key" | "tool" }
+---
+<a class={Astro.props.class} href={`mailto:${site.social.email}`} data-sangmu-open="me" aria-haspopup="dialog">联系作者<i aria-hidden="true"></i></a>

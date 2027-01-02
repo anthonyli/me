@@ -1,5 +1,6 @@
 ---
 import Icon from "./GameIcon.astro";
+import Contact from "./Contact.astro";
 import { annuals } from "../lib/content";
 const book = annuals.items.find(item => item.current) ?? annuals.items.at(-1)!;
 const links = [
@@ -14,8 +15,9 @@ const links = [
     <nav id="journal-links" aria-label="站内">
       {links.map(([title,href]) => <a href={href} aria-current={href !== "/" && Astro.url.pathname.startsWith(href) ? "page" : undefined}>{title}</a>)}
     </nav>
-    <a class="journal-key" href="?theme=classic" data-note-theme title="切换到经典主题">
-      <Icon name="shirt" />经典主题
+    {Astro.url.pathname.startsWith("/notes") && <Contact class="journal-key" />}
+    <a class="journal-key" href="?theme=classic" data-note-theme aria-label="切换到经典主题" title="切换到经典主题">
+      <Icon name="shirt" /><span>经典主题</span>
     </a>
     <button class="journal-key" type="button" aria-label="导航" aria-controls="journal-links" aria-expanded="false">
       <Icon name="menu" />

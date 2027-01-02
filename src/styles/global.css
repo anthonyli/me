@@ -166,6 +166,17 @@ h1 em, h2 em { font-style: normal; color: var(--a); }
 .tool:hover,
 .tool[aria-pressed="true"] { background: #17234a; color: var(--c2); }
 
+[data-sangmu-open] { position: relative; white-space: nowrap; }
+[data-sangmu-open] i { position: absolute; }
+[data-sangmu-open][data-unread] i {
+  top: 3px;
+  right: 3px;
+  width: 7px;
+  height: 7px;
+  background: var(--c2);
+  box-shadow: 0 0 6px var(--c2);
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

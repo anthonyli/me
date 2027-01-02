@@ -81,6 +81,12 @@ html[data-site-theme="valley"] .journal-bar {
   box-shadow: inset 0 -3px #d3d6ce, 0 3px #152545;
 }
 .journal-key:hover { background: #ffe48e; }
+.journal-key[data-sangmu-open][data-unread] i {
+  top: -4px;
+  right: -4px;
+  background: #f2454c;
+  box-shadow: 0 0 0 2px #152545;
+}
 .journal-key:active { transform: translateY(2px); }
 button.journal-key { display: none; }
 html[data-site-theme="valley"] .foot { background: var(--paper-2); border-top: 2px solid var(--ink); }
@@ -91,6 +97,9 @@ html[data-site-theme="valley"] .foot a:hover { text-decoration: underline; text-
 html[data-site-theme="valley"] .foot-b { border-color: var(--rule); color: var(--ink-3); }
 html[data-site-theme="valley"] .support-link { border: 2px solid; color: var(--ink); font: 18px/1.6 var(--pixel); }
 html[data-sky="night"] .journal-brand .game { filter: drop-shadow(1px 1px #fffbed); }
+@media (980px < width <= 1160px) {
+  .journal-bar .wrap:has([data-sangmu-open]) #journal-links { font-size: 17px; gap: 12px; }
+}
 @media (max-width: 980px) {
   .journal-bar .wrap { gap: 10px; min-height: 66px; }
   .journal-brand { margin-right: auto; font-size: 24px; gap: 6px; }
@@ -114,6 +123,9 @@ html[data-sky="night"] .journal-brand .game { filter: drop-shadow(1px 1px #fffbe
     font-size: 18px;
   }
 }
+@media (max-width: 800px) {
+  .note-bar .wrap:has([data-sangmu-open]) .wm { display: none; }
+}
 @media (max-width: 580px) {
   .note-bar .wrap :is(.tool, .note-nav a) { padding-inline: 8px; }
 }
@@ -123,4 +135,12 @@ html[data-sky="night"] .journal-brand .game { filter: drop-shadow(1px 1px #fffbe
   .note-bar .note-nav a[href="/"] { display: none; }
   .note-bar .note-nav { gap: 4px; }
   .note-bar .note-nav [aria-current] { display: none; }
+}
+@media (max-width: 440px) {
+  [data-sangmu-open] + .journal-key span { display: none; }
+}
+@media (max-width: 380px) {
+  .journal-bar .wrap:has([data-sangmu-open]) { gap: 5px; }
+  .note-bar .wrap:has([data-sangmu-open]) { gap: 4px; }
+  .note-bar .wrap:has([data-sangmu-open]) :is(.tool, .note-nav a) { padding-inline: 4px; }
 }

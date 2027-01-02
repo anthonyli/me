@@ -1,5 +1,6 @@
 ---
 import Link from "./Link.astro";
+import Contact from "./Contact.astro";
 import annuals from "../data/annuals.json";
 import { site } from "../lib/content";
 
@@ -30,6 +31,7 @@ const edition = annuals.items.find((item) => item.current) ?? annuals.items[annu
             ),
           )
         }
+        <Contact class="tool" />
         <a class="tool" href="https://fans.sangmu.me/#pick" aria-haspopup="dialog" aria-controls="fans-card">身份卡</a>
         <a class="tool" href="https://fans.sangmu.me/coffee/" target="_blank" rel="noopener noreferrer">约喝咖啡</a>
         <a class="tool" href="/tools/cover/">试裁封面</a>

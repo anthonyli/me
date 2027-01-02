@@ -3,11 +3,11 @@ import NotesLayout from "../layouts/Notes.astro";
 import { site } from "../lib/content";
 import "../styles/valley-article.css";
 ---
-<NotesLayout title="隐私说明 · Anthony Li" description="sangmu.me 怎样处理访问统计、图片、主题偏好、游戏存档和邮件。">
+<NotesLayout title="隐私说明 · Anthony Li" description="sangmu.me 怎样处理访问统计、图片、主题偏好、游戏存档、私信和邮件。">
   <article class="article">
     <header class="note-head">
       <h1>隐私说明</h1>
-      <p>更新于 2026 年 12 月 20 日 · 适用于 sangmu.me 主站</p>
+      <p>更新于 2027 年 1 月 2 日 · 适用于 sangmu.me 主站</p>
     </header>
     <div class="note-body">
       <p>我是桑木（Anthony Li）。浏览本站、使用封面工具和玩小游戏都不用注册。子域名和链接指向的其他网站各自管理数据。</p>
@@ -22,6 +22,9 @@ import "../styles/valley-article.css";
       <h2 id="kids">孩子们的作品</h2>
       <p>儿童作品列表和两版《余晖突击》都不加载广告或百度统计。游戏把最高分和音效开关保存在当前浏览器，不要求填写姓名或联系方式。打开游戏仍需从托管服务获取文件。</p>
       <p>想重置记录，可以在浏览器的隐私设置里找到 sangmu.me，删除网站数据。这也会清掉该浏览器中的进度和偏好。阻止存储后，下次打开可能无法恢复进度。</p>
+      <h2>联系作者</h2>
+      <p>两版首页和笔记区会从 fans.sangmu.me 加载私信工具。Fans 会保存消息，部分常见问题会自动回复。其他私信会发到钉钉，由我和团队查看、回复。请不要发送密码、验证码或其他敏感资料。</p>
+      <p>第一次发送时，浏览器会在本站保存随机生成的对话凭证，之后也会记录已读位置。用原浏览器回到同一域名，就能查看回复。共用这台设备和浏览器的人也可能看到对话。清除网站数据会丢失本机凭证，服务器上的消息仍会保留。如需删除私信，请通过下方邮箱联系我。</p>
       <h2>联系与外部服务</h2>
       <p>赞赏码图片由本站提供，扫码后的支付由微信处理。点击邮件链接只会打开邮件应用。如果你发送邮件，我会收到你的地址和邮件内容，用来处理反馈。隐私问题或删除邮件的请求请写到 <a href={`mailto:${site.social.email}`}>{site.social.email}</a>。</p>
     </div>

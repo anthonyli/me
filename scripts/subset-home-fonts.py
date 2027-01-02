@@ -50,6 +50,8 @@ valley = BeautifulSoup((root / "dist/index.html").read_text(encoding="utf-8"), "
 pixel = characters(valley, "#top, h2:not(#fans-title), h3, .number, .links, .section-title, footer, .extras, #support, dialog:not(#fans-card) button")
 script = (root / "src/lib/valley.ts").read_text(encoding="utf-8")
 pixel.update(c for c in re.sub(r"//.*", "", script) if not c.isascii())
+# 联系作者对话框由 Fans 脚本在运行时渲染，发送按钮沿用本页像素字体。
+pixel.update("发送中重试")
 save_subset("fusion-pixel.woff2", "valley.woff2", pixel | set(" 0123456789"))
 
 # 按 global.css 的字体选择器取字。周数、年份、Star 数会变化，保留所有数字。

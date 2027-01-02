@@ -90,7 +90,9 @@ nav a:first-child::before {
 #sound[aria-pressed="true"] .audible { display: block; }
 #sound, #menu { width: 48px; padding: 0; }
 #sound[aria-pressed="true"]::after { background: #ffe484; }
-#switcher { font-size: 20px; }
+#switcher, .tools a.key { font-size: 20px; }
+.key i { position: absolute; }
+[data-unread] i { top: 0; right: 0; width: 8px; height: 8px; background: #f2454c; box-shadow: 0 0 0 2px var(--ink); }
 #switcher .sprite { font-size: 24px; }
 .popup, dialog, #message, #coder span {
   background: var(--cream); border: 3px solid var(--ink); color: var(--ink); box-shadow: 0 4px var(--ink);
@@ -182,7 +184,7 @@ dialog h2 { font-size: 32px; }
 dialog form { float: right; }
 dialog button { font: 24px var(--pixel); min-width: 36px; }
 dialog .key { margin-top: 26px; }
-@media (max-width: 1260px) {
+@media (max-width: 1440px) {
   nav { font-size: 20px; gap: 18px; }
   .logo { font-size: 24px; gap: 7px; }
   .logo .game { width: 44px; }
@@ -194,7 +196,7 @@ dialog .key { margin-top: 26px; }
   .links { grid-column: 2/-1; justify-content: start; margin-top: 10px; }
   #about { grid-template-columns: 1fr; gap: 32px; }
 }
-@media (max-width: 1020px) {
+@media (max-width: 1140px) {
   #menu { display: flex; }
   nav { display: none; }
   nav.open { max-height: 70svh; overflow: auto; display: grid; gap: 0; position: absolute; top: calc(100% + 16px); right: var(--pad); background: var(--cream); padding: 8px; border: 3px solid; box-shadow: 0 4px; }
@@ -227,7 +229,7 @@ dialog .key { margin-top: 26px; }
   .logo .game { width: 36px; }
   #sound, #menu { width: 41px; }
   .tools .key { height: 41px; }
-  #switcher { font-size: 16px; gap: 4px; padding: 0 10px; }
+  #switcher, .tools a.key { font-size: 16px; gap: 4px; padding: 0 9px; }
   #switcher .sprite { font-size: 20px; }
   .hud { font-size: 19px; bottom: 16px; }
   .hud .sprite { font-size: 22px; }
@@ -250,10 +252,17 @@ dialog .key { margin-top: 26px; }
   .hud { bottom: 12px; }
   .flock { display: none; }
 }
-@media (max-width: 350px) {
+@media (max-width: 440px) {
+  #switcher span { display: none; }
+  #switcher { width: 41px; }
+}
+@media (max-width: 365px) {
   .inventory h3 { font-size: 28px; }
   .tools { gap: 5px; }
-  #switcher .sprite { display: none; }
+  .logo { font-size: 20px; gap: 2px; }
+  .logo .game { width: 30px; }
+  .tools a.key { padding-inline: 7px; }
+  #sound, #menu, #switcher { width: 38px; }
 }
 @media (max-height: 470px) and (orientation: landscape) {
   header { top: 9px; }

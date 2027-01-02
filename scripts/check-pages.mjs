@@ -176,10 +176,24 @@ if (!ads.includes("google.com, pub-9713065574581924, DIRECT, f08c47fec0942fa0"))
 const sitemap = await readFile(path.join(dist, "sitemap.xml"), "utf8");
 const robots = await readFile(path.join(dist, "robots.txt"), "utf8");
 if (!robots.includes("Sitemap: https://sangmu.me/sitemap.xml")) fail("robots.txt 缺少站点地图");
+const localChat = ["127.0.0.1", "localhost", "[::1]"].map((host) => `http://${host}:8792/chat.js`);
+const chatSrc = localChat.includes(process.env.PUBLIC_FANS_CHAT_URL) ? process.env.PUBLIC_FANS_CHAT_URL : "https://fans.sangmu.me/chat.js";
 for (const file of await readdir(dist, { recursive: true })) {
   if (!file.endsWith(".html")) continue;
   const page = await readFile(path.join(dist, file), "utf8");
   const route = "/" + file.replace(/index\.html$/, "");
+  const chat = [...page.matchAll(/<script\b[^>]*\bsrc="[^"]*\/chat\.js[^"]*"[^>]*>/g)];
+  const contacts = [...page.matchAll(/<a\b[^>]*\bdata-sangmu-open="me"[^>]*>/g)];
+  if (route === "/" || route === "/classic/" || route.startsWith("/notes/")) {
+    const theme = route === "/classic/" ? "neon" : "valley";
+    if (chat.length !== 1 || chat[0][0] !== `<script async src="${chatSrc}" data-site="me" data-theme="${theme}" referrerpolicy="no-referrer">`) {
+      fail(route + " 私信脚本缺失、重复或来源不正确");
+    }
+    if (contacts.length !== (route.startsWith("/notes/") ? 2 : 1) ||
+        contacts.some(([tag]) => !tag.includes('aria-haspopup="dialog"') || !tag.includes('href="mailto:'))) {
+      fail(route + " 缺少联系作者入口或邮件兜底");
+    }
+  } else if (chat.length || contacts.length) fail(route + " 不应加载私信工具");
   if (/adsbygoogle|googlesyndication\.com/.test(page)) fail(route + " 不应加载广告");
   if (!page.includes('href="/privacy/') && route !== "/privacy/") fail(route + " 缺少隐私入口");
   if (/^\/(kids|privacy|tools)\//.test(route) && /<script\b[^>]*\bsrc="[^"]*(?:baidu-analytics|hm\.baidu\.com)|google-adsense-account/.test(page)) {
